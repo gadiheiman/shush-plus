@@ -93,12 +93,23 @@
       h('p', { class: 'fine' }, 'נתוני ארבע הקופות אומתו מול אתרי הקופות ב-11.12.2026 (פרטים במסך "מה השתנה"). לפני הצגה למבוטח – לאמת תורים, שעות ומחירים במערכות כללית. לשימוש פנימי של צוותי כללית מחוז שרון-שומרון.'));
   }
 
+  /** לוגו מחלקת שירות ושיווק שו״ש – בתוך תווית לבנה כדי שצבעי הלוגו יישמרו על הרקע הכהה */
+  function deptLogo() {
+    const img = h('img', { src: 'assets/logo-mark.png', alt: '', width: 34, height: 34 });
+    return h('a', { class: 'dept-logo', href: '#clinic', 'aria-label': 'שירות ושיווק שו״ש – עושים. משפיעים.' },
+      img,
+      h('span', null,
+        h('b', null, h('span', { class: 'dg' }, 'שירות ושיווק'), h('i'), h('span', { class: 'db' }, 'שו״ש')),
+        h('small', null, h('span', { class: 'dg' }, 'עושים.'), ' ', h('span', { class: 'db' }, 'משפיעים.'))));
+  }
+
   /** בונה את המסגרת ומחזיר את אזור התוכן */
   function mount(root) {
     const main = h('main', { id: 'view', class: 'view', tabindex: '-1' });
     Logo.setFavicon();
     root.append(
       h('header', { class: 'topbar' },
+        deptLogo(),
         h('a', { class: 'brand', href: '#clinic', 'aria-label': 'שו״ש פלוס – למסך הראשי' },
           Logo.mark(40),
           h('div', null, h('strong', null, 'שו״ש פלוס'), h('small', null, 'כללית · שירות · שימור · גיוס'))),
