@@ -46,7 +46,7 @@
     const withC = TOWNS.filter((t) => t.meu.c > 0).sort((a, b) => b.meu.c - a.meu.c || b.meu.d - a.meu.d);
     const none = TOWNS.filter((t) => t.meu.c === 0);
     return [
-      summary([[withC.length, 'יישובים עם מרפאת מאוחדת'], [withC.reduce((s, t) => s + t.meu.c, 0), 'מרפאות בסך הכול'], [none.length, 'יישובים בלי מרפאה']]),
+      summary([[withC.length, 'יישובים עם מרפאת מאוחדת'], [withC.reduce((s, t) => s + t.meu.c, 0), 'מרפאות וטיפות חלב בסך הכול'], [none.length, 'יישובים בלי מרפאה']]),
       h('h3', null, 'איפה יש למאוחדת מרפאה'),
       table(['יישוב', 'מרפאות', 'רופאים', 'מעבדות', 'מוקד'], withC.map((t) => [t.n, t.meu.c, t.meu.d, t.meu.l || '—', t.meu.u ? '✓' : '—'])),
       h('h3', null, 'יישובים בלי מרפאת מאוחדת'),
