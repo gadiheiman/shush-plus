@@ -6,6 +6,7 @@
 .nav-sec { display: grid; gap: 4px; padding: 8px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); position: relative; overflow: hidden; }
 .sec-retain { --sec-grad: linear-gradient(90deg, var(--teal), var(--mint)); --sec-c: var(--teal); }
 .sec-recruit { --sec-grad: linear-gradient(90deg, var(--blue), var(--violet), var(--pink)); --sec-c: var(--blue); }
+.sec-funds { --sec-grad: linear-gradient(90deg, var(--violet), var(--pink), var(--coral)); --sec-c: var(--violet); }
 
 /* כותרת הפרק – כפתור פתיחה/סגירה */
 .nav-sec-head {

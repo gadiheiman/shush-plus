@@ -1,0 +1,26 @@
+/* funds.css – עיצוב המסכים "ארבע הקופות", "מה אומרים ברשת" ו"מה השתנה" */
+.fx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--gap); margin-block: var(--gap); }
+.fx-card { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 16px 18px; border-top: 5px solid var(--c); }
+.fx-card h3 { margin: 0 0 6px; font-family: var(--f-display); font-size: 1.35rem; color: color-mix(in srgb, var(--c) 80%, var(--ink-text)); }
+.fx-wide { grid-column: span 1; }
+.fx-big b { font-family: var(--f-display); font-size: 2.4rem; color: var(--c); line-height: 1; }
+.fx-big span { color: var(--muted); font-size: .9rem; }
+.fx-sub { font-weight: 700; margin: 10px 0 4px; }
+.fx-list { margin: 6px 0 0; padding-inline-start: 18px; line-height: 1.6; }
+.fx-list li { margin-bottom: 4px; }
+.fx-say li { list-style: '💬 '; }
+.fx-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .95rem; }
+.fx-table th, .fx-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+.fx-table thead th { position: sticky; top: 0; background: var(--surface-2); border-bottom: 3px solid var(--c, var(--line)); font-weight: 700; }
+.fx-table tbody th { text-align: start; font-weight: 500; white-space: nowrap; }
+.fx-table td.cl { background: color-mix(in srgb, var(--blue) 7%, transparent); font-weight: 700; }
+.fx-table td.top { color: var(--mint); font-weight: 800; }
+.fx-table td.zero { color: var(--hot); opacity: .8; }
+.fx-gaps { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.fx-gaps li { padding: 8px 12px; border-radius: var(--r-sm); background: var(--surface-2); border-inline-start: 4px solid var(--cool); }
+.fx-gaps li.gap { border-color: var(--hot); }
+.fx-gaps li.adv { border-color: var(--mint); }
+.fx-details summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; padding: 4px 0; }
+.fx-town { margin-top: 12px; display: grid; gap: var(--gap); }
+.section-title { font-family: var(--f-display); margin: 24px 0 0; }
+@media (max-width: 600px) { .fx-table { font-size: .85rem; } .fx-table th, .fx-table td { padding: 7px 5px; } }
