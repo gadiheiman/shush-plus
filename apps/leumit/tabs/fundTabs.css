@@ -1,9 +1,0 @@
-/* לשוניות עליונות: מעבר בין דף המיפוי לדף המכירה באותו קישור */
-#fundTabs{position:sticky;top:0;z-index:1000;display:flex;gap:6px;justify-content:center;padding:8px 12px;background:#0f3d63;direction:rtl;font-family:'Heebo',system-ui,sans-serif}
-#fundTabs a{flex:0 1 260px;text-align:center;padding:10px 14px;min-height:44px;border-radius:999px;color:#dbe8f3;text-decoration:none;font-weight:700;font-size:16px;line-height:24px}
-#fundTabs a[aria-current="page"]{background:#fff;color:#0f3d63}
-#fundTabs a:focus-visible{outline:3px solid #7fd1a0;outline-offset:2px}
-#salesView{display:none;width:100%;border:0;height:calc(100vh - 60px)}
-/* במצב מכירה: מסתירים את תוכן המיפוי ומציגים את דף המכירה */
-body.show-sales > *:not(#fundTabs):not(#salesView){display:none!important}
-body.show-sales #salesView{display:block}

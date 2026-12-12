@@ -1,6 +1,0 @@
-/* פונט אחיד לכל הדפים של "מיפוי ומכירה לפי קופה" – Heebo, כמו במדריך המכירה לצוותי המרפאות.
-   נטען אחרון בכל דף, ולכן גובר על הפונטים הקודמים של הדף. */
-@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
-html, body, body *:not(svg):not(svg *) {
-  font-family: "Heebo", "Segoe UI", Arial, sans-serif !important;
-}
