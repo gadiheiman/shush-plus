@@ -35,10 +35,11 @@ window.V.card = (function () {
     if (!c) { el.innerHTML = '<div class="box"><h2>מה מגיע לך כאן</h2><p class="note" style="margin-top:8px">בחרו מרפאה למעלה, ויופיע כרטיס קצר למבוטח עם השירותים שיש לו במרפאה ובאזור.</p></div>'; return; }
     el.innerHTML = '<div><h2>מה מגיע לך כאן</h2><p class="note">כרטיס למבוטח: לחלק בדלפק, לשלוח למצטרף חדש או למי ששוקל לעזוב. הרבה עוזבים בגלל שירות שלא ידעו שיש להם.</p></div>' +
       '<div class="member"><h2>' + esc(c.name) + '</h2><p class="note">' + esc(c.addr) + ', ' + esc(c.town) + (c.phone ? ' · ' + esc(phone(c.phone)) : '') + '</p>' +
-      '<h3 style="margin:14px 0 6px">מה יש לך כאן</h3>' + (c.have.length ? list(c.have) : '<p class="note">אין פירוט שירותים למרפאה הזו.</p>') +
+      '<h3 style="margin:14px 0 6px">מה יש לך כאן</h3>' + (c.have.length ? window.V.docs.haveList(c) : '<p class="note">אין פירוט שירותים למרפאה הזו.</p>') +
       '<h3 style="margin:14px 0 6px">שעות פעילות</h3><div class="hours">' + hours(c.hours).map(esc).join('<br>') + '</div></div>' +
       '<div class="copyrow"><button type="button" class="main" id="copy-card">העתקה לשליחה בווטסאפ</button><span id="copy-msg" class="copied" aria-live="polite"></span></div>' +
       '<p class="note">הנתונים מספר השירות של כללית ו"כללית קרובה אליי" (' + esc(window.M.R.date) + '). יש לאמת שעות ושירותים לפני שליחה.</p>';
+    window.V.docs.bind(el, c);
     document.getElementById('copy-card').addEventListener('click', () => {
       window.U.copy(text(c)).then((ok) => { document.getElementById('copy-msg').textContent = ok ? 'הועתק' : 'ההעתקה נחסמה – אפשר לסמן את הכרטיס ולהעתיק ידנית'; });
     });

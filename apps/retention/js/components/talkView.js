@@ -24,7 +24,7 @@ window.V.talk = (function () {
   function facts(s, c) {
     if (!c) return '<p class="note">בחרו מרפאה למעלה, וכאן יופיע מה יש למבוטח במרפאה ומה חסר אצל המתחרים.</p>';
     const parts = [];
-    if (s.show.includes('have') && c.have.length) parts.push('<h3>מה יש לו כאן</h3>' + list(c.have.slice(0, 6)));
+    if (s.show.includes('have') && c.have.length) parts.push('<h3>מה יש לו כאן</h3>' + window.V.docs.haveList(c, 6));
     if (s.show.includes('compWait') && c.compWait.length) parts.push('<h3>אצל המתחרים מחכים</h3>' + list(c.compWait));
     if (s.show.includes('gaps') && c.gaps.length) parts.push('<h3>להיות כנים: איפה המתחרים קרובים יותר</h3>' + list(c.gaps));
     return parts.join('<div style="height:12px"></div>') || '<p class="note">אין נתונים נוספים למרפאה הזו.</p>';
@@ -51,6 +51,7 @@ window.V.talk = (function () {
       chips(c) +
       '<div class="grid2">' + script(s, c) + '<div class="box">' + facts(s, c) + '</div></div>' +
       '<div class="box"><h3>בכל שיחה</h3>' + list(window.PLAYBOOK.rules) + '</div>';
+    if (c) window.V.docs.bind(el, c);
     el.querySelectorAll('button.chip').forEach((b) => b.addEventListener('click', () => { chosen = b.dataset.k; render(el, c); }));
   }
 

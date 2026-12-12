@@ -105,3 +105,71 @@ tr.click:hover { background: #F7FBF9; }
 /* מספרים עם סימן: המינוס תמיד משמאל למספר */
 .kpi b, td.num, .bar .v { direction: ltr; unicode-bidi: isolate; }
 .kpi b { text-align: right; }
+
+/* כפתור חיפוש המרפאה הקרובה */
+.finder { display: flex; gap: 12px; align-items: center; background: var(--blue-l); border: 1px solid #C5DAF0; border-radius: 14px; padding: 12px 14px; color: var(--blue-d); text-decoration: none; }
+.finder > span:first-child { font-size: 24px; }
+.finder b { display: block; font-size: 16px; }
+.finder small { color: var(--muted); font-size: 13px; }
+.finder:hover, .finder:focus-visible { background: #D9E8F7; }
+
+/* טבלת מאזן */
+.baltab tr.total td { border-top: 2px solid var(--ink); font-weight: 800; }
+
+/* שורה שנפתחת לרשימת רופאים */
+button.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--blue); text-align: start; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+button.linkish .muted { text-decoration: none; }
+
+/* חלון קופץ */
+dialog.dlg { border: 0; border-radius: 16px; padding: 0; max-width: min(92vw, 460px); width: 100%; box-shadow: 0 20px 50px rgba(15, 61, 99, .25); }
+dialog.dlg::backdrop { background: rgba(18, 48, 74, .45); }
+.dlg-in { padding: 18px; max-height: 80vh; overflow: auto; }
+.dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.dlg-in h4 { margin: 12px 0 4px; color: var(--green); font-size: 15px; }
+
+/* מדד שירות: טבעת הציון הכללי */
+.hero { display: flex; gap: 16px; align-items: center; background: var(--card); border-radius: 16px; padding: 14px 16px; border: 1px solid var(--line); }
+.hero .ring { width: 120px; height: 120px; flex: none; }
+.ring .bg { fill: none; stroke: #E8EEF2; stroke-width: 12; }
+.ring .fg { fill: none; stroke: var(--blue); stroke-width: 12; stroke-linecap: round; }
+.hero.low .ring .fg { stroke: #D19A00; }
+.ring .goal { fill: var(--green); stroke: #fff; stroke-width: 2; }
+.ring .big { font: 800 26px Heebo, sans-serif; text-anchor: middle; fill: var(--ink); }
+.ring .small { font: 500 12px Heebo, sans-serif; text-anchor: middle; fill: var(--muted); }
+.hero .lvl { font-size: 18px; display: block; }
+.hero.low .lvl { color: var(--amber); }
+.hero.ok .lvl { color: var(--green); }
+.hero p { color: var(--muted); font-size: 14px; margin: 2px 0 6px; }
+.tr { font-size: 14px; font-weight: 700; }
+.tr.up { color: var(--green); } .tr.down { color: var(--red); } .tr.flat { color: var(--muted); }
+
+/* שלושה מדדים לעבוד עליהם */
+h3.sec { margin: 6px 0 -4px; }
+.focus { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .focus { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.fnum { font-size: 26px; font-weight: 800; color: var(--amber); }
+.fnum small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.meter { position: relative; height: 12px; background: #E8EEF2; border-radius: 999px; margin: 8px 0 6px; }
+.meter i { position: absolute; inset-block: 0; inset-inline-start: 0; background: #D19A00; border-radius: 999px; }
+.meter b { position: absolute; top: -4px; width: 4px; height: 20px; background: var(--green); border-radius: 2px; transform: translateX(50%); }
+
+/* מפת חום */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); margin: 8px 0 10px; }
+.legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-inline-end: 4px; vertical-align: -2px; background: var(--c); }
+.h4 { --c: #2E9E5B; } .h3 { --c: #F2D16B; } .h2 { --c: #EE9B4A; } .h1 { --c: #D64C3F; } .h0 { --c: #E8EEF2; }
+.heat { display: grid; gap: 4px; }
+.hrow summary { display: grid; grid-template-columns: minmax(84px, 9.5em) 1fr 2.6em; gap: 8px; align-items: center; cursor: pointer; list-style: none; padding: 3px 0; }
+.hrow summary::-webkit-details-marker { display: none; }
+.hrow.all summary { font-weight: 800; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 2px; }
+.hn { font-size: 14px; line-height: 1.2; }
+.hc { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; }
+.hc i { height: 22px; border-radius: 4px; background: var(--c); }
+.hv { font-weight: 800; text-align: left; direction: ltr; font-size: 14px; }
+.hfoot { display: grid; grid-template-columns: minmax(84px, 9.5em) 1fr 2.6em; gap: 8px; font-size: 12px; color: var(--muted); }
+.hfoot .hm { display: flex; justify-content: space-between; }
+.hdet { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 4px; padding: 6px 0 10px; }
+.hdet span { background: var(--c); border-radius: 8px; padding: 4px; text-align: center; }
+.hdet small { display: block; font-size: 11px; opacity: .85; }
+.hdet b { font-size: 15px; }
+.hdet .h1, .hdet .h4 { color: #fff; }
