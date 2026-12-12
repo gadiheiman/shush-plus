@@ -5,9 +5,12 @@ const { hours, svc } = require('../lib.js');
 /** ממיר את הנתונים הגולמיים של מכבי */
 module.exports = function (raw) {
   const D = JSON.parse(fs.readFileSync(raw + '/maccabi.json', 'utf8'));
+  // שעות שנבדקו ידנית באתר מכבי – רק למרכזים שבנתונים הגולמיים אין להם שעות
+  const manual = fs.existsSync(raw + '/manual_hours.json') ? JSON.parse(fs.readFileSync(raw + '/manual_hours.json', 'utf8')) : {};
   const centersBy = {};
   D.services.filter((s) => s.chapter === 'מרכזים רפואיים').forEach((s) => {
-    (centersBy[s.city] = centersBy[s.city] || []).push({ n: s.name, t: s.city, a: s.address, p: s.phone, h: hours(s.hours), s: [] });
+    const h = s.hours || manual[s.name] || '';
+    (centersBy[s.city] = centersBy[s.city] || []).push({ n: s.name, t: s.city, a: s.address, p: s.phone, h: hours(h), s: [] });
   });
   const waitsBy = {};
   D.wait_city.forEach((w) => (waitsBy[w.city] = waitsBy[w.city] || []).push([w.specialty, w.median_days]));
