@@ -4,13 +4,14 @@ window.Router = (function () {
 
   /** מזהה הלשונית הנוכחית */
   function current() {
-    const id = location.hash.slice(1);
+    const id = location.hash.slice(1).split('?')[0]; // '#clinic?c=123' → clinic
     return views[id] ? id : 'clinic';
   }
 
   /** מציג את הלשונית הנוכחית ומסמן אותה בתפריט */
   function show() {
     const id = current();
+    window.S.writeUrl(); // שומר את המרפאה בכתובת גם אחרי מעבר לשונית
     document.querySelectorAll('section.view').forEach((s) => { s.hidden = s.id !== id; });
     document.querySelectorAll('nav.tabs a').forEach((a) => {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

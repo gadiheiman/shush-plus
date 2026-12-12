@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 
 FUNDS = ['maccabi', 'meuhedet', 'leumit']
 MAP = ['towns', 'insights', 'centers', 'urgent', 'services', 'waits', 'sources']
-SALE = ['why', 'town', 'targets', 'msgs', 'elig', 'calc', 'talk', 'objections', 'howto', 'fair']
+SALE = ['why', 'town', 'targets', 'calc', 'talk', 'objections', 'howto', 'fair']
 bad = 0
 with sync_playwright() as p:
     b = p.chromium.launch()

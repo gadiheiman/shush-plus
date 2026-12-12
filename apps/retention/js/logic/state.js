@@ -1,12 +1,21 @@
-/* מצב משותף: המרפאה שנבחרה. נשמר בדפדפן של המשתמש בלבד. */
+/* מצב משותף: המרפאה שנבחרה.
+   לא נשמר בדפדפן: כל כניסה לקישור נפתחת בלי מרפאה (כדי שלא "ננחת" על מרפאה שמישהו בחר קודם).
+   המרפאה נשמרת רק בכתובת (#clinic?c=קוד), כך שאפשר לשלוח קישור למרפאה מסוימת. */
 window.S = (function () {
-  const KEY = 'shush-retention-clinic';
+  const OLD_KEY = 'shush-retention-clinic';
   const subs = [];
   let code = null;
 
-  /** קריאה בטוחה מהאחסון המקומי */
+  /** קוד מרפאה מתוך הכתובת, אם יש */
+  function fromUrl() {
+    const m = decodeURIComponent(location.hash).match(/[?&]c=(\d+)/);
+    return m ? m[1] : null;
+  }
+
+  /** טעינה: רק מהכתובת. מוחק את הבחירה הישנה שנשמרה בדפדפן */
   function load() {
-    try { code = localStorage.getItem(KEY); } catch (e) { code = null; }
+    try { localStorage.removeItem(OLD_KEY); } catch (e) { /* אין אחסון */ }
+    code = fromUrl();
     if (code && !window.M.find(code)) code = null;
   }
 
@@ -15,15 +24,21 @@ window.S = (function () {
     return code ? window.M.find(code) : null;
   }
 
+  /** מעדכן את הכתובת בלי לטעון מחדש */
+  function writeUrl() {
+    const tab = location.hash.slice(1).split('?')[0] || 'clinic';
+    history.replaceState(null, '', '#' + tab + (code ? '?c=' + code : ''));
+  }
+
   /** בחירת מרפאה ועדכון כל המאזינים */
   function set(c) {
     code = c ? String(c.code) : null;
-    try { code ? localStorage.setItem(KEY, code) : localStorage.removeItem(KEY); } catch (e) { /* אין אחסון – ממשיכים */ }
+    writeUrl();
     subs.forEach((f) => f(clinic()));
   }
 
   /** הרשמה לשינוי מרפאה */
   function on(f) { subs.push(f); }
 
-  return { load, clinic, set, on };
+  return { load, clinic, set, on, writeUrl };
 })();

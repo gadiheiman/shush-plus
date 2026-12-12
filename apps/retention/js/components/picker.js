@@ -19,7 +19,7 @@ window.V.picker = (function () {
     const inp = document.getElementById('pick');
     fitWidth(inp, all);
     const cur = window.S.clinic();
-    if (cur) inp.value = window.M.label(cur);
+    if (cur) inp.value = window.M.label(cur); else setTimeout(() => inp.focus(), 0); // בלי מרפאה – מוכנים להקלדה
     window.Combo.attach(inp, { items: () => all, max: 15, onPick: (v) => { const c = window.M.find(v); if (c) window.S.set(c); } });
     inp.addEventListener('focus', () => inp.select()); // לחיצה על השדה מסמנת את הטקסט – אפשר מיד להקליד מרפאה אחרת
     document.getElementById('pick-clear').addEventListener('click', () => {

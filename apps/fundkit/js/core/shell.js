@@ -10,9 +10,9 @@ K.shell = (function () {
     const t = K.model.totals(), s = K.model.familySaving();
     const stats = [[t.none, 'יישובים בלי אף שירות של ' + M.name + ', מתוך ' + t.towns], [t.center, 'יישובים עם מרכז של ' + M.name],
       [s ? K.dom.ils(s.year) : '–', 'חיסכון שנתי למשפחה של 4 בביטוח המשלים (רובד עליון)']];
-    return '<header class="top"><img class="logo" src="kit/assets/logo.png" alt="שירות ושיווק שו״ש – עושים. משפיעים.">' +
+    return '<div class="hero"><header class="top"><img class="logo" src="kit/assets/logo.png" alt="שירות ושיווק שו״ש – עושים. משפיעים.">' +
       '<div><h1>' + esc(M.name) + ' בשרון-שומרון – מיפוי ומכירה</h1><p class="sub">' + esc(window.FUND_SALES.hook) + '</p></div></header>' +
-      '<div class="stats">' + stats.map((x) => '<div class="stat"><b>' + (typeof x[0] === 'number' ? num(x[0]) : esc(x[0])) + '</b><span>' + esc(x[1]) + '</span></div>').join('') + '</div>';
+      '<div class="stats">' + stats.map((x) => '<div class="stat"><b>' + (typeof x[0] === 'number' ? num(x[0]) : esc(x[0])) + '</b><span>' + esc(x[1]) + '</span></div>').join('') + '</div></div>';
   }
 
   /** פס מועד המעבר הקרוב */
