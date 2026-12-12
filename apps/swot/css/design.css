@@ -20,7 +20,7 @@ a { color: var(--brand); }
 .top-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 6px 16px; }
 .logo { gap: 8px; }
 .lg-img { width: 34px; height: 34px; }
-.lg-text b { font-size: 15px; } .lg-text b i { height: 12px; } .lg-text small { font-size: 11.5px; }
+.lg-text b { font-size: 15px; } .lg-text b i { height: 12px; } .lg-text small { font-size: 12.5px; }
 .nav { gap: 2px; margin-inline-start: 8px; }
 .nav a { color: var(--ink-2); padding: 6px 10px; border-radius: 8px; font-size: 14px; font-weight: 500; }
 .nav a:hover { background: var(--paper); color: var(--ink); }
@@ -72,7 +72,7 @@ span.good { color: var(--gain); font-weight: 600; } span.bad { color: var(--loss
 
 /* ---------- סרגל זרימה מפוצל ---------- */
 .fbar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; font-size: 13px; }
-.fbar small { color: var(--ink-2); font-size: 11.5px; }
+.fbar small { color: var(--ink-2); font-size: 12.5px; }
 .fj { color: var(--gain); font-weight: 600; } .fl { color: var(--loss); font-weight: 600; }
 .ftrack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--rule); gap: 2px; }
 .ftrack i { display: block; height: 100%; }
@@ -145,12 +145,12 @@ table.t { font-size: 13.5px; }
 .rv-n { font-weight: 600; font-size: 14px; } .rv-a, .rv-x { font-size: 12.5px; color: var(--ink-2); }
 .rv-x { margin-top: 2px; }
 .rv-km { text-align: end; font-weight: 700; font-size: 15px; white-space: nowrap; }
-.rv-km small { display: block; font-weight: 400; font-size: 11.5px; color: var(--ink-2); }
+.rv-km small { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-2); }
 .rv.near .rv-km { color: var(--loss); }
 .rv.near { background: color-mix(in srgb, var(--loss) 5%, var(--surface)); }
 
 /* מסך החיפוש */
-.finder { display: grid; gap: 8px; justify-items: center; text-align: center; padding: clamp(24px, 8vh, 72px) 4px 24px; }
+.finder { display: grid; gap: 8px; justify-items: center; text-align: center; padding: clamp(18px, 4vh, 40px) 4px 8px; }
 .finder h1 { font-size: clamp(26px, 5vw, 34px); font-weight: 700; }
 .finder > p { margin: 0; color: var(--ink-2); }
 .sbox { position: relative; width: min(560px, 100%); margin-top: 8px; text-align: start; }
@@ -173,4 +173,10 @@ table.t { font-size: 13.5px; }
 .nk-b { display: grid; min-width: 0; } .nk-b .rv-n { font-size: 13.5px; font-weight: 600; } .nk-b .rv-a { font-size: 12px; }
 .nk-d { font-weight: 700; white-space: nowrap; }
 .nk li.near { background: color-mix(in srgb, var(--loss) 6%, var(--surface)); } .nk li.near .nk-d { color: var(--loss); }
-.fund .rv-x { margin: 0; padding: 6px 12px 8px; font-size: 11.5px; color: var(--ink-2); border-top: 1px dashed var(--rule); }
+.fund .rv-x { margin: 0; padding: 6px 12px 8px; font-size: 12.5px; color: var(--ink-2); border-top: 1px dashed var(--rule); }
+
+/* מסך הפתיחה: מאזן המחוז ושתי רשימות קצרות (QA 12.12.2026) */
+.landing { margin-top: 18px; }
+.landing-cols { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
+@media (min-width: 1500px) { .landing-cols { grid-template-columns: 1fr 1fr; } }
+.landing h2, .landing-cols h2 { font-size: 1.1rem; margin: 0 0 8px; }

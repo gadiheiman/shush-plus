@@ -95,7 +95,7 @@ table.t td.cl { font-weight: 800; color: var(--blue); }
 
 /* גרף תקופות */
 .hist { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(46px, 1fr); gap: 6px; overflow-x: auto; padding-bottom: 4px; }
-.hc { display: grid; grid-template-rows: 70px 70px auto auto; gap: 0; text-align: center; font-size: 11.5px; }
+.hc { display: grid; grid-template-rows: 70px 70px auto auto; gap: 0; text-align: center; font-size: 12.5px; }
 .hup, .hdn { position: relative; }
 .hup i, .hdn i { position: absolute; inset-inline: 22%; border-radius: 4px; }
 .hup i { bottom: 0; background: var(--mint); } .hdn i { top: 0; background: var(--hot); opacity: .85; }

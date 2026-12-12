@@ -13,16 +13,6 @@ window.V.clinic = (function () {
       (pct != null ? ' · עזבו בשנה: ' + pct.toFixed(1) + '% מהמבוטחים' : '') + '</p></div>';
   }
 
-  /** ארבעת המספרים המרכזיים */
-  function kpis(c) {
-    const last = c.hist[c.hist.length - 1];
-    return '<div class="kpis">' +
-      '<div class="kpi"><b class="' + tone(c.bal) + '">' + signed(c.bal) + '</b><span>מאזן בשנה האחרונה</span></div>' +
-      '<div class="kpi"><b class="neg">' + num(c.left) + '</b><span>עזבו בשנה</span></div>' +
-      '<div class="kpi"><b>' + num(c.joined) + '</b><span>הצטרפו בשנה</span></div>' +
-      '<div class="kpi"><b class="' + tone(c.trend) + '">' + (c.trend == null ? '–' : signed(Math.round(c.trend))) + '</b><span>שינוי במאזן מול השנה שעברה' + (last ? ' (עד ' + esc(last[0]) + ')' : '') + '</span></div></div>';
-  }
-
   /** פסי סיבות העזיבה, עם פירוט שנפתח */
   function reasons(c) {
     if (!c.reasons.length) return '<div class="box"><h3>למה עוזבים</h3><p class="note">אין פירוט סיבות למרפאה הזו בדשבורד.</p></div>';
@@ -65,7 +55,7 @@ window.V.clinic = (function () {
   /** ציור הלשונית */
   function render(el, c) {
     if (!c) { window.V.overview.render(el); return; }
-    el.innerHTML = status(c) + action(c) + kpis(c) + window.V.balance.html(c) + '<div class="grid2">' + reasons(c) + '<div>' + survey(c) + threats(c).replace('<div class="box">', '<div class="box" style="margin-top:16px">') + '</div></div>';
+    el.innerHTML = status(c) + action(c) + window.V.balance.html(c) + '<div class="grid2">' + reasons(c) + '<div>' + survey(c) + threats(c).replace('<div class="box">', '<div class="box" style="margin-top:16px">') + '</div></div>';
   }
 
   return { render };

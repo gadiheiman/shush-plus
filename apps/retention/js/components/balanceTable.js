@@ -31,7 +31,8 @@ window.V.balance = (function () {
     const t = total(rs), max = Math.max(...rs.map((r) => Math.max(r[1], r[2])), 1);
     return '<div class="box bf"><h3>מאזן לפי קפיטציה – שנה אחורה</h3>' +
       '<div class="bf-sum"><div class="in"><b>' + num(t.j) + '</b><span>הצטרפו</span></div><div class="out"><b>' + num(t.l) + '</b><span>עזבו</span></div>' +
-      '<div class="bal ' + tone(t.b) + '"><b>' + signed(t.b) + '</b><span>מאזן השנה</span></div></div>' +
+      '<div class="bal ' + tone(t.b) + '"><b>' + signed(t.b) + '</b><span>מאזן השנה</span></div>' +
+      (c.trend != null ? '<div class="trd ' + tone(c.trend) + '"><b>' + signed(Math.round(c.trend)) + '</b><span>שינוי מול שנה שעברה</span></div>' : '') + '</div>' +
       '<div class="bf-head"><span></span><div class="bf-bars"><span>← הצטרפו</span><span>עזבו →</span></div><span>מאזן</span></div>' +
       rs.map((r) => row(r, max)).join('') +
       '<p class="note" style="margin-top:8px">כל שורה היא קפיטציה (תקופה דו-חודשית). מקור: דשבורד המרפאות.</p></div>';

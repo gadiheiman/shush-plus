@@ -5,14 +5,13 @@ K.shell = (function () {
   const C = K.common;
   let nameOf = {};
 
-  /** הכותרת העליונה: שם הקופה, משפט הפתיחה ושלושה מספרים אחידים */
+  /** הכותרת: משפט הפתיחה ושלושה מספרים אחידים, קומפקטית (שם האפליקציה כבר בפס העליון המשותף) */
   function header(M) {
     const t = K.model.totals(), s = K.model.familySaving();
-    const stats = [[t.none, 'יישובים בלי אף שירות של ' + M.name + ', מתוך ' + t.towns], [t.center, 'יישובים עם מרכז של ' + M.name],
-      [s ? K.dom.ils(s.year) : '–', 'חיסכון שנתי למשפחה של 4 בביטוח המשלים (רובד עליון)']];
-    return '<div class="hero"><header class="top"><img class="logo" src="kit/assets/logo.png" alt="שירות ושיווק שו״ש – עושים. משפיעים.">' +
-      '<div><h1>' + esc(M.name) + ' בשרון-שומרון – מיפוי ומכירה</h1><p class="sub">' + esc(window.FUND_SALES.hook) + '</p></div></header>' +
-      '<div class="stats">' + stats.map((x) => '<div class="stat"><b>' + (typeof x[0] === 'number' ? num(x[0]) : esc(x[0])) + '</b><span>' + esc(x[1]) + '</span></div>').join('') + '</div></div>';
+    const stats = [[t.none, 'יישובים בלי ' + M.name, 'מתוך ' + t.towns], [t.center, 'יישובים עם מרכז', 'של ' + M.name],
+      [s ? K.dom.ils(s.year) : '–', 'חיסכון בשנה', 'למשפחה של 4, משלים עליון']];
+    return '<div class="hero"><div class="hero-in"><p class="hook">' + esc(window.FUND_SALES.hook) + '</p>' +
+      '<div class="stats">' + stats.map((x) => '<div class="stat"><b>' + (typeof x[0] === 'number' ? num(x[0]) : esc(x[0])) + '</b><span>' + esc(x[1]) + '</span><small>' + esc(x[2]) + '</small></div>').join('') + '</div></div></div>';
   }
 
   /** פס מועד המעבר הקרוב */

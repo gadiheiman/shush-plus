@@ -30,7 +30,7 @@
     <div class="pick-row">
       <div class="pick-field"><input id="pick" type="search" placeholder="הקלידו שם מרפאה או יישוב" aria-label="המרפאה שלי"></div>
       <button id="pick-clear" type="button" class="ghost" aria-label="ניקוי הבחירה">ניקוי</button>
-      <a id="finder" class="finder-btn" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> המרפאה הקרובה לכתובת המבוטח</a>
+      <a id="finder" class="finder-btn" target="_blank" rel="noopener" aria-label="המרפאה הקרובה לכתובת המבוטח (נפתח בשו״ש פלוס)"><span aria-hidden="true">📍</span> <span class="fl">המרפאה הקרובה לכתובת המבוטח</span><span class="fs">מרפאה קרובה</span></a>
     </div>
   </div>
 
@@ -78,5 +78,6 @@
   <script src="js/components/scoreView.js"></script>
   <script src="js/router.js"></script>
   <script src="js/main.js"></script>
+<script src="shushbar.js" data-app="שימור ושירות" data-hide="header.top"></script>
 </body>
 </html>

@@ -181,7 +181,7 @@ h3.sec { margin: 6px 0 -4px; }
 .combo-list li.none { color: var(--muted); cursor: default; }
 
 /* מאזן לפי קפיטציה – תצוגת "פרפר" */
-.bf-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
+.bf-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 10px 0 14px; }
 .bf-sum > div { border-radius: 12px; padding: 8px 10px; text-align: center; }
 .bf-sum b { display: block; font-size: 24px; font-weight: 800; direction: ltr; }
 .bf-sum span { font-size: 13px; color: var(--muted); }
@@ -203,3 +203,4 @@ h3.sec { margin: 6px 0 -4px; }
 .bf-out b { color: var(--red); font-size: 13px; }
 .bf-bal { justify-self: center; min-width: 2.8em; text-align: center; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 2px 6px; background: var(--paper); direction: ltr; }
 .bf-bal.neg { background: var(--red-l); color: var(--red); } .bf-bal.pos { background: var(--green-l); color: var(--green); }
+.bf-sum .trd { background: var(--paper); } .bf-sum .trd.neg b { color: var(--red); } .bf-sum .trd.pos b { color: var(--green); }

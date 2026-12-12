@@ -46,3 +46,15 @@ footer { max-width: 1100px; margin: 0 auto; padding: 4px 16px 28px; color: var(-
   .tabs a[aria-current="page"] { background: var(--blue-l); color: var(--blue-d); }
   body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
+
+/* פס בחירת המרפאה – שורה אחת בטלפון: שדה, ניקוי וכפתור מרפאה קרובה קצר */
+.finder-btn .fs { display: none; }
+@media (max-width: 600px) {
+  .pickbar { padding: 8px 10px; }
+  .pick-l { display: none; }
+  .pick-row { flex-wrap: nowrap; gap: 6px; }
+  .pick-row input { min-height: 42px; font-size: 15px; }
+  .pickbar .ghost { padding: 0 10px; min-height: 42px; }
+  .finder-btn { flex: none; min-height: 42px; padding: 0 10px; font-size: 13px; }
+  .finder-btn .fl { display: none; } .finder-btn .fs { display: inline; }
+}

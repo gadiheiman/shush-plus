@@ -49,6 +49,7 @@ function indexHtml(f) {
 <!-- הדף נוצר אוטומטית ע"י tools/fundkit/build.js. הנתונים: data/map.js (מתוך raw/) ו-data/sales.js. הרכיבים: kit/ (מקור: apps/fundkit) -->
 <div id="app"></div>
 <script src="data/map.js"></script>
+<script src="shushbar.js" data-app="${n} – מיפוי ומכירה"></script>
 <script src="data/sales.js"></script>
 <script src="kit/vendor/pricing.js"></script>
 <script src="kit/vendor/pricingCalc.js"></script>

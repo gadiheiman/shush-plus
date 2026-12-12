@@ -31,13 +31,22 @@ window.ClinicList = (() => {
     const meta = [c.type, c.insured ? Fmt.num(c.insured) + ' מבוטחים' : '', sv ? 'סקר ' + sv[1] : ''].filter(Boolean).join(' · ');
     return FlowStats.row({ href: '#clinic/' + c.code, title: Fmt.esc(c.name), meta: Fmt.esc(meta), f: c.flow && c.flow[Store.state.per] });
   }
+  /** מסך פתיחה עם תוכן: מאזן המחוז, ומי צריכה תשומת לב ומי מובילה (לפי התקופה שנבחרה למעלה) */
+  function overview() {
+    const D = Store.data, per = Store.state.per;
+    const withFlow = D.clinics.filter(c => c.flow && c.flow[per]);
+    const by = (dir) => withFlow.slice().sort((a, b) => dir * (a.flow[per].b - b.flow[per].b)).slice(0, 5);
+    return `<section class="panel district landing"><h2>מאזן המחוז</h2>${FlowStats.hero(D.dflow)}</section>
+      <div class="landing-cols"><section class="panel"><h2>צריכות תשומת לב</h2>${by(1).map(row).join('')}</section>
+      <section class="panel"><h2>מובילות</h2>${by(-1).map(row).join('')}</section></div>`;
+  }
   function render(root) {
     root.innerHTML = `<section class="finder">
       <h1>איזו מרפאה?</h1>
       <p>שם המרפאה, היישוב, הרחוב או שם המנהל/ת</p>
       <div class="sbox"><input id="q" type="search" autocomplete="off" placeholder="לדוגמה: לב נתניה, טייבה, הרצל" aria-label="חיפוש מרפאה" aria-controls="sg">
       <ul id="sg" class="sg" role="listbox" hidden></ul></div>
-      <p class="fine">155 מרפאות ומרכזים בניתוח · אפשר גם לבחור <a href="#towns">לפי יישוב</a></p></section>`;
+      <p class="fine">155 מרפאות ומרכזים בניתוח · אפשר גם לבחור <a href="#towns">לפי יישוב</a></p></section>` + overview();
     const q = document.getElementById('q');
     let list = [];
     q.value = Store.state.q || '';
