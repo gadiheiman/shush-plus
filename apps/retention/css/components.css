@@ -53,7 +53,7 @@ details.sub .subs { padding: 4px 0 6px; font-size: 14px; color: var(--muted); pa
 
 /* הפעולה לחודש */
 .action { background: var(--blue-d); color: #fff; border-radius: 14px; padding: 16px; }
-.action b { color: #9FD0B0; font-size: 14px; display: block; margin-bottom: 4px; }
+.action b { color: #B5DB9C; font-size: 14px; display: block; margin-bottom: 4px; }
 .action p { font-size: 18px; font-weight: 500; }
 
 /* מתחרים קרובים */
@@ -99,7 +99,7 @@ th, td { text-align: start; padding: 8px 6px; border-top: 1px solid var(--line);
 th { font-size: 13px; color: var(--muted); font-weight: 500; border-top: 0; }
 td.num { text-align: left; font-weight: 700; }
 tr.click { cursor: pointer; }
-tr.click:hover { background: #F7FBF9; }
+tr.click:hover { background: #F7F9FC; }
 .scroll { overflow-x: auto; }
 
 /* מספרים עם סימן: המינוס תמיד משמאל למספר */
@@ -111,7 +111,7 @@ tr.click:hover { background: #F7FBF9; }
 .finder > span:first-child { font-size: 24px; }
 .finder b { display: block; font-size: 16px; }
 .finder small { color: var(--muted); font-size: 13px; }
-.finder:hover, .finder:focus-visible { background: #D9E8F7; }
+.finder:hover, .finder:focus-visible { background: #E6F1FA; }
 
 /* טבלת מאזן */
 .baltab tr.total td { border-top: 2px solid var(--ink); font-weight: 800; }
@@ -157,7 +157,7 @@ h3.sec { margin: 6px 0 -4px; }
 /* מפת חום */
 .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); margin: 8px 0 10px; }
 .legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-inline-end: 4px; vertical-align: -2px; background: var(--c); }
-.h4 { --c: #2E9E5B; } .h3 { --c: #F2D16B; } .h2 { --c: #EE9B4A; } .h1 { --c: #D64C3F; } .h0 { --c: #E8EEF2; }
+.h4 { --c: #3B7A1E; } .h3 { --c: #F2D16B; } .h2 { --c: #EE9B4A; } .h1 { --c: #D64C3F; } .h0 { --c: #E8EEF2; }
 .heat { display: grid; gap: 4px; }
 .hrow summary { display: grid; grid-template-columns: minmax(84px, 9.5em) 1fr 2.6em; gap: 8px; align-items: center; cursor: pointer; list-style: none; padding: 3px 0; }
 .hrow summary::-webkit-details-marker { display: none; }
@@ -197,7 +197,7 @@ h3.sec { margin: 6px 0 -4px; }
 .bf-in, .bf-out { display: flex; align-items: center; gap: 5px; height: 22px; }
 .bf-in { justify-content: flex-end; } /* הפס נוגע במרכז וצומח ימינה; המספר בקצה */
 .bf-in i, .bf-out i { display: block; height: 16px; border-radius: 6px; }
-.bf-in i { background: linear-gradient(270deg, #2E9E5B, #7CCB9A); order: 2; }
+.bf-in i { background: linear-gradient(270deg, #3B7A1E, #7CCB9A); order: 2; }
 .bf-in b { order: 1; color: var(--green); font-size: 13px; }
 .bf-out i { background: linear-gradient(90deg, #D64C3F, #EE9B8F); }
 .bf-out b { color: var(--red); font-size: 13px; }

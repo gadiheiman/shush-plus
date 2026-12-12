@@ -1,0 +1,38 @@
+/* clinics-theme.css – גשר עיצוב לדפי "ניתוח מרפאות" (נבנים בצ'אט "סטטוס מאזן").
+   מחליף את הסגול בצבעי לוגו שו״ש ואת Rubik ב-Heebo, בלי לגעת בקוד שנוצר.
+   נטען אחרי סגנונות הדף, ולכן html:root גובר על :root של הדף.
+   אם הדף נבנה מחדש – להוסיף שוב את שורת ה-link לקובץ הזה. */
+
+/* ---- צבעים: מצב בהיר ---- */
+html:root {
+  --pri: #0B6FC0;
+  --teal: #0B6FC0;
+  --teal-deep: #084F8A;
+  --teal-soft: #E6F1FA;
+  --tbg-bulb: #E6F1FA;
+  --pos: #3B7A1E;
+  --hero: linear-gradient(140deg, #084F8A, #0B6FC0);
+}
+
+/* ---- צבעים: מצב כהה (הדף מסמן אותו במחלקה body.dark) ---- */
+html body.dark {
+  --pri: #5AA8F0;
+  --teal: #5AA8F0;
+  --teal-deep: #8DB8E8;
+  --teal-soft: #12304A;
+  --tbg-bulb: #12304A;
+  --pos: #7CC85A;
+  --hero: linear-gradient(140deg, #08385F, #0B6FC0);
+}
+
+/* ---- צבעי "כללית" שנכתבו ישירות בקוד הדף ---- */
+html body .sector-reasons-panel[data-sector="כללי"]:hover { background: #E6F1FA; border-color: #0B6FC0; }
+html body .sector-reasons-panel[data-sector="כללי"] .reason-bar-fill { background: #0B6FC0; }
+html body.dark .wic-dot-clalit.on, html body.dark .wic-fill-clalit { background: #5AA8F0; }
+html body .joiners-card { box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 20px 50px rgba(11,111,192,.35); }
+
+/* ---- פונט: Heebo לכל הטקסט, חוץ מספרות במונו-ספייס ---- */
+html body,
+html body :is(h1, h2, h3, h4, h5, p, li, td, th, label, a, button, input, select, textarea, summary) {
+  font-family: "Heebo", "Segoe UI", Arial, sans-serif;
+}

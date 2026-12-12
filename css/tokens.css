@@ -1,20 +1,20 @@
 /* tokens.css – פלטת צבעים, טיפוגרפיה ומרווחים.
    רעיון הפריסה: מסגרת כחולה-עמוקה של כללית, וכל מסך מקבל צבע הדגשה משלו (--view-accent). */
 :root {
-  --bg: #eef3fa;
+  --bg: #F4F7FA;
   --surface: #ffffff;
   --surface-2: #f6f9fd;
   --ink-text: #0e1c38;
   --muted: #56658a;
   --line: #d8e1ee;
 
-  --blue: #0b5ed7;
-  --teal: #077a73;   /* כהה יותר לניגודיות 4.5:1 */
+  --blue: #0B6FC0;
+  --teal: #3B7A1E;   /* כהה יותר לניגודיות 4.5:1 */
   --coral: #b74b2e;
-  --violet: #6d4cf0;
+  --violet: #084F8A;
   --sun: #f0a500;
-  --mint: #0d7d50;
-  --pink: #c03578;
+  --mint: #3B7A1E;
+  --pink: #0B6FC0;
   --ink: #1d2c55;
 
   --hot: #c73929;
@@ -25,8 +25,8 @@
   --view-ink: color-mix(in srgb, var(--blue) 80%, var(--ink-text));   /* טקסט בצבע ההדגשה – נקבע לכל מסך ב-router.js */
   --on-accent: #ffffff;
 
-  --f-display: "Secular One", "Rubik", "Arial Hebrew", sans-serif;
-  --f-body: "Rubik", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+  --f-display: "Heebo", "Arial Hebrew", sans-serif;
+  --f-body: "Heebo", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
 
   --r: 16px;
   --r-sm: 10px;
@@ -38,7 +38,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0b1222; --surface: #121c33; --surface-2: #17233f; --ink-text: #e8eefb; --muted: #a2b1d1; --line: #26365a;
-    --blue: #5b9bff; --teal: #2fd0c3; --coral: #ff8a66; --violet: #9d86ff; --sun: #ffc23d; --mint: #3ad597; --pink: #ff6fb0; --ink: #9fb4e8;
+    --blue: #5AA8F0; --teal: #7CC85A; --coral: #ff8a66; --violet: #8DB8E8; --sun: #ffc23d; --mint: #7CC85A; --pink: #5AA8F0; --ink: #9fb4e8;
     --cool: #51638a; --on-accent: #0b1222;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -14px rgba(0, 0, 0, .6);
     color-scheme: dark;
@@ -46,7 +46,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #0b1222; --surface: #121c33; --surface-2: #17233f; --ink-text: #e8eefb; --muted: #a2b1d1; --line: #26365a;
-  --blue: #5b9bff; --teal: #2fd0c3; --coral: #ff8a66; --violet: #9d86ff; --sun: #ffc23d; --mint: #3ad597; --pink: #ff6fb0; --ink: #9fb4e8;
+  --blue: #5AA8F0; --teal: #7CC85A; --coral: #ff8a66; --violet: #8DB8E8; --sun: #ffc23d; --mint: #7CC85A; --pink: #5AA8F0; --ink: #9fb4e8;
   --cool: #51638a; --on-accent: #0b1222;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -14px rgba(0, 0, 0, .6);
   color-scheme: dark;

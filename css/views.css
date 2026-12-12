@@ -4,7 +4,7 @@
 .hero {
   display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center;
   padding: 28px; border-radius: 22px; color: #fff;
-  background: linear-gradient(135deg, #0b3fa8 0%, #0a5bd8 45%, #0aa39a 100%);
+  background: linear-gradient(135deg, #084F8A 0%, #0B6FC0 45%, #5BAA2E 100%);
   position: relative; overflow: hidden;
 }
 .hero::after { content: ""; position: absolute; inset-inline-start: -60px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; background: rgba(240, 165, 0, .28); }
@@ -13,10 +13,10 @@
 .hero h1 { font: 400 clamp(26px, 3.6vw, 40px)/1.2 var(--f-display); margin: 6px 0 10px; }
 .hero mark { background: none; color: #ffd36b; }
 .hero .lead { color: rgba(255, 255, 255, .88); margin-bottom: 16px; }
-.hero .btn-primary { background: #fff; color: #0a3fa8; }
+.hero .btn-primary { background: #fff; color: #084F8A; }
 .hero .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .5); }
 .hero-count { display: flex; gap: 16px; align-items: center; background: rgba(5, 20, 60, .35); border-radius: 18px; padding: 18px; backdrop-filter: blur(4px); }
-.hero-count-num { display: grid; place-items: center; min-width: 96px; height: 96px; border-radius: 50%; background: #ffd36b; color: #0a2a6b; }
+.hero-count-num { display: grid; place-items: center; min-width: 96px; height: 96px; border-radius: 50%; background: #ffd36b; color: #084F8A; }
 .hero-count-num b { font: 400 40px/1 var(--f-display); }
 .hero-count-num span { font-size: 13px; font-weight: 700; margin-top: -18px; }
 .hero-count-txt { display: grid; gap: 6px; flex: 1; }

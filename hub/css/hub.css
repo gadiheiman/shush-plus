@@ -2,11 +2,11 @@
 :root {
   --ink: #12304A;
   --muted: #5B7083;
-  --paper: #F4F8F6;
+  --paper: #F4F7FA;
   --card: #FFFFFF;
-  --green: #2E9B57;
-  --blue: #1565B8;
-  --line: #DCE6E1;
+  --green: #3B7A1E;
+  --blue: #0B6FC0;
+  --line: #DCE4EC;
 }
 * { box-sizing: border-box; }
 body {
@@ -30,7 +30,7 @@ h2 {
   margin: 0 4px 8px;
   font-size: 15px;
   font-weight: 700;
-  color: #1F7A42; /* ירוק כהה יותר לניגודיות AA */
+  color: #3B7A1E; /* ירוק כהה יותר לניגודיות AA */
 }
 .list {
   background: var(--card);
@@ -49,7 +49,7 @@ h2 {
   border-top: 1px solid var(--line);
 }
 .row:first-child { border-top: 0; }
-.row:hover { background: #F7FBF9; }
+.row:hover { background: #F7F9FC; }
 .row:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
 .txt { flex: 1; min-width: 0; }
 .txt b { display: block; font-size: 17px; font-weight: 700; color: var(--blue); }

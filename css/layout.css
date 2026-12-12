@@ -14,7 +14,7 @@ a { color: var(--blue); }
 .topbar {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 10px 20px; background: #0a2a6b; color: #fff;
+  padding: 10px 20px; background: #084F8A; color: #fff;
   background-image: radial-gradient(circle at 10% -40%, rgba(10, 163, 154, .55), transparent 55%), radial-gradient(circle at 95% 140%, rgba(109, 76, 240, .5), transparent 50%);
 }
 .brand { display: flex; align-items: center; gap: 10px; }
@@ -79,9 +79,9 @@ a { color: var(--blue); }
 /* ---- לוגו המחלקה בכותרת (shell.js · deptLogo) ---- */
 .dept-logo { display: flex; align-items: center; gap: 7px; background: #fff; border-radius: 14px; padding: 4px 12px 4px 8px; text-decoration: none; box-shadow: 0 2px 10px -4px rgba(0,0,0,.35); flex: none; }
 .dept-logo img { width: 34px; height: 34px; object-fit: contain; }
-.dept-logo b { display: flex; align-items: center; gap: 5px; font: 800 14px/1.1 "Rubik", sans-serif; }
-.dept-logo b i { width: 2px; height: 12px; background: #0B4A9C; border-radius: 2px; }
-.dept-logo small { display: block; font: 700 11px/1.2 "Rubik", sans-serif; margin-top: 1px; }
-.dept-logo .dg { color: #2E8B3A; } .dept-logo .db { color: #0B5CB0; }
+.dept-logo b { display: flex; align-items: center; gap: 5px; font: 800 14px/1.1 "Heebo", sans-serif; }
+.dept-logo b i { width: 2px; height: 12px; background: #0B6FC0; border-radius: 2px; }
+.dept-logo small { display: block; font: 700 11px/1.2 "Heebo", sans-serif; margin-top: 1px; }
+.dept-logo .dg { color: #3B7A1E; } .dept-logo .db { color: #0B6FC0; }
 .topbar > .brand { margin-inline-start: 4px; padding-inline-start: 12px; border-inline-start: 1px solid rgba(255,255,255,.25); }
 @media (max-width: 760px) { .dept-logo > span { display: none; } .dept-logo { padding: 3px; border-radius: 12px; } }

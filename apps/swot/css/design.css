@@ -2,13 +2,13 @@
    סרגל זרימה מפוצל, כותרת אחת דקה. נטען אחרון ודורס את הקודמים. */
 :root {
   --ink: #10233F; --ink-2: #4A5B75; --paper: #F2F5F9; --surface: #FFFFFF; --rule: #E1E7EF;
-  --brand: #0B5CB0; --gain: #2E8B3A; --loss: #C8452F;
+  --brand: #0B6FC0; --gain: #3B7A1E; --loss: #C8452F;
   --bg: var(--paper); --ink-text: var(--ink); --muted: var(--ink-2); --line: var(--rule);
   --blue: var(--brand); --mint: var(--gain); --hot: var(--loss);
-  --f-body: "IBM Plex Sans Hebrew", "Segoe UI", Arial, sans-serif; --f-display: var(--f-body);
+  --f-body: "Heebo", "Segoe UI", Arial, sans-serif; --f-display: var(--f-body);
   --r: 12px; --r-sm: 8px; --shadow: 0 1px 0 rgba(16,35,63,.04);
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #E7EDF6; --ink-2: #9FB0C8; --paper: #0D1626; --surface: #142036; --rule: #24334D; --brand: #5EA2EE; --gain: #5DBB67; --loss: #F07A63; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #E7EDF6; --ink-2: #9FB0C8; --paper: #0D1626; --surface: #142036; --rule: #24334D; --brand: #5EA2EE; --gain: #5BAA2E; --loss: #F07A63; } }
 body { font: 400 15px/1.55 var(--f-body); font-feature-settings: "tnum" 1; color: var(--ink); background: var(--paper); }
 h1, h2, h3 { font-family: var(--f-body); letter-spacing: -.01em; }
 a { color: var(--brand); }
