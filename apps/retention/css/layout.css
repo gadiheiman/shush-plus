@@ -6,7 +6,7 @@
 
 /* פס בחירת המרפאה – נדבק למעלה בזמן גלילה */
 .stick { position: sticky; top: 0; z-index: 20; }
-.pickbar { background: var(--blue-d); padding: 10px 16px; }
+.pickbar { background: var(--band); padding: 10px 16px; }
 .pick-l { display: block; color: #CFE2F3; font-size: 13px; font-weight: 500; max-width: 1100px; margin: 0 auto 4px; }
 .pick-row { display: flex; gap: 8px; max-width: 1100px; margin: 0 auto; }
 .pick-row input { flex: 1; font-size: 16px; padding: 10px 12px; min-height: 44px; border-radius: 10px; border: 0; }
@@ -57,4 +57,17 @@ footer { max-width: 1100px; margin: 0 auto; padding: 4px 16px 28px; color: var(-
   .pickbar .ghost { padding: 0 10px; min-height: 42px; }
   .finder-btn { flex: none; min-height: 42px; padding: 0 10px; font-size: 13px; }
   .finder-btn .fl { display: none; } .finder-btn .fs { display: inline; }
+}
+
+/* מצב כהה – כפתור "מרפאה קרובה" נשאר ירוק בהיר עם טקסט כהה */
+@media (prefers-color-scheme: dark) {
+  .finder-btn { color: #0D1826; }
+  .tabs a[aria-current="page"] { color: #E7EEF6; }
+}
+
+/* הדפסה: רק התוכן, על רקע לבן (12.12.2026) */
+@media print {
+  .pickbar, .stick, .tabs, .finder-btn, button { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  section, article, .card, .box { break-inside: avoid; box-shadow: none !important; }
 }

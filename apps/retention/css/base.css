@@ -14,7 +14,19 @@
   --amber: #8A5A00;
   --amber-l: #FFF3D6;
   --line: #DCE4EC;
+  --band: #084F8A; /* רקע פסים כהים */
 }
+
+/* מצב כהה – לפי הגדרת הטלפון/המחשב (12.12.2026) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #E7EEF6; --muted: #A3B4C6; --paper: #0D1826; --card: #14243A; --line: #27384F;
+    --green: #5BAA2E; --green-l: #1B3320; --blue: #4A9BE0; --blue-d: #8DB8E8; --blue-l: #12304A;
+    --red: #F28B82; --red-l: #3A1F1D; --amber: #F2C063; --amber-l: #3A2E12; --band: #10314F;
+    color-scheme: dark;
+  }
+}
+
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 120px; }
 body {

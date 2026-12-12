@@ -8,6 +8,17 @@
   --blue: #0B6FC0;
   --line: #DCE4EC;
 }
+
+/* מצב כהה – לפי הגדרת הטלפון/המחשב (12.12.2026) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #E7EEF6; --muted: #A3B4C6; --paper: #0D1826; --card: #14243A; --line: #27384F;
+    --green: #5BAA2E; --green-l: #1B3320; --blue: #4A9BE0; --blue-d: #8DB8E8; --blue-l: #12304A;
+    --red: #F28B82; --red-l: #3A1F1D; --amber: #F2C063; --amber-l: #3A2E12; --band: #10314F;
+    color-scheme: dark;
+  }
+}
+
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -57,3 +68,9 @@ h2 {
 .go { font-size: 24px; color: var(--green); line-height: 1; }
 
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 8px 16px 28px; }
+
+/* הדפסה: רשימת הקישורים עם הכתובות */
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  a[href^="http"]::after { content: " – " attr(href); font-size: 11px; color: #333; }
+}

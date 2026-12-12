@@ -52,7 +52,7 @@ details.sub summary::-webkit-details-marker { display: none; }
 details.sub .subs { padding: 4px 0 6px; font-size: 14px; color: var(--muted); padding-inline-start: 1em; }
 
 /* הפעולה לחודש */
-.action { background: var(--blue-d); color: #fff; border-radius: 14px; padding: 16px; }
+.action { background: var(--band); color: #fff; border-radius: 14px; padding: 16px; }
 .action b { color: #B5DB9C; font-size: 14px; display: block; margin-bottom: 4px; }
 .action p { font-size: 18px; font-weight: 500; }
 
@@ -70,7 +70,7 @@ details.sub .subs { padding: 4px 0 6px; font-size: 14px; color: var(--muted); pa
 .script .warn h3 { color: var(--red); }
 
 /* כרטיס למבוטח */
-.member { border: 2px solid var(--green); border-radius: 16px; padding: 18px; background: #fff; }
+.member { border: 2px solid var(--green); border-radius: 16px; padding: 18px; background: var(--card); }
 .member h2 { color: var(--green); }
 .member .hours { font-size: 14px; color: var(--muted); }
 .copyrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -175,7 +175,7 @@ h3.sec { margin: 6px 0 -4px; }
 .hdet .h1, .hdet .h4 { color: #fff; }
 
 /* רשימת ההשלמה האוטומטית */
-.combo-list { position: absolute; inset-inline: 0; top: 100%; z-index: 30; margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 61, 99, .18); max-height: 320px; overflow: auto; min-width: 100%; }
+.combo-list { position: absolute; inset-inline: 0; top: 100%; z-index: 30; margin: 4px 0 0; padding: 4px; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 61, 99, .18); max-height: 320px; overflow: auto; min-width: 100%; }
 .combo-list li { padding: 9px 10px; border-radius: 8px; cursor: pointer; color: var(--ink); font-size: 15px; }
 .combo-list li[aria-selected="true"], .combo-list li:hover { background: var(--blue-l); }
 .combo-list li.none { color: var(--muted); cursor: default; }

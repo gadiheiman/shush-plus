@@ -85,3 +85,12 @@ a { color: var(--blue); }
 .dept-logo .dg { color: #3B7A1E; } .dept-logo .db { color: #0B6FC0; }
 .topbar > .brand { margin-inline-start: 4px; padding-inline-start: 12px; border-inline-start: 1px solid rgba(255,255,255,.25); }
 @media (max-width: 760px) { .dept-logo > span { display: none; } .dept-logo { padding: 3px; border-radius: 12px; } }
+
+/* הדפסה: רק התוכן, על רקע לבן (12.12.2026) */
+@media print {
+  .topbar, .nav, .tabbar, .vg-tabs, .gs, .count-chip, .sources, .copy-btn { display: none !important; }
+  body, .layout, .content, .view { background: #fff !important; color: #000 !important; }
+  .layout { display: block !important; } .content { max-width: none !important; }
+  .card, article, section { break-inside: avoid; box-shadow: none !important; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10px; color: #555; }
+}
