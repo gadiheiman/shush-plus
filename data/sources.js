@@ -1,6 +1,7 @@
 /* מקורות – כל נתון באפליקציה מפנה למזהה מכאן */
 window.SOURCES = {
   btl25:   { t: 'ביטוח לאומי – חברות בקופות החולים 2025 (מרץ 2026)', u: 'https://www.btl.gov.il/Publications/survey/Documents/pirsumhaverut2025.pdf' },
+  btl26:   { t: 'ביטוח לאומי – סטטיסטיקה לפי יישוב: חברות בקופות החולים, מעודכן ל-1.11.2026', u: 'https://www.btl.gov.il/Mediniyut/Situation/statistics/BtlStatistics.aspx?id=7400&type=1' },
   btlMove: { t: 'ביטוח לאומי – סיכום מעברים בין הקופות 2025 (מפתח הקפיטציה 11/2025)', u: 'https://www.btl.gov.il/Mediniyut/Situation/haveruth1/2025/Documents/capitatia_112025.doc' },
   biz:     { t: 'ביזפורטל – "כללית 2026": בתי חולים, מרפאות, בתי מרקחת ותעריף מושלם (1.8.2026)', u: 'https://www.bizportal.co.il/guides/news/article/20039143' },
   bizFam:  { t: 'ביזפורטל – כמה עולה שב"ן למשפחה של 4 בכל קופה', u: 'https://www.bizportal.co.il/guides/news/article/20039153' },
@@ -11,9 +12,9 @@ window.SOURCES = {
   next:    { t: 'JDN – כללית NEXT: רפואה מרחוק עד הבית', u: 'https://www.jdn.co.il/health/2681163/' },
   eyes:    { t: 'בחדרי חרדים – כללית משיקה רופאי עיניים אונליין, מענה בתוך שעתיים (25.8.2026)', u: 'https://www.bhol.co.il/news/1732489' },
   complaints: { t: 'ישראל היום – דוח נציבות הקבילות: קבילות מוצדקות לכל 10,000 מבוטחים (2025)', u: 'https://www.israelhayom.co.il/health/article/21686191' },
-  mapMac:  { t: 'מיפוי מכבי במחוז – ספר השירות של מכבי, 15.11.2026', u: 'https://claude.ai/artifact/UANjt1xcurqmHftRVsMJ9S' },
-  mapMeu:  { t: 'מיפוי מאוחדת במחוז – אתר מאוחדת, 29.10–15.11.2026', u: 'https://claude.ai/artifact/Y8GRJrshHDDFmgmh4YGziD' },
-  mapLeu:  { t: 'מיפוי לאומית במחוז – אתר לאומית, 29.10–15.11.2026', u: 'https://claude.ai/artifact/SaW5vEKj94ya8k4YQLhRhg' },
+  mapMac:  { t: 'מיפוי מכבי במחוז – ספר השירות של מכבי, 10.12.2026', u: 'https://claude.ai/artifact/6UniP5wyRw297qdv8ueU3c' },
+  mapMeu:  { t: 'מיפוי מאוחדת במחוז – אתר מאוחדת, 29.10–15.11.2026', u: 'https://claude.ai/artifact/DcVdDAwzbAxoBYuzHwiBkf' },
+  mapLeu:  { t: 'מיפוי לאומית במחוז – אתר לאומית, 29.10–15.11.2026', u: 'https://claude.ai/artifact/StmCnMhtDSGv3MqDPcTT7F' },
   clalitNear: { t: 'כללית קרובה אליי – מאגר יחידות כללית (nearme.clalit.co.il), נאסף 16.11.2026', u: 'https://nearme.clalit.co.il/' },
   osm:     { t: 'OpenStreetMap – מיקומי רחובות ומספרי בתים (Geofabrik, 15.11.2026)', u: 'https://download.geofabrik.de/asia/israel-and-palestine.html' },
   streets: { t: 'רשימת יישובים ורחובות בישראל (05/2026)', u: 'https://github.com/GabMic/israeli-cities-and-streets-list' },
