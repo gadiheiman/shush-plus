@@ -10,11 +10,12 @@
       h('b', null, d), h('span', null, ` ימים להגשה · מעבר ב-${U.shortDate(w.effective)}`));
   }
 
-  /* ראשי הפרקים בתפריט. מסך יכול להופיע ביותר מפרק אחד (מחשבון שב"ן) */
+  /* ראשי הפרקים בתפריט. מסך יכול להופיע ביותר מפרק אחד (מחשבון שב"ן).
+     'retain' ו-'objections' הם לשוניות בתוך המסך המאוחד "התנגדויות" – הקישור פותח את הלשונית המתאימה */
   const SECTIONS = [
     { title: 'שימור ושירות', icon: '🤝', cls: 'sec-retain', items: ['clinic', 'retain', 'calc'] },
-    { title: 'גיוס', icon: '🚀', cls: 'sec-recruit', items: ['home', 'town', 'objections', 'calc', 'why', 'switch', 'train', 'call'] },
-    { title: 'ארבע הקופות', icon: '📊', cls: 'sec-funds', items: ['compare', 'buzz', 'news'] }
+    { title: 'גיוס', icon: '🚀', cls: 'sec-recruit', items: ['talk', 'town', 'objections', 'whyswitch', 'calc', 'train'] },
+    { title: 'ארבע הקופות', icon: '📊', cls: 'sec-funds', items: ['funds'] }
   ];
 
   /** קישור למסך */
@@ -62,7 +63,7 @@
   const TABS = [
     { id: 'clinic', label: 'שיוך' },
     { id: 'retain', label: 'שימור' },
-    { id: 'home', label: 'פתיחה' },
+    { id: 'talk', label: 'שיחה' },
     { id: 'objections', label: 'התנגדויות' }
   ];
 

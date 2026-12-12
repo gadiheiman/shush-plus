@@ -61,7 +61,7 @@
       clinic: 'המרפאה הקרובה לכתובת', retain: 'מבוטח כללית שרוצה לעזוב', town: 'יישוב + קופה = משפט פתיחה', call: 'תסריט שנבנה לפי המבוטח', objections: 'מה עונים כשאומרים "לא"',
       calc: 'כמה המשפחה תחסוך בשב"ן', why: '10 יתרונות עם מקור', switch: 'מועדים ושלבים', train: 'בוחן קצר לפני משמרת'
     };
-    return h('div', { class: 'launch' }, Router.list().filter((v) => v.id !== 'home').map((v) =>
+    return h('div', { class: 'launch' }, Router.screens().filter((v) => v.id !== 'talk').map((v) =>
       h('a', { class: 'launch-card', href: '#' + v.id, style: { '--c': `var(--${v.color})` } },
         h('span', { class: 'launch-ic', 'aria-hidden': 'true' }, v.icon),
         h('strong', null, v.title), h('small', null, hints[v.id] || ''))));
