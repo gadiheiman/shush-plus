@@ -20,7 +20,7 @@
 
   /** תוצאה: חיסכון חודשי ושנתי + פירוט */
   function result() {
-    const tier = local.vs === 'meuhedet' ? 'basic' : local.tier;
+    const tier = local.tier;
     const c = PricingCalc.familyCost('clalit', tier, local.ages);
     const o = PricingCalc.familyCost(local.vs, tier, local.ages);
     const diff = o.total - c.total;
@@ -62,9 +62,10 @@
         h('div', { class: 'split' },
           h('section', { class: 'card' },
             h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'משווים מול'), UI.chips({ label: 'קופה', items: VS, value: local.vs, onChange: (id) => { local.vs = id; rerender(); } })),
-            local.vs === 'maccabi'
-              ? h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'רובד'), UI.chips({ label: 'רובד', items: TIERS, value: local.tier, onChange: (id) => { local.tier = id; rerender(); } }))
-              : h('p', { class: 'fine' }, 'במאוחדת ההשוואה ברובד הבסיסי (עדיף מול מושלם זהב). לרובד העליון ראו את הגרף.'),
+            h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'רובד'), UI.chips({ label: 'רובד', items: TIERS, value: local.tier, onChange: (id) => { local.tier = id; rerender(); } })),
+            local.vs === 'meuhedet' && local.tier === 'top'
+              ? h('p', { class: 'fine' }, 'מאוחדת שיא נרכש מעל עדיף, לכן המחיר כולל את שניהם. מהילד הרביעי ואילך השיא ללא עלות (משלמים רק עדיף).')
+              : null,
             h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'בני המשפחה'), familyEditor(rerender))),
           result()),
         family4Chart());

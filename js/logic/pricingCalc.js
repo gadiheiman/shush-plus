@@ -23,7 +23,8 @@
       let p = priceForAge(plan.bands, age);
       if (age <= 18 && kids.includes(age)) {
         childNo += 1;
-        if (plan.freeFromChild && childNo >= plan.freeFromChild) p = 0;
+        // מהילד ה-N ואילך: חינם, או רק החלק שאינו בהטבה (freeKeep, למשל עדיף בתוך שיא)
+        if (plan.freeFromChild && childNo >= plan.freeFromChild) p = plan.freeKeep ? priceForAge(plan.freeKeep, age) : 0;
       }
       return { age, price: p };
     });
