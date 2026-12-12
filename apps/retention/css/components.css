@@ -204,3 +204,21 @@ h3.sec { margin: 6px 0 -4px; }
 .bf-bal { justify-self: center; min-width: 2.8em; text-align: center; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 2px 6px; background: var(--paper); direction: ltr; }
 .bf-bal.neg { background: var(--red-l); color: var(--red); } .bf-bal.pos { background: var(--green-l); color: var(--green); }
 .bf-sum .trd { background: var(--paper); } .bf-sum .trd.neg b { color: var(--red); } .bf-sum .trd.pos b { color: var(--green); }
+
+/* "איפה לפעול קודם" – רשימת כרטיסים במקום טבלה (12.12.2026).
+   פס צבע בצד מסמן את המצב, והתווית קצרה ונשארת בשורה אחת. */
+.prio-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.prio { --c: var(--amber); display: grid; gap: 4px; padding: 10px 14px; border: 1px solid var(--line); border-inline-start: 5px solid var(--c);
+  border-radius: 12px; background: var(--card); cursor: pointer; }
+.prio.red { --c: var(--red); }
+.prio:hover, .prio:focus-visible { background: var(--blue-l); outline: none; }
+.prio-main { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.prio-name { font-size: 16px; }
+.prio-st { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--amber); white-space: nowrap; }
+.prio-st i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.prio.red .prio-st, .prio-st.red { color: var(--red); }
+.prio-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; }
+.prio-bal { font-weight: 800; font-size: 16px; }
+.prio-why { color: var(--muted); }
+.prio-legend { margin-top: 6px; line-height: 1.8; }
+.prio-legend .prio-st { margin-inline-end: 2px; }
