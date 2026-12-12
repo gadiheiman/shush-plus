@@ -1,0 +1,147 @@
+/* swot.css – רכיבי המסכים: כרטיסים, רשת SWOT, מסננים, פסי סקר, טבלאות */
+.view-head { display: grid; gap: 6px; }
+.view-head h1 { font: 400 clamp(26px, 3.4vw, 36px)/1.2 var(--f-display); }
+.lead { color: var(--muted); max-width: 70ch; margin: 0; }
+.kicker { font-size: 13px; font-weight: 700; color: var(--blue); }
+.fine { font-size: 13px; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; box-shadow: var(--shadow); display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card h2 { font: 400 21px/1.3 var(--f-display); }
+.grid { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kpi b { display: block; font: 400 34px/1 var(--f-display); color: var(--c, var(--blue)); }
+.kpi span { color: var(--muted); font-size: 14px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-text); font: 500 15px var(--f-body); cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--blue); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.spread { justify-content: space-between; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--line); }
+.pill.good { background: color-mix(in srgb, var(--mint) 14%, transparent); color: var(--mint); border-color: transparent; }
+.pill.bad { background: color-mix(in srgb, var(--hot) 13%, transparent); color: var(--hot); border-color: transparent; }
+
+/* מסננים */
+.filters { display: grid; gap: 10px; grid-template-columns: 2fr repeat(4, 1fr); }
+.filters input, .filters select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-text); font: 15px var(--f-body); }
+@media (max-width: 860px) { .filters { grid-template-columns: 1fr 1fr; } .filters .q-search { grid-column: 1 / -1; } }
+
+/* רשימת מרפאות */
+.list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.item { display: grid; gap: 6px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: inherit; box-shadow: var(--shadow); border-inline-start: 5px solid var(--edge, var(--cool)); }
+.item:hover { border-color: var(--blue); }
+.item h3 { font-size: 17px; }
+.item .meta { font-size: 13.5px; color: var(--muted); }
+.mini { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12.5px; }
+.mini span { padding: 1px 8px; border-radius: 8px; background: var(--surface-2); }
+.mini .s { color: var(--mint); } .mini .w { color: var(--hot); } .mini .o { color: var(--blue); } .mini .t { color: var(--coral); }
+
+/* רשת SWOT */
+.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .swot { grid-template-columns: 1fr; } }
+.q { background: var(--surface); border-radius: var(--r); padding: 14px 16px; box-shadow: var(--shadow); border-top: 6px solid var(--c); }
+.q h3 { display: flex; align-items: baseline; gap: 8px; font: 400 21px/1.2 var(--f-display); color: color-mix(in srgb, var(--c) 85%, var(--ink-text)); margin-bottom: 6px; }
+.q h3 small { font: 500 13px var(--f-body); color: var(--muted); }
+.q ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.q li { padding: 7px 10px; background: var(--surface-2); border-radius: 10px; line-height: 1.5; }
+.q li .src { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.q li.hi { border-inline-start: 4px solid var(--c); font-weight: 500; }
+.q .none { color: var(--muted); font-size: 14px; }
+.q-s { --c: var(--mint); } .q-w { --c: var(--hot); } .q-o { --c: var(--blue); } .q-t { --c: var(--coral); }
+
+/* מה עושים */
+.act { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 760px) { .act { grid-template-columns: 1fr; } }
+.act div { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.act b { display: block; font-size: 13px; color: var(--muted); }
+
+/* פסי סקר */
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: 150px 1fr 60px; gap: 8px; align-items: center; font-size: 14px; }
+.bar .track { position: relative; height: 12px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+.bar .fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 6px; background: var(--fc); }
+.bar .tgt { position: absolute; inset-block: -2px; width: 2px; background: var(--ink-text); opacity: .6; }
+.bar .v { font-weight: 700; color: var(--fc); text-align: end; }
+@media (max-width: 520px) { .bar { grid-template-columns: 110px 1fr 46px; font-size: 13px; } }
+
+/* טבלאות */
+table.t { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.t th, table.t td { padding: 8px; border-bottom: 1px solid var(--line); text-align: center; }
+table.t th:first-child, table.t td:first-child { text-align: start; }
+table.t thead th { background: var(--surface-2); }
+table.t td.cl { font-weight: 800; color: var(--blue); }
+.scroll { overflow-x: auto; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font: 500 14px var(--f-body); color: var(--ink-text); cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on-accent); }
+.empty { color: var(--muted); text-align: center; padding: 30px; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } .kpis .card { padding: 14px; } @media (max-width: 520px) { .kpis { grid-template-columns: 1fr 1fr; } .kpi b { font-size: 28px; } }
+
+/* קוביות מצטרפים/עוזבים/מאזן */
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fb { border-radius: 10px; padding: 6px 8px; text-align: center; background: var(--surface-2); }
+.fb span { display: block; font-size: 12px; color: var(--muted); }
+.fb b { font: 400 20px/1.2 var(--f-display); }
+.fb-j b { color: var(--mint); } .fb-l b { color: var(--hot); }
+.fb-b { border: 1.5px solid var(--line); }
+.fb-b.good { background: color-mix(in srgb, var(--mint) 12%, transparent); border-color: transparent; }
+.fb-b.bad { background: color-mix(in srgb, var(--hot) 11%, transparent); border-color: transparent; }
+.fb-b.good b { color: var(--mint); } .fb-b.bad b { color: var(--hot); }
+.flow.big .fb { padding: 12px; } .flow.big b { font-size: 30px; }
+.flow-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; color: var(--muted); }
+
+/* סיכום מעל הרשימה */
+.sumbar { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+@media (max-width: 700px) { .sumbar { grid-template-columns: 1fr; } }
+.sumbar .lbl { font-weight: 700; }
+
+/* גרף תקופות */
+.hist { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(46px, 1fr); gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.hc { display: grid; grid-template-rows: 70px 70px auto auto; gap: 0; text-align: center; font-size: 11.5px; }
+.hup, .hdn { position: relative; }
+.hup i, .hdn i { position: absolute; inset-inline: 22%; border-radius: 4px; }
+.hup i { bottom: 0; background: var(--mint); } .hdn i { top: 0; background: var(--hot); opacity: .85; }
+.hup { border-bottom: 1.5px solid var(--ink-text); }
+.hb { font-weight: 800; margin-top: 4px; } .hb.good { color: var(--mint); } .hb.bad { color: var(--hot); }
+.hl { color: var(--muted); white-space: nowrap; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: middle; }
+.dot.j { background: var(--mint); } .dot.l { background: var(--hot); }
+.fb b { white-space: nowrap; } @media (max-width: 520px) { .flow.big b { font-size: 22px; } .fb b { font-size: 17px; } }
+
+/* פס מאזן (כמו בדשבורד סטטוס מאזן) */
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.st { text-align: center; padding: 10px 6px; display: grid; gap: 2px; }
+.st + .st { border-inline-start: 1px solid var(--line); }
+.st span { font-size: 12.5px; color: var(--muted); }
+.st b { font: 800 30px/1.1 var(--f-body); color: var(--ink-text); }
+.st b.good { color: var(--mint); } .st b.bad { color: var(--hot); }
+.st small { font-size: 12px; color: var(--muted); }
+.yoy { margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 14.5px; }
+.good-t { color: var(--mint); font-weight: 700; } .bad-t { color: var(--hot); font-weight: 700; } .-t { font-weight: 700; }
+.ptable th, .ptable td { white-space: nowrap; }
+.ptable .tot { background: color-mix(in srgb, var(--violet) 12%, transparent); font-weight: 800; }
+.pt-tabs { margin-bottom: 8px; }
+.pt-tabs button { flex: 1 1 0; }
+
+/* כרטיסי יישובים במסך הבית */
+.towns { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.town { display: grid; gap: 10px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); text-decoration: none; color: inherit; }
+.town:hover { border-color: var(--blue); transform: translateY(-1px); }
+.town .rank { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #0B4A9C; color: #fff; font-weight: 800; font-size: 14px; flex: none; }
+.town h3 { font: 400 22px/1.2 var(--f-display); }
+.town .meta { font-size: 13.5px; color: var(--muted); }
+.town .go { font-size: 13.5px; font-weight: 700; color: var(--blue); }
+@media (max-width: 520px) { .st b { font-size: 23px; } .towns { grid-template-columns: 1fr; } }
+.sec { font: 400 24px/1.2 var(--f-display); margin-top: 6px; } details.card summary { cursor: pointer; list-style: none; } details.card summary::-webkit-details-marker { display: none; } details.card summary::before { content: "▸ "; } details[open].card summary::before { content: "▾ "; }
+
+/* סרגל סינון המאזן – דביק מתחת לכותרת */
+.perbar { position: sticky; top: var(--top-h, 62px); z-index: 9; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pb-in { max-width: 1200px; margin: 0 auto; padding: 8px clamp(14px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pb-t { font-weight: 700; font-size: 14px; }
+.pb-lbl { font-size: 13px; color: var(--muted); }
+.pb-sp { flex: 1 1 auto; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; font: 500 14px var(--f-body); color: var(--ink-text); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: #0B4A9C; color: #fff; }
+@media (max-width: 640px) { .pb-sp { display: none; } .seg button { padding: 6px 10px; font-size: 13px; } .pb-lbl { width: 100%; order: 9; } }
+
+/* יעד מגע נוח בנייד לבורר התקופה (12.12.2026) */
+.seg button { min-height: 32px; }

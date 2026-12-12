@@ -13,9 +13,9 @@ window.SOURCES = {
   next:    { t: 'JDN – כללית NEXT: רפואה מרחוק עד הבית', u: 'https://www.jdn.co.il/health/2681163/' },
   eyes:    { t: 'בחדרי חרדים – כללית משיקה רופאי עיניים אונליין, מענה בתוך שעתיים (25.8.2026)', u: 'https://www.bhol.co.il/news/1732489' },
   complaints: { t: 'ישראל היום – דוח נציבות הקבילות: קבילות מוצדקות לכל 10,000 מבוטחים (2025)', u: 'https://www.israelhayom.co.il/health/article/21686191' },
-  mapMac:  { t: 'מיפוי מכבי במחוז – ספר השירות של מכבי, 10.12.2026', u: 'https://claude.ai/artifact/6UniP5wyRw297qdv8ueU3c' },
-  mapMeu:  { t: 'מיפוי מאוחדת במחוז – אתר מאוחדת, 10–11.12.2026', u: 'https://claude.ai/artifact/DcVdDAwzbAxoBYuzHwiBkf' },
-  mapLeu:  { t: 'מיפוי לאומית במחוז – אתר לאומית, 10–11.12.2026', u: 'https://claude.ai/artifact/StmCnMhtDSGv3MqDPcTT7F' },
+  mapMac:  { t: 'מיפוי מכבי במחוז – ספר השירות של מכבי, 10.12.2026', u: 'https://gadiheiman.github.io/shush-plus/apps/maccabi/' },
+  mapMeu:  { t: 'מיפוי מאוחדת במחוז – אתר מאוחדת, 10–11.12.2026', u: 'https://gadiheiman.github.io/shush-plus/apps/meuhedet/' },
+  mapLeu:  { t: 'מיפוי לאומית במחוז – אתר לאומית, 10–11.12.2026', u: 'https://gadiheiman.github.io/shush-plus/apps/leumit/' },
   clalitNear: { t: 'כללית קרובה אליי – מאגר יחידות כללית (nearme.clalit.co.il), נאסף 16.11.2026', u: 'https://nearme.clalit.co.il/' },
   osm:     { t: 'OpenStreetMap – מיקומי רחובות ומספרי בתים (Geofabrik, 15.11.2026)', u: 'https://download.geofabrik.de/asia/israel-and-palestine.html' },
   streets: { t: 'רשימת יישובים ורחובות בישראל (05/2026)', u: 'https://github.com/GabMic/israeli-cities-and-streets-list' },
@@ -26,7 +26,7 @@ window.SOURCES = {
   kamazeMv:{ t: 'כמה זה – מעבר קופה: הרצף הביטוחי נשמר והמידע הרפואי עובר', u: 'https://www.kamaze.co.il/health/Reviews/14933/Health-Fund-Transition/Changing-Health-Fund-Transition' },
   accenture: { t: 'Accenture – נאמנות מבוטחים בביטוח בריאות: קלות השימוש מכפילה את השימור (2023)', u: 'https://ACCENTURE.com/content/dam/accenture/final/accenture-com/document-2/Health-Payer-Loyalty-Accenture.pdf' },
   whatsapp:{ t: 'JDN – כללית משיקה מענה מרפאתי בווטסאפ (050-2602700)', u: 'https://www.jdn.co.il/?p=1996437' },
-  yahalom: { t: 'סקר יהלום – מדד "כל השאלות", מצטבר ינואר–אוקטובר 2026 (אפליקציית ניתוח מרפאות מחוז שו״ש)', u: 'https://claude.ai/artifact/SCLrYKAWFzHcTwv6KQ3Yju' },
+  yahalom: { t: 'סקר יהלום – מדד "כל השאלות", מצטבר ינואר–אוקטובר 2026 (אפליקציית ניתוח מרפאות מחוז שו״ש)', u: 'https://gadiheiman.github.io/shush-plus/apps/clinics-mahoz/' },
   osrm:    { t: 'OSRM – מרחקי נסיעה בכביש לפי OpenStreetMap', u: 'https://project-osrm.org/' },
   kz:      { t: 'כל זכות – מעבר בין קופות חולים', u: 'https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%91%D7%A8_%D7%91%D7%99%D7%9F_%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%97%D7%95%D7%9C%D7%99%D7%9D' }
 };

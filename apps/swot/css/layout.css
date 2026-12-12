@@ -1,0 +1,34 @@
+/* layout.css – מסגרת: כותרת עליונה עם ניווט, אזור תוכן, כותרת תחתונה */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink-text); font: 400 16px/1.6 var(--f-body); }
+h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: balance; }
+a { color: var(--view-ink); }
+.top { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px clamp(12px, 3vw, 28px); background: #0B4A9C; color: #fff; box-shadow: 0 4px 18px -10px rgba(0,0,0,.5); }
+.nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav a { color: #dbe8ff; text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+.nav a:hover { background: rgba(255,255,255,.1); }
+.nav a[aria-current="page"] { background: #fff; color: #0B4A9C; font-weight: 700; }
+.view { max-width: 1200px; margin: 0 auto; padding: clamp(14px, 3vw, 28px); display: grid; gap: 18px; outline: none; }
+.foot { max-width: 1200px; margin: 0 auto; padding: 8px 28px 40px; font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) { .top { padding: 8px 10px; } }
+
+/* לוגו המחלקה בכותרת – כותרת לבנה כדי שצבעי הלוגו (ירוק וכחול) ייראו כמו במקור */
+.top { background: #fff; color: #0B4A9C; border-bottom: 3px solid transparent; border-image: linear-gradient(90deg, #0B6FC0, #5BAA2E) 1; box-shadow: 0 6px 20px -14px rgba(11,74,156,.45); }
+.brand { display: flex; align-items: center; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Rubik", sans-serif; }
+.lg-img { width: 52px; height: 52px; object-fit: contain; }
+.lg-text b { display: flex; align-items: center; gap: 7px; font-size: 19px; font-weight: 800; line-height: 1.1; }
+.lg-text b i { width: 2px; height: 17px; background: #0B4A9C; border-radius: 2px; }
+.lg-text small { display: block; font-size: 13px; font-weight: 700; margin-top: 2px; }
+.lg-g { color: #2E8B3A; } .lg-b { color: #0B5CB0; }
+.app-name { border-inline-start: 1px solid #d8e1ee; padding-inline-start: 16px; color: #0e1c38; }
+.app-name b { display: block; font: 400 19px/1.1 var(--f-display); color: #0B4A9C; }
+.app-name small { display: block; font-size: 12px; color: #56658a; }
+.nav a { color: #0B4A9C; }
+.nav a:hover { background: #eef3fa; }
+.nav a[aria-current="page"] { background: #0B4A9C; color: #fff; }
+.lg-full { display: block; width: min(260px, 60vw); height: auto; margin: 0 auto; }
+.hero-logo { background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 18px; display: grid; place-items: center; }
+@media (max-width: 640px) { .app-name { display: none; } .lg-img { width: 42px; height: 42px; } .lg-text b { font-size: 16px; } .lg-text small { font-size: 12px; } }

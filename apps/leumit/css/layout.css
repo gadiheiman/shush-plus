@@ -1,0 +1,55 @@
+/* מעטפת העמוד: רצועת כותרת כהה, ניווט דביק, ושכבת ליטוש לרכיבים */
+
+/* ---------- רצועת כותרת ---------- */
+.hero { background: var(--hero-bg); color: var(--hero-fg); }
+.hero-inner {
+  max-width: 1180px; margin: 0 auto; display: grid; gap: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 36px;
+}
+.hero .eyebrow { color: var(--hero-accent); }
+.hero h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
+.hero p { max-width: 68ch; color: var(--hero-muted); font-size: 1.05rem; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.hero .meta span { font-size: .82rem; border: 1px solid var(--hero-line); border-radius: 999px; padding: 2px 10px; color: var(--hero-muted); }
+
+/* ---------- ניווט דביק ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.jump-inner {
+  max-width: 1180px; margin: 0 auto; display: flex; gap: 4px; overflow-x: auto; padding-block: 8px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.jump a { flex: none; text-decoration: none; color: var(--muted); border-radius: 8px; padding: 6px 12px; font-size: .92rem; font-weight: 700; }
+.jump a:hover { color: var(--accent); background: var(--accent-soft); }
+section[id^="s-"] { scroll-margin-top: 70px; }
+
+/* ---------- ליטוש ---------- */
+.page { padding-block: 32px 72px; gap: 48px; }
+.section-head { border-top: 0; padding-top: 0; }
+.section-head h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
+.kpis { border: 0; background: transparent; gap: 12px; }
+.kpi { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.kpi:nth-child(-n+3) { background: var(--accent-soft); border-color: transparent; }
+.kpi .v { font-size: 2.1rem; }
+.insight, .center, .svc, .detail, .table-wrap { box-shadow: 0 1px 2px var(--shadow); }
+.insight h3 { font-size: 1.12rem; }
+.center header h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
+
+/* ---------- מפת כיסוי ---------- */
+.cov { display: grid; gap: 18px; }
+.cov-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; color: var(--muted); }
+.cov-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.cov-group { display: grid; gap: 8px; }
+.cov-group h3 { display: flex; gap: 10px; align-items: baseline; }
+.cov-group h3 small { font-weight: 400; color: var(--muted); font-size: .85rem; }
+.tiles { display: flex; flex-wrap: wrap; gap: 4px; }
+.tile {
+  font: inherit; font-size: .78rem; border: 0; border-radius: 6px; padding: 4px 8px; cursor: pointer;
+  background: var(--bad-soft); color: var(--bad);
+}
+.tile.partial { background: var(--warn-soft); color: var(--warn); }
+.tile.center { background: var(--ok); color: var(--surface); font-weight: 700; }
+.tile:hover { outline: 2px solid var(--accent); }
+.swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }

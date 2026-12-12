@@ -1,0 +1,7 @@
+/* print.css – הדפסה נקייה של כרטיס מרפאה/יישוב */
+.top, .foot, .no-print, .filters { display: none !important; }
+body { background: #fff; }
+.card, .q { box-shadow: none !important; break-inside: avoid; }
+.view { padding: 0; }
+
+.view::before { content: ""; display: block; height: 70px; background: url(../assets/logo-full.png) right center / contain no-repeat; margin-bottom: 10px; }

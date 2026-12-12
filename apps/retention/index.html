@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שו״ש · שימור ושירות</title>
+<meta name="claude:search" content="ערכת שימור ושירות לצוותי מרפאות ולצוותי שימור: בוחרים מרפאה ורואים מאזן, סיבות עזיבה, מתחרים קרובים וסקר שירות, ומקבלים תסריט שיחת שימור לפי סיבה, כרטיס שירותים למבוטח, רגעי אמת ופרוטוקול טיפול בתלונה. עברית, מימין לשמאל, מותאם לטלפון.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- כותרת עליונה -->
+  <header class="top">
+    <img class="logo" src="assets/logo.png" alt="שירות ושיווק שו״ש – עושים. משפיעים.">
+    <div>
+      <h1>שימור ושירות</h1>
+      <p class="sub">לשמור על כל מבוטח: מי בסיכון, למה עוזבים ומה אומרים</p>
+    </div>
+  </header>
+
+  <!-- בחירת מרפאה ולשוניות – נדבקים למעלה בזמן גלילה -->
+  <div class="stick">
+  <div class="pickbar">
+    <label for="pick" class="pick-l">המרפאה שלי</label>
+    <div class="pick-row">
+      <input id="pick" list="pick-list" placeholder="הקלידו שם מרפאה או יישוב" autocomplete="off">
+      <button id="pick-clear" type="button" class="ghost" aria-label="ניקוי הבחירה">ניקוי</button>
+    </div>
+    <datalist id="pick-list"></datalist>
+  </div>
+
+  <!-- לשוניות -->
+  <nav class="tabs" aria-label="חלקי הערכה">
+    <a href="#clinic">המרפאה</a>
+    <a href="#talk">שיחת שימור</a>
+    <a href="#card">מה מגיע לך כאן</a>
+    <a href="#moments">רגעי אמת</a>
+    <a href="#complaint">טיפול בתלונה</a>
+    <a href="#score">מדד שירות</a>
+  </nav>
+  </div>
+
+  <main>
+    <section id="clinic" class="view"></section>
+    <section id="talk" class="view" hidden></section>
+    <section id="card" class="view" hidden></section>
+    <section id="moments" class="view" hidden></section>
+    <section id="complaint" class="view" hidden></section>
+    <section id="score" class="view" hidden></section>
+  </main>
+
+  <footer id="foot"></footer>
+
+  <!-- נתונים -->
+  <script src="data/retention.js"></script>
+  <script src="data/playbook.js"></script>
+  <!-- לוגיקה -->
+  <script src="js/logic/dom.js"></script>
+  <script src="js/logic/model.js"></script>
+  <script src="js/logic/state.js"></script>
+  <!-- רכיבים -->
+  <script src="js/components/picker.js"></script>
+  <script src="js/components/overview.js"></script>
+  <script src="js/components/clinicView.js"></script>
+  <script src="js/components/talkView.js"></script>
+  <script src="js/components/cardView.js"></script>
+  <script src="js/components/momentsView.js"></script>
+  <script src="js/components/complaintView.js"></script>
+  <script src="js/components/scoreView.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
