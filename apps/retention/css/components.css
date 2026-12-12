@@ -173,3 +173,9 @@ h3.sec { margin: 6px 0 -4px; }
 .hdet small { display: block; font-size: 11px; opacity: .85; }
 .hdet b { font-size: 15px; }
 .hdet .h1, .hdet .h4 { color: #fff; }
+
+/* רשימת ההשלמה האוטומטית */
+.combo-list { position: absolute; inset-inline: 0; top: 100%; z-index: 30; margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 61, 99, .18); max-height: 320px; overflow: auto; min-width: 100%; }
+.combo-list li { padding: 9px 10px; border-radius: 8px; cursor: pointer; color: var(--ink); font-size: 15px; }
+.combo-list li[aria-selected="true"], .combo-list li:hover { background: var(--blue-l); }
+.combo-list li.none { color: var(--muted); cursor: default; }

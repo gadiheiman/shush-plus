@@ -25,7 +25,7 @@ K.shell = (function () {
   function nav(M) {
     const sub = (sec, tabs) => '<nav class="subtabs" data-sec="' + sec + '" aria-label="חלקי ה' + (sec === 'map' ? 'מיפוי' : 'מכירה') + '">' +
       tabs.map(([id, t]) => { nameOf[sec + '-' + id] = t; return '<a href="#' + sec + '-' + id + '">' + esc(t) + '</a>'; }).join('') + '</nav>';
-    return '<div class="stick"><nav class="maintabs" aria-label="מיפוי או מכירה"><a href="#map-insights" data-sec="map">מיפוי ' + esc(M.name) + '</a>' +
+    return '<div class="stick"><nav class="maintabs" aria-label="מיפוי או מכירה"><a href="#map-towns" data-sec="map">מיפוי ' + esc(M.name) + '</a>' +
       '<a href="#sale-why" data-sec="sale">מכירה למבוטחי ' + esc(M.name) + '</a></nav>' + sub('map', C.MAP_TABS) + sub('sale', C.SALE_TABS) + '</div>';
   }
 

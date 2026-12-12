@@ -65,7 +65,7 @@ window.V.clinic = (function () {
   /** ציור הלשונית */
   function render(el, c) {
     if (!c) { window.V.overview.render(el); return; }
-    el.innerHTML = status(c) + window.V.finder.html() + action(c) + kpis(c) + window.V.balance.html(c) + '<div class="grid2">' + reasons(c) + '<div>' + survey(c) + threats(c).replace('<div class="box">', '<div class="box" style="margin-top:16px">') + '</div></div>';
+    el.innerHTML = status(c) + action(c) + kpis(c) + window.V.balance.html(c) + '<div class="grid2">' + reasons(c) + '<div>' + survey(c) + threats(c).replace('<div class="box">', '<div class="box" style="margin-top:16px">') + '</div></div>';
   }
 
   return { render };

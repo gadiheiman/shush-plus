@@ -28,10 +28,10 @@
   <div class="pickbar">
     <label for="pick" class="pick-l">המרפאה שלי</label>
     <div class="pick-row">
-      <input id="pick" list="pick-list" placeholder="הקלידו שם מרפאה או יישוב" autocomplete="off">
+      <div class="pick-field"><input id="pick" type="search" placeholder="הקלידו שם מרפאה או יישוב" aria-label="המרפאה שלי"></div>
       <button id="pick-clear" type="button" class="ghost" aria-label="ניקוי הבחירה">ניקוי</button>
+      <a id="finder" class="finder-btn" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> המרפאה הקרובה לכתובת המבוטח</a>
     </div>
-    <datalist id="pick-list"></datalist>
   </div>
 
   <!-- לשוניות -->
@@ -66,7 +66,7 @@
   <script src="js/logic/links.js"></script>
   <!-- רכיבים -->
   <script src="js/components/picker.js"></script>
-  <script src="js/components/finderLink.js"></script>
+  <script src="js/components/combo.js"></script>
   <script src="js/components/balanceTable.js"></script>
   <script src="js/components/docsPopup.js"></script>
   <script src="js/components/overview.js"></script>

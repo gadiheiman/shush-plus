@@ -24,9 +24,9 @@ FUNDS.forEach((f) => {
 });
 
 /* ---------- index.html אחיד לכל קופה ---------- */
-const SCRIPTS = ['core/dom', 'core/common', 'core/model', 'core/router', 'core/shell',
-  'map/townCard', 'map/insights', 'map/coverage', 'map/towns', 'map/centers', 'map/urgent', 'map/services', 'map/waits', 'map/workshops', 'map/sources',
-  'sales/townLines', 'sales/why', 'sales/targets', 'sales/town', 'sales/calc', 'sales/talk', 'sales/objections', 'sales/howto', 'sales/fair', 'main'];
+const SCRIPTS = ['core/dom', 'core/common', 'core/model', 'core/combo', 'core/share', 'core/router', 'core/shell',
+  'map/townCard', 'map/insights', 'map/towns', 'map/centers', 'map/urgent', 'map/services', 'map/waits', 'map/sources',
+  'sales/townLines', 'sales/why', 'sales/targets', 'sales/town', 'sales/msgs', 'sales/elig', 'sales/calc', 'sales/talk', 'sales/objections', 'sales/howto', 'sales/fair', 'main'];
 const NAMES = { maccabi: 'מכבי', meuhedet: 'מאוחדת', leumit: 'לאומית' };
 
 /** בונה את דף ה-HTML של קופה */

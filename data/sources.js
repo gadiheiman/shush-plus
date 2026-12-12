@@ -7,6 +7,7 @@ window.SOURCES = {
   bizFam:  { t: 'ביזפורטל – כמה עולה שב"ן למשפחה של 4 בכל קופה', u: 'https://www.bizportal.co.il/guides/news/article/20039153' },
   bizMac:  { t: 'ביזפורטל – "מכבי 2026": תעריף זהב ושלי (1.8.2026)', u: 'https://www.bizportal.co.il/guides/news/article/20039144' },
   meuShia: { t: 'אתר מאוחדת – מאוחדת שיא, תעריפים ותקנון (1.7.2026)', u: 'https://www.meuhedet.co.il/%D7%91%D7%99%D7%98%D7%95%D7%97%D7%99%D7%9D/%D7%9E%D7%90%D7%95%D7%97%D7%93%D7%AA-%D7%A9%D7%99%D7%90/%D7%AA%D7%A2%D7%A8%D7%99%D7%A4%D7%99%D7%9D-%D7%95%D7%AA%D7%A7%D7%A0%D7%95%D7%9F/' },
+  leuSite: { t: 'אתר לאומית – דמי הביטוח החודשיים, לאומית כסף וזהב (נבדק 12.12.2026)', u: 'https://www.leumit.co.il/insurance-policies/leumit-silver-and-gold/leumit-gold-premium/' },
   bizMeu:  { t: 'ביזפורטל – "מאוחדת 2026": תעריף עדיף (7/2026)', u: 'https://www.bizportal.co.il/guides/news/article/20039145' },
   kamaze:  { t: 'כמה זה – מחירון ביטוחים משלימים (ילד רביעי בפלטינום ללא תשלום)', u: 'https://www.kamaze.co.il/Health/Reviews/14651/Health-Fund-Transition/price-list' },
   meir:    { t: 'JDN – בתי החולים של כללית מובילים את הסקר הלאומי לחוויית המטופל (תשפ"ה)', u: 'https://www.jdn.co.il/health/2513590/' },

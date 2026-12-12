@@ -2,6 +2,7 @@
 (function () {
   window.S.load();
   window.V.picker.init();
+  document.getElementById('finder').href = window.LINKS.finder; // כפתור קבוע בפס העליון
   window.Router.init();
   document.getElementById('foot').textContent =
     'מקורות: דשבורד המרפאות (מאזן וסיבות עזיבה), סקר יהלום, ספר השירות של כללית ומיפוי הקופות · עודכן ' +

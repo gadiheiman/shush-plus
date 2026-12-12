@@ -121,3 +121,29 @@ button.main { font: inherit; font-weight: 700; background: var(--green); color: 
   .stat b { font-size: 19px; } .stat span { font-size: 12px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* השלמה אוטומטית */
+.combo { position: relative; flex: 1 1 260px; max-width: 420px; }
+.combo input { width: 100%; }
+.combo-list { position: absolute; inset-inline: 0; top: 100%; z-index: 30; margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 61, 99, .18); max-height: 320px; overflow: auto; }
+.combo-list li { padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+.combo-list li[aria-selected="true"], .combo-list li:hover { background: var(--blue-l); }
+.combo-list li.none { color: var(--muted); cursor: default; }
+
+/* תובנות קצרות */
+.ins-list { display: grid; gap: 6px; }
+details.ins { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; border-inline-start: 5px solid var(--c, var(--blue)); }
+details.ins summary { list-style: none; cursor: pointer; display: grid; gap: 1px; }
+details.ins summary::-webkit-details-marker { display: none; }
+details.ins summary b { font-size: 15px; }
+details.ins summary span { font-size: 14px; color: var(--muted); }
+details.ins p { font-size: 14px; margin: 6px 0 2px; }
+.ins.i-gap { --c: var(--red); } .ins.i-strength { --c: #D19A00; } .ins.i-structure { --c: var(--blue); }
+
+/* הודעות, וואטסאפ וזכאות */
+.msg { background: var(--paper); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; }
+a.wa { font-weight: 700; background: #25D366; color: #fff; border-radius: 10px; padding: 10px 16px; text-decoration: none; }
+.res { border-radius: 12px; padding: 12px 14px; margin-top: 12px; } .res b { font-size: 18px; }
+.res.yes { background: var(--green-l); } .res.yes > b { color: var(--green); }
+.res.no { background: var(--red-l); } .res.no > b { color: var(--red); }
+.filters .lbl input { min-width: 0; }

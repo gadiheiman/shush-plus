@@ -12,7 +12,7 @@ K.router = (function () {
     const h = decodeURIComponent(location.hash.slice(1));
     if (h === 'mechira' || h === 'sale') return 'sale-why';
     const id = h.split('?')[0];
-    return views[id] ? id : 'map-insights';
+    return views[id] ? id : 'map-towns';
   }
 
   /** פרמטר מהכתובת, למשל #map-towns?t=הרצליה */
@@ -31,7 +31,7 @@ K.router = (function () {
     K.shell.mark(id);
     host.innerHTML = '';
     views[id](host);
-    host.focus({ preventScroll: true });
+    if (!host.contains(document.activeElement)) host.focus({ preventScroll: true }); // לא לגנוב פוקוס משדה חיפוש שהחלק עצמו פתח
   }
 
   /** הפעלה */

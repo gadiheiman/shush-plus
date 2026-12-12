@@ -1,8 +1,8 @@
-/* calculator.js – מחשבון חיסכון בביטוח המשלים: משפחה לפי גילים, מול מכבי או מאוחדת */
+/* calculator.js – מחשבון חיסכון בביטוח המשלים: משפחה לפי גילים, מול מכבי, מאוחדת או לאומית */
 (function () {
   const { h } = DOM;
   const local = { vs: 'maccabi', tier: 'top', ages: [40, 38, 12, 8] };
-  const VS = [{ id: 'maccabi', name: 'מכבי' }, { id: 'meuhedet', name: 'מאוחדת' }];
+  const VS = [{ id: 'maccabi', name: 'מכבי' }, { id: 'meuhedet', name: 'מאוחדת' }, { id: 'leumit', name: 'לאומית' }];
   const TIERS = [{ id: 'basic', name: 'רובד בסיסי' }, { id: 'top', name: 'רובד עליון' }];
 
   /** עורך בני משפחה: שורה לכל אחד עם גיל */

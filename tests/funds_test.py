@@ -3,8 +3,8 @@ import sys
 from playwright.sync_api import sync_playwright
 
 FUNDS = ['maccabi', 'meuhedet', 'leumit']
-MAP = ['insights', 'coverage', 'towns', 'centers', 'urgent', 'services', 'waits', 'workshops', 'sources']
-SALE = ['why', 'targets', 'town', 'calc', 'talk', 'objections', 'howto', 'fair']
+MAP = ['towns', 'insights', 'centers', 'urgent', 'services', 'waits', 'sources']
+SALE = ['why', 'town', 'targets', 'msgs', 'elig', 'calc', 'talk', 'objections', 'howto', 'fair']
 bad = 0
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -27,8 +27,11 @@ with sync_playwright() as p:
                     if w == 390: pg.screenshot(path=f'/tmp/fk_{f}_{sec}_{t}.png', full_page=True)
             # חיפושים
             pg.evaluate("location.hash='#map-towns'"); pg.wait_for_timeout(100)
-            pg.fill('#f-q', 'הרצ'); pg.wait_for_timeout(100); n = pg.locator('#t-body tr').count()
-            pg.click('#t-body tr'); pg.wait_for_timeout(100); det = pg.locator('#t-detail .town').count()
+            pg.click('#t-q'); pg.keyboard.type('הרצ'); pg.wait_for_timeout(150); n = pg.locator('.combo-list li[data-i]').count()
+            pg.locator('.combo-list li[data-i]').first.click(); pg.wait_for_timeout(150); det = pg.locator('#t-detail .town').count()
+            pg.evaluate("location.hash='#sale-town'"); pg.wait_for_timeout(100)
+            pg.click('#tw'); pg.keyboard.type('טייב'); pg.wait_for_timeout(150); pg.keyboard.press('Enter'); pg.wait_for_timeout(150)
+            det = det and pg.locator('#tw-out .saybox li').count()
             pg.evaluate("location.hash='#map-services'"); pg.wait_for_timeout(100)
             pg.fill('#s-q', 'נתניה'); pg.wait_for_timeout(150); s = pg.locator('#s-body tr').count()
             pg.goto(f'http://localhost:8811/apps/{f}/index.html#mechira'); pg.wait_for_timeout(300)
