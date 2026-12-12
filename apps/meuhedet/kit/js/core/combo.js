@@ -60,8 +60,11 @@ window.Combo = (function () {
       else if (e.key === 'Enter' && !box.hidden && rows[act]) { pick(rows[act]); e.preventDefault(); }
       else if (e.key === 'Escape') { box.hidden = true; inp.setAttribute('aria-expanded', 'false'); }
     });
-    // pointerdown לפני blur – כדי שהלחיצה לא תאבד בטלפון
-    box.addEventListener('pointerdown', (e) => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(rows[+li.dataset.i]); } });
+    // השדה לא מאבד פוקוס בלחיצה על הרשימה; הבחירה עצמה ב-click, כדי שהלחיצה לא "תיפול" על מה שמתחת לרשימה
+    // (קודם הבחירה הייתה ב-pointerdown, הרשימה נסגרה, וה-click נחת על הכפתור שמתחתיה – למשל הקישור לשו״ש פלוס)
+    box.addEventListener('pointerdown', (e) => e.preventDefault());
+    box.addEventListener('mousedown', (e) => e.preventDefault());
+    box.addEventListener('click', (e) => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); e.stopPropagation(); pick(rows[+li.dataset.i]); } });
     inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement === inp) return; box.hidden = true; inp.setAttribute('aria-expanded', 'false'); }, 150)); // לא לסגור אם המשתמש חזר לשדה
     return { pick, norm };
   }

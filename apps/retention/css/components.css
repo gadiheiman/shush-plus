@@ -179,3 +179,27 @@ h3.sec { margin: 6px 0 -4px; }
 .combo-list li { padding: 9px 10px; border-radius: 8px; cursor: pointer; color: var(--ink); font-size: 15px; }
 .combo-list li[aria-selected="true"], .combo-list li:hover { background: var(--blue-l); }
 .combo-list li.none { color: var(--muted); cursor: default; }
+
+/* מאזן לפי קפיטציה – תצוגת "פרפר" */
+.bf-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
+.bf-sum > div { border-radius: 12px; padding: 8px 10px; text-align: center; }
+.bf-sum b { display: block; font-size: 24px; font-weight: 800; direction: ltr; }
+.bf-sum span { font-size: 13px; color: var(--muted); }
+.bf-sum .in { background: var(--green-l); } .bf-sum .in b { color: var(--green); }
+.bf-sum .out { background: var(--red-l); } .bf-sum .out b { color: var(--red); }
+.bf-sum .bal { background: var(--blue-l); } .bf-sum .bal.neg b { color: var(--red); } .bf-sum .bal.pos b { color: var(--green); }
+.bf-row, .bf-head { display: grid; grid-template-columns: 5.6em 1fr 3.2em; gap: 8px; align-items: center; }
+.bf-row { padding: 5px 0; border-top: 1px solid var(--line); }
+.bf-head { font-size: 12px; color: var(--muted); }
+.bf-head .bf-bars span { text-align: center; }
+.bf-p { font-size: 14px; white-space: nowrap; }
+.bf-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.bf-in, .bf-out { display: flex; align-items: center; gap: 5px; height: 22px; }
+.bf-in { justify-content: flex-end; } /* הפס נוגע במרכז וצומח ימינה; המספר בקצה */
+.bf-in i, .bf-out i { display: block; height: 16px; border-radius: 6px; }
+.bf-in i { background: linear-gradient(270deg, #2E9E5B, #7CCB9A); order: 2; }
+.bf-in b { order: 1; color: var(--green); font-size: 13px; }
+.bf-out i { background: linear-gradient(90deg, #D64C3F, #EE9B8F); }
+.bf-out b { color: var(--red); font-size: 13px; }
+.bf-bal { justify-self: center; min-width: 2.8em; text-align: center; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 2px 6px; background: var(--paper); direction: ltr; }
+.bf-bal.neg { background: var(--red-l); color: var(--red); } .bf-bal.pos { background: var(--green-l); color: var(--green); }
