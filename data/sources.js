@@ -3,6 +3,7 @@ window.SOURCES = {
   btl25:   { t: 'ביטוח לאומי – חברות בקופות החולים 2025 (מרץ 2026)', u: 'https://www.btl.gov.il/Publications/survey/Documents/pirsumhaverut2025.pdf' },
   btl26:   { t: 'ביטוח לאומי – סטטיסטיקה לפי יישוב: חברות בקופות החולים, מעודכן ל-1.11.2026', u: 'https://www.btl.gov.il/Mediniyut/Situation/statistics/BtlStatistics.aspx?id=7400&type=1' },
   btlMove: { t: 'ביטוח לאומי – סיכום מעברים בין הקופות 2025 (מפתח הקפיטציה 11/2025)', u: 'https://www.btl.gov.il/Mediniyut/Situation/haveruth1/2025/Documents/capitatia_112025.doc' },
+  shabanDec: { t: 'כללית – "השוואת תעריפי שב"ן – דצמבר 2026" (טבלה פנימית, לשימוש פנימי בלבד)', u: '' },
   biz:     { t: 'ביזפורטל – "כללית 2026": בתי חולים, מרפאות, בתי מרקחת ותעריף מושלם (1.8.2026)', u: 'https://www.bizportal.co.il/guides/news/article/20039143' },
   bizFam:  { t: 'ביזפורטל – כמה עולה שב"ן למשפחה של 4 בכל קופה', u: 'https://www.bizportal.co.il/guides/news/article/20039153' },
   bizMac:  { t: 'ביזפורטל – "מכבי 2026": תעריף זהב ושלי (1.8.2026)', u: 'https://www.bizportal.co.il/guides/news/article/20039144' },

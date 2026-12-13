@@ -90,7 +90,7 @@
   function sources() {
     return h('details', { class: 'sources' },
       h('summary', null, 'מקורות הנתונים'),
-      h('ol', null, Object.values(SOURCES).map((s) => h('li', null, h('a', { href: s.u, target: '_blank', rel: 'noopener' }, s.t)))),
+      h('ol', null, Object.values(SOURCES).map((s) => h('li', null, s.u ? h('a', { href: s.u, target: '_blank', rel: 'noopener' }, s.t) : s.t))),
       h('p', { class: 'fine' }, 'נתוני ארבע הקופות אומתו מול אתרי הקופות ב-11.12.2026 (פרטים במסך "מה השתנה"). לפני הצגה למבוטח – לאמת תורים, שעות ומחירים במערכות כללית. לשימוש פנימי של צוותי כללית מחוז שרון-שומרון.'));
   }
 

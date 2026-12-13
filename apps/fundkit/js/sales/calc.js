@@ -9,7 +9,7 @@ K.router.add('sale-calc', function (el) {
   if (!fundPlan) {
     const top = P.family4.top, cl = top.find((x) => x[2]), f = top.find((x) => x[0].startsWith(M.name));
     el.innerHTML = head('מחשבון חיסכון', 'הביטוח המשלים: כמה משלמת משפחה בחודש.') +
-      '<div class="box"><p>ל' + esc(M.name) + ' אין במקורות שבדקנו תעריף לפי גיל, ולכן אין מחשבון מלא. זו ההשוואה למשפחה של זוג בני 40 ושני ילדים (ביזפורטל):</p>' +
+      '<div class="box"><p>ל' + esc(M.name) + ' אין במקורות שבדקנו תעריף לפי גיל, ולכן אין מחשבון מלא. זו ההשוואה למשפחה של זוג בני 40 ושני ילדים (טבלת תעריפי שב"ן 12/2026):</p>' +
       '<table><tbody>' + top.map((x) => '<tr' + (x[2] || x === f ? ' class="hl"' : '') + '><td>' + esc(x[0]) + '</td><td class="num">' + x[1].toFixed(2) + ' ₪</td></tr>').join('') + '</tbody></table>' +
       (f ? '<div class="big"><b>' + ils((f[1] - cl[1]) * 12) + '</b><span>חיסכון שנתי במעבר לכללית (רובד עליון)</span></div>' : '') +
       '<p class="note">לאמת מול התעריף העדכני לפני הצגה למבוטח.</p></div>';

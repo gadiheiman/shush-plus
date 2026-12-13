@@ -50,7 +50,7 @@
           h('span', { class: 'bar-label' }, n), h('span', { class: 'bar' }, h('i', { style: { width: (v / max) * 100 + '%' } })), h('b', { class: 'bar-val' }, U.num(v) + ' ₪'))));
     };
     return UI.card('משפחה של 4 (זוג בני 40 ושני ילדים) – לחודש',
-      block('רובד עליון', F.top), block('רובד בסיסי', F.basic), U.srcLink(F.src, 'ביזפורטל'));
+      block('רובד עליון', F.top), block('רובד בסיסי', F.basic), U.srcLink(F.src, 'טבלת תעריפי שב"ן 12/2026'));
   }
 
   Router.register({

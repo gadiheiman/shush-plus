@@ -47,6 +47,8 @@
   function srcLink(id, label) {
     const s = window.SOURCES[id];
     if (!s) return null;
+    // מקור פנימי בלי קישור – תווית בלבד
+    if (!s.u) return DOM.h('span', { class: 'src', title: s.t }, label || 'מקור');
     return DOM.h('a', { class: 'src', href: s.u, target: '_blank', rel: 'noopener', title: s.t }, label || 'מקור');
   }
 
