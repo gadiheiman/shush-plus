@@ -1,6 +1,6 @@
 """מריץ את מנוע ה-SWOT על כל המרפאות והיישובים ומפיק data/swot.js לאפליקציה."""
 import json, collections, datetime
-import swot, towns, research, topics
+import swot, towns, research, topics, why
 
 def action_hint(sw):
     """שורת 'מה עושים מחר בבוקר': החולשה החזקה + ההזדמנות החזקה."""
@@ -62,6 +62,10 @@ def main():
     tsum = topics.build(clinics, tw, tctx['market'])
     json.dump({k: v for k, v in tsum.items() if k != 'tab'}, open('/home/claude/swot/topics_summary.json', 'w'), ensure_ascii=False)
     json.dump(tsum['tab'], open('/home/claude/swot/topics_by_town.json', 'w'), ensure_ascii=False)
+    # בלי שיעור עזיבה ומצטרפים לקפיטציה בחולשות, ולכל חוזקה וחולשה – למה היא רשומה מול המתחרים
+    for o in clinics + tw:
+        why.drop_weak_rate_items(o)
+        why.annotate(o)
     district = [{'k': k, 't': t, 's': research.SRC[s][0], 'u': research.SRC[s][1]} for k, t, s in research.DISTRICT]
     srcs = {v[0]: v[1] for v in research.SRC.values()}
     srcs.update({v[0]: v[1] for v in topics.factors.SRC_CHOICE.values()})

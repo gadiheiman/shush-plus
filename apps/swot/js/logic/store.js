@@ -3,7 +3,7 @@ window.Store = (() => {
   const D = window.SWOT_DATA;
   const byCode = new Map(D.clinics.map(c => [String(c.code), c]));
   const byTown = new Map(D.towns.map(t => [t.town, t]));
-  const state = { q: '', town: '', manager: '', type: '', sort: 'balance', per: 'ytd', sign: 'all' };
+  const state = { q: '', town: '', manager: '', type: '', sort: 'balance', per: 'last', sign: 'all' };
 
   /** ערכים ייחודיים ממוינים לשדה מסוים (לבניית תפריטי סינון) */
   function distinct(field) {

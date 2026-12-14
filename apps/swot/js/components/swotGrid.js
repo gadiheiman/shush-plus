@@ -10,7 +10,9 @@ window.SwotGrid = (() => {
   function point(p) {
     // מספרים עם סימן (+18, -3) מבודדים משמאל לימין כדי שהסימן יוצג נכון בטקסט עברי
     const txt = Fmt.esc(p.t).replace(/(^|[\s(:])([+\-−]\d[\d,.]*%?)/g, '$1<bdi dir="ltr">$2</bdi>');
-    return `<li class="${p.w >= 3 ? 'hi' : ''}">${txt}<span class="src">מקור: ${Fmt.esc(p.s)}</span></li>`;
+    // למה זה רשום מול המתחרים (בחוזקות ובחולשות)
+    const why = p.y ? `<span class="why">מול המתחרים: ${Fmt.esc(p.y)}</span>` : '';
+    return `<li class="${p.w >= 3 ? 'hi' : ''}">${txt}${why}<span class="src">מקור: ${Fmt.esc(p.s)}</span></li>`;
   }
   /** רבע אחד */
   function quadrant([k, cls, title, sub], obj) {
