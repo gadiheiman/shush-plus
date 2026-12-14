@@ -63,9 +63,9 @@ def main():
     json.dump({k: v for k, v in tsum.items() if k != 'tab'}, open('/home/claude/swot/topics_summary.json', 'w'), ensure_ascii=False)
     json.dump(tsum['tab'], open('/home/claude/swot/topics_by_town.json', 'w'), ensure_ascii=False)
     # בלי שיעור עזיבה ומצטרפים לקפיטציה בחולשות, ולכל חוזקה וחולשה – למה היא רשומה מול המתחרים
-    for o in clinics + tw:
-        why.drop_weak_rate_items(o)
-        why.annotate(o)
+    cx = why.context(tctx, tsum['tab'])
+    for o in clinics: why.drop_weak_rate_items(o); why.annotate(o, cx)
+    for o in tw: why.drop_weak_rate_items(o); why.annotate(o, cx, is_town=True)
     district = [{'k': k, 't': t, 's': research.SRC[s][0], 'u': research.SRC[s][1]} for k, t, s in research.DISTRICT]
     srcs = {v[0]: v[1] for v in research.SRC.values()}
     srcs.update({v[0]: v[1] for v in topics.factors.SRC_CHOICE.values()})
