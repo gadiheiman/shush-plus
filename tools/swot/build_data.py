@@ -1,6 +1,6 @@
 """מריץ את מנוע ה-SWOT על כל המרפאות והיישובים ומפיק data/swot.js לאפליקציה."""
 import json, collections, datetime
-import swot, towns, research, topics, why
+import swot, towns, research, topics, why, significance
 
 def action_hint(sw):
     """שורת 'מה עושים מחר בבוקר': החולשה החזקה + ההזדמנות החזקה."""
@@ -64,8 +64,11 @@ def main():
     json.dump(tsum['tab'], open('/home/claude/swot/topics_by_town.json', 'w'), ensure_ascii=False)
     # בלי שיעור עזיבה ומצטרפים לקפיטציה בחולשות, ולכל חוזקה וחולשה – למה היא רשומה מול המתחרים
     cx = why.context(tctx, tsum['tab'])
-    for o in clinics: why.drop_weak_rate_items(o); why.annotate(o, cx)
-    for o in tw: why.drop_weak_rate_items(o); why.annotate(o, cx, is_town=True)
+    # חוזקה רק אם כללית בלעדית או עדיפה משמעותית; חולשה השוואתית רק אם המתחרה באמת עדיפה
+    drop = {'S': 0, 'W': 0}
+    for o in clinics: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx); why.annotate(o, cx); drop = {k: drop[k] + d[k] for k in drop}
+    for o in tw: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx, True); why.annotate(o, cx, is_town=True); drop = {k: drop[k] + d[k] for k in drop}
+    print('dropped (not significant):', drop)
     district = [{'k': k, 't': t, 's': research.SRC[s][0], 'u': research.SRC[s][1]} for k, t, s in research.DISTRICT]
     srcs = {v[0]: v[1] for v in research.SRC.values()}
     srcs.update({v[0]: v[1] for v in topics.factors.SRC_CHOICE.values()})
