@@ -1,70 +1,85 @@
-/* liveCall.css – מסך "שיחה חיה" (js/components/liveCall.js) */
+/* liveCall.css – "קוקפיט שיחה" (js/components/liveCall.js) */
+.ck { display: grid; gap: 14px; }
+.ck-body { display: grid; gap: 14px; }
 
-/* סרגל ההקשר: יישוב, קופה, פרטים נוספים, שעון */
-.lc-ctx { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: end; padding-block: 12px; }
-.lc-ctx-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; align-items: end; }
-.lc-ctx .lc-more { grid-column: 1 / -1; }
-.lc-ctx .lc-status { grid-row: 1; grid-column: 2; }
-.lc-hint { margin: -4px 0 0; }
-.lc-more > summary { font-weight: 700; color: var(--muted); padding-block: 11px; cursor: pointer; }
-.lc-more[open] { display: grid; gap: 10px; }
-.lc-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.lc-clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 18px; }
-.lc-status { flex-wrap: nowrap; }
+/* ---- רצועה עליונה: יישוב, קופה, ערוץ + טיעונים ---- */
+.ck-top { background: color-mix(in srgb, var(--view-accent) 7%, var(--surface-2)); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 10px; }
+.ck-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ck-town { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 0 10px; min-height: 44px; }
+.ck-town:focus-within { border-color: var(--view-accent); }
+.ck-town-in { border: 0; outline: none; background: none; font: inherit; font-size: 20px; font-weight: 700; color: var(--ink-text); width: 9.5em; min-width: 0; }
+.ck-town-in[aria-invalid="true"] { color: var(--hot); }
+.ck-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.ck-seg button { border: 0; background: none; font: inherit; font-size: 14px; padding: 0 14px; min-height: 40px; cursor: pointer; color: var(--ink-text); }
+.ck-seg button + button { border-inline-start: 1px solid var(--line); }
+.ck-seg button.on { background: var(--view-accent); color: var(--on-accent); font-weight: 700; }
+.ck-new { margin-inline-start: auto; }
+.ck-wins-t { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.ck-wins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ck-win { position: relative; display: grid; gap: 2px; text-align: start; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font: inherit; color: var(--ink-text); }
+.ck-win:hover { border-color: var(--view-accent); }
+.ck-win b { font-size: 22px; line-height: 1.15; color: color-mix(in srgb, var(--mint) 80%, var(--ink-text)); }
+.ck-win span { font-size: 13px; color: var(--muted); }
+.ck-win.said { border-color: color-mix(in srgb, var(--mint) 60%, var(--line)); background: color-mix(in srgb, var(--mint) 9%, var(--surface)); }
+.ck-said { position: absolute; top: 8px; inset-inline-end: 10px; font-style: normal; font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--mint) 80%, var(--ink-text)); }
 
-/* פריסה: תסריט ויתרונות מימין, מה עלה + הודעה בצד */
-.lc-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
-.lc-main, .lc-side, .lc-side-wrap { display: grid; gap: var(--gap); min-width: 0; }
-.lc-side-wrap { position: sticky; top: 76px; }
+/* ---- במה: טלפרומפטר + כרטיס נתונים ---- */
+.ck-stage { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.ck-tp { background: var(--surface); border: 2px solid var(--view-accent); border-radius: var(--r); padding: 14px 16px; display: grid; align-content: start; gap: 8px; min-height: 190px; }
+.ck-crumb { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.ck-crumb li + li::before { content: "←"; margin-inline-end: 4px; }
+.ck-crumb button { all: unset; cursor: pointer; padding: 2px 4px; border-radius: 6px; }
+.ck-crumb button:hover, .ck-crumb button:focus-visible { background: var(--surface-2); }
+.ck-crumb button:focus-visible { outline: 2px solid var(--teal); }
+.ck-crumb button.now { color: var(--view-ink); font-weight: 700; }
+.ck-say { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 500; color: var(--ink-text); }
+.ck-say.long { font-size: 18px; }
+.ck-next { margin: 0; font-size: 14px; font-weight: 700; color: var(--view-ink); }
+.ck-fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: grid; align-content: start; gap: 4px; }
+.ck-fact h3 { margin: 0; font-size: 13px; color: var(--muted); }
+.ck-fact-big { margin: 2px 0 4px; font-size: 19px; font-weight: 700; line-height: 1.35; }
+.ck-fact-l { margin: 0; font-size: 14px; color: var(--ink-text); }
+.ck-fact .ck-link { margin-top: 8px; justify-self: start; }
 
-/* סרגל התקדמות */
-.lc-progress { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.lc-progress li { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
-.lc-progress li::before { content: ""; height: 6px; border-radius: 3px; background: var(--line); }
-.lc-progress li.done::before { background: color-mix(in srgb, var(--view-accent) 45%, var(--line)); }
-.lc-progress li.now::before { background: var(--view-accent); }
-.lc-progress li.now { color: var(--view-ink); font-weight: 700; }
+/* ---- לוח "המבוטח אומר…" ---- */
+.ck-pad h2 { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+.ck-pad h2 small { font-weight: 400; font-size: 12.5px; }
+.ck-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+.ck-tile { position: relative; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-text); font: inherit; font-size: 15px; font-weight: 600; text-align: start; cursor: pointer; white-space: nowrap; }
+.ck-tile:hover { border-color: var(--view-accent); }
+.ck-tile.t-obj { border-color: color-mix(in srgb, var(--sun) 55%, var(--line)); }
+.ck-tile.t-move { border-color: color-mix(in srgb, var(--view-accent) 45%, var(--line)); }
+.ck-tile.got::after { content: "✓"; margin-inline-start: auto; color: color-mix(in srgb, var(--mint) 80%, var(--ink-text)); }
+.ck-tile.on { background: var(--view-accent); border-color: var(--view-accent); color: var(--on-accent); }
+.ck-tile.on .ck-key { background: rgba(255, 255, 255, .25); color: inherit; }
+.ck-tile.on.got::after { color: inherit; }
+.ck-key { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 700; }
 
-/* הצעד הנוכחי */
-.lc-step { display: grid; gap: 12px; border-top: 4px solid var(--view-accent); }
-.lc-step-t { margin: 0; font-size: 15px; color: var(--view-ink); }
-.lc-say { display: grid; gap: 8px; }
-.lc-say p { margin: 0; font-size: 19px; line-height: 1.55; padding-inline-start: 14px; border-inline-start: 3px solid color-mix(in srgb, var(--view-accent) 35%, transparent); }
-.lc-say p:first-child { font-weight: 500; }
-.lc-q { margin: 0 0 6px; font-weight: 700; font-size: 14px; color: var(--muted); }
-.lc-ans-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.lc-ans { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-text); font: inherit; font-size: 15px; cursor: pointer; }
-.lc-ans:hover, .lc-ans:focus-visible { border-color: var(--view-accent); background: color-mix(in srgb, var(--view-accent) 8%, var(--surface)); }
-.lc-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
-
-/* קישורים בתוך השיחה (לשונית חדשה) */
-.lc-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.lc-link { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1.5px dashed color-mix(in srgb, var(--view-accent) 60%, var(--line));
-  color: var(--view-ink); font-weight: 700; font-size: 14px; text-decoration: none; background: color-mix(in srgb, var(--view-accent) 6%, var(--surface)); }
-.lc-link:hover { border-style: solid; }
-.lc-ext { font-weight: 400; }
-
-/* יתרונות היישוב */
-.lc-town .card-row { flex-wrap: wrap; gap: 8px; }
-.lc-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-block: 10px; }
-.lc-metric { display: grid; gap: 2px; padding: 10px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); }
-.lc-metric b { font-size: 24px; line-height: 1.1; }
-.lc-metric span { font-size: 13px; font-weight: 600; }
-.lc-metric small { font-size: 12.5px; color: var(--muted); }
-.lc-metric.win { border-color: color-mix(in srgb, var(--mint) 55%, var(--line)); background: color-mix(in srgb, var(--mint) 8%, var(--surface)); }
-.lc-metric.win b { color: color-mix(in srgb, var(--mint) 80%, var(--ink-text)); }
-.lc-near { all: unset; cursor: pointer; display: block; padding-block: 10px; color: var(--ink-text); text-decoration: underline dotted; text-underline-offset: 4px; }
-.lc-near:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
-.lc-facts { margin: 6px 0 0; padding-inline-start: 20px; display: grid; gap: 4px; font-size: 14.5px; }
-
-/* צד: מה עלה + הודעה */
-.lc-got { display: flex; flex-wrap: wrap; gap: 6px; }
-.lc-msg .msg-text { white-space: pre-wrap; font: inherit; font-size: 14px; background: var(--surface-2); border-radius: var(--r-sm); padding: 10px; margin: 0 0 10px; }
+/* ---- תחתית: כלים בלשונית חדשה + סיכום ---- */
+.ck-dock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ck-link { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 14px; border-radius: 999px; border: 1.5px dashed color-mix(in srgb, var(--view-accent) 55%, var(--line)); color: var(--view-ink); font-weight: 700; font-size: 14px; text-decoration: none; background: var(--surface); }
+.ck-link:hover { border-style: solid; }
+.ck-sum-btn { margin-inline-start: auto; }
+.ck-sumline { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.ck-msg { margin-top: 10px; }
+.ck-msg .msg-text { white-space: pre-wrap; font: inherit; font-size: 14px; background: var(--surface-2); border-radius: var(--r-sm); padding: 10px; margin: 0 0 10px; }
 
 @media (max-width: 900px) {
-  .lc-grid, .lc-ctx-main, .lc-ctx { grid-template-columns: minmax(0, 1fr); }
-  .lc-ctx .lc-status { grid-row: auto; grid-column: auto; justify-content: space-between; }
-  .lc-side-wrap { position: static; }
-  .lc-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lc-say p { font-size: 17px; }
+  .ck-stage { grid-template-columns: minmax(0, 1fr); }
+  .ck-say { font-size: 19px; }
+  .ck-say.long { font-size: 16.5px; }
+  .ck-tp { min-height: 0; }
+  .ck-town { flex: 1 1 100%; }
+  .ck-town-in { width: 100%; }
+  .ck-new { margin-inline-start: 0; }
+  .ck-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ck-tile { font-size: 14px; }
+  .ck-win b { font-size: 18px; }
+  .ck-win { padding: 8px; }
+  .ck-sum-btn { margin-inline-start: 0; width: 100%; justify-content: center; }
+}
+@media (max-width: 420px) {
+  .ck-wins { grid-template-columns: minmax(0, 1fr); }
+  .ck-win { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; }
+  .ck-seg button { padding: 0 10px; font-size: 13.5px; }
 }

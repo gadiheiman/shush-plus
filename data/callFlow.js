@@ -1,44 +1,32 @@
-/* callFlow.js – מבנה "שיחה חיה": הצעדים, התשובות האפשריות של המבוטח ולאן כל תשובה מובילה.
-   הטקסטים עצמם נבנים בזמן אמת לפי היישוב והקופה (js/logic/callFlow.js).
-   כאבים (wait, far...) נלקחים מ-SCRIPTS.pains; התנגדויות מ-OBJECTIONS לפי המשפט המדויק. */
+/* callFlow.js – "קוקפיט שיחה": לוח התשובות של המבוטח.
+   כל תשובה היא אריח בלוח. סדר האריחים = מקשי המקלדת 1–9 (האריחים אחרי התשיעי בלי מקש).
+   type: move = מעבר בשיחה, pain = מה שמפריע למבוטח, obj = התנגדות (התשובה מתוך OBJECTIONS לפי says).
+   התוכן עצמו (מה להגיד וכרטיס הנתונים) נבנה מנתוני היישוב ב-js/logic/callFlow.js */
 window.CALL_FLOW = {
-  /* סדר הצעדים בסרגל ההתקדמות */
-  steps: [
-    { id: 'open', name: 'פתיחה' },
-    { id: 'discover', name: 'גילוי' },
-    { id: 'offer', name: 'מה יש אצלנו' },
-    { id: 'close', name: 'סגירה' }
+  replies: [
+    { id: 'open', type: 'move', name: 'פתיחה', icon: '👋' },
+    { id: 'wait', type: 'pain', name: 'תורים ארוכים', icon: '⏳' },
+    { id: 'far', type: 'pain', name: 'נוסע רחוק', icon: '🚗' },
+    { id: 'night', type: 'pain', name: 'ערב ושבת', icon: '🌙' },
+    { id: 'price', type: 'pain', name: 'מחיר הביטוח', icon: '💰' },
+    { id: 'hosp', type: 'pain', name: 'בית חולים', icon: '🏥' },
+    { id: 'happy', type: 'obj', name: 'אני מרוצה', icon: '🙂', says: 'אני מרוצה מהקופה שלי' },
+    { id: 'think', type: 'obj', name: 'אחשוב על זה', icon: '🤔', says: 'אני אחשוב על זה' },
+    { id: 'close', type: 'move', name: 'סגירה', icon: '✅' },
+    { id: 'doctor', type: 'obj', name: 'הרופא שלי מעולה', icon: '🩺', says: 'רופא המשפחה שלי מעולה, אני לא רוצה לעזוב אותו' },
+    { id: 'bureau', type: 'obj', name: 'מסובך לעבור', icon: '📄', says: 'זה מסובך, אין לי כוח לבירוקרטיה' },
+    { id: 'spouse', type: 'obj', name: 'צריך להתייעץ', icon: '👫', says: 'אני צריך להתייעץ עם בן/בת הזוג' },
+    { id: 'digital', type: 'pain', name: 'אפליקציה', icon: '📱' },
+    { id: 'later', type: 'move', name: 'לא עכשיו', icon: '⏰' },
+    { id: 'notint', type: 'obj', name: 'לא מעוניין', icon: '✋', says: 'לא מעוניין, תוריד אותי מהרשימה' }
   ],
 
-  /* תשובות אפשריות בפתיחה */
-  openAnswers: [
-    { id: 'go', name: 'יש לו שתי דקות', icon: '👍', to: 'discover' },
-    { id: 'later', name: 'לא עכשיו', icon: '⏰', to: 'later' },
-    { id: 'notint', name: 'לא מעוניין', icon: '✋', obj: 'לא מעוניין, תוריד אותי מהרשימה' }
-  ],
-
-  /* התנגדויות נפוצות שמופיעות כתשובה בשלב הגילוי ובסגירה */
-  objections: [
-    { id: 'happy', name: 'אני מרוצה', icon: '🙂', says: 'אני מרוצה מהקופה שלי' },
-    { id: 'doctor', name: 'הרופא שלי מעולה', icon: '🩺', says: 'רופא המשפחה שלי מעולה, אני לא רוצה לעזוב אותו' },
-    { id: 'bureau', name: 'מסובך לעבור', icon: '📄', says: 'זה מסובך, אין לי כוח לבירוקרטיה' },
-    { id: 'think', name: 'אחשוב על זה', icon: '🤔', says: 'אני אחשוב על זה' },
-    { id: 'spouse', name: 'צריך להתייעץ', icon: '👫', says: 'אני צריך להתייעץ עם בן/בת הזוג' }
-  ],
-
-  /* תשובות בסגירה */
-  closeAnswers: [
-    { id: 'yes', name: 'מגיש עכשיו / היום', icon: '✅', to: 'done' },
-    { id: 'callback', name: 'קבענו מועד לחזרה', icon: '📅', to: 'done' }
-  ],
-
-  /* לאן כל כאב מפנה בקישור (מסך באפליקציה) */
-  painLinks: {
-    wait: [['clinic', '📍', 'המרפאה הקרובה ותורים'], ['compare', '🆚', 'השוואת ארבע הקופות']],
-    far: [['clinic', '📍', 'המרפאה הקרובה לכתובת']],
-    night: [['clinic', '🚑', 'מוקד ומרפאות ערב']],
-    price: [['calc', '🧮', 'מחשבון שב״ן']],
-    hosp: [['why', '⭐', 'למה כללית']],
-    digital: [['why', '⭐', 'למה כללית']]
-  }
+  /* הכלים המלאים בתחתית – נפתחים בלשונית חדשה: [מסך, סמל, שם] */
+  dock: [
+    ['calc', '🧮', 'מחשבון שב״ן'],
+    ['clinic', '📍', 'שיוך למרפאה'],
+    ['town', '🏘️', 'כל נתוני [יישוב]'],
+    ['objections', '🛡️', 'כל ההתנגדויות'],
+    ['switch', '📅', 'איך עוברים']
+  ]
 };
