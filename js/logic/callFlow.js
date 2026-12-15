@@ -16,7 +16,9 @@
       c מרפאות/מרכזים · ph בתי מרקחת של הקופה · u מוקדים (של הקופה + בהסדר) · uOwn מוקד של הקופה */
   function nums(town, f) {
     const FC = FundsCompare;
-    const u = FC.list(town, f, 'urg').length, uOwn = FC.count(town, f, 'urg', 1);
+    /* מוקד לנשים בלבד (מכבי רעננה) לא נספר כמוקד כללי */
+    const urg = FC.list(town, f, 'urg').filter((i) => !/נשים בלבד/.test(i[0]));
+    const u = urg.length, uOwn = urg.filter((i) => i[2] === 1).length;
     return { c: FC.list(town, f, 'clin').length, ph: FC.count(town, f, 'ph', 1), u, uOwn, inArr: u > 0 && uOwn === 0 };
   }
 

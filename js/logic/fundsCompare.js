@@ -61,10 +61,13 @@
     const clClin = list(town, 'cl', 'clin').length, rivClin = names('clin');
     if (!clClin && rivClin.length) out.push(`פער: ל${rivClin.join(', ל')} יש מרפאה ביישוב, ולכללית אין`);
     if (clClin && !rivClin.length) out.push('יתרון: רק לכללית יש מרפאה ביישוב');
-    const clUrg = count(town, 'cl', 'urg', 1), rivUrg = names('urg', 1), anyUrg = names('urg');
+    /* מוקד לנשים בלבד לא נחשב מוקד כללי בהשוואה */
+    const gen = (f, own) => list(town, f, 'urg').filter((i) => !/נשים בלבד/.test(i[0]) && (own == null || i[2] === own)).length;
+    const urgNames = (own) => FUNDS.slice(1).filter((f) => gen(f.id, own) > 0).map((f) => f.name);
+    const clUrg = gen('cl', 1), rivUrg = urgNames(1), anyUrg = urgNames();
     if (clUrg && !anyUrg.length) out.push('יתרון: רק לכללית יש מוקד רפואה דחופה ביישוב');
     else if (clUrg && !rivUrg.length) out.push('יתרון: לכללית מוקד משלה ביישוב, לאחרות רק מוקד בהסדר');
-    if (!list(town, 'cl', 'urg').length && anyUrg.length) out.push(`פער: ל${anyUrg.join(', ל')} יש מוקד ביישוב (משלה או בהסדר), ולכללית אין`);
+    if (!gen('cl') && anyUrg.length) out.push(`פער: ל${anyUrg.join(', ל')} יש מוקד ביישוב (משלה או בהסדר), ולכללית אין`);
     const clPh = count(town, 'cl', 'ph', 1), rivPh = names('ph', 1);
     if (clPh && !rivPh.length && clClin) out.push('יתרון: רק לכללית יש בית מרקחת משלה ביישוב');
     if (!clPh && rivPh.length) out.push(`פער: ל${rivPh.join(', ל')} יש בית מרקחת משלה ביישוב, ולכללית אין`);

@@ -58,7 +58,12 @@ function maccabi(town) {
   return {
     clin: uniq(s.filter((x) => x.chapter === 'מרכזים רפואיים').map((x) => item(x, 1))),
     ph: uniq(s.filter((x) => x.chapter === 'בתי מרקחת').map((x) => item(x, /^מכבי פארם/.test(x.name) ? 1 : 0))),
-    urg: uniq(s.filter((x) => x.chapter === 'מוקדי רפואה דחופה').map((x) => item(x, /^מכבי/.test(x.name) ? 1 : 0))),
+    /* מוקד שמיועד לנשים בלבד (רעננה) מסומן בשם, כדי שהנציג לא יציג אותו כמוקד כללי (נבדק באתר מכבי 15.12.2026) */
+    urg: uniq(s.filter((x) => x.chapter === 'מוקדי רפואה דחופה').map((x) => {
+      const it = item(x, /^מכבי/.test(x.name) ? 1 : 0);
+      if (/נשים/.test(x.service || '')) it[0] += ' (נשים בלבד)';
+      return it;
+    })),
     tl: uniq(s.filter((x) => /טיפת חלב/.test(x.service || '')).map((x) => item(x, 1))),
     child: [],
     wom: uniq(s.filter((x) => /בריאות האישה/.test(x.service || '')).map((x) => item(x, 1)))
