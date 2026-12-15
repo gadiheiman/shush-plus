@@ -1059,6 +1059,29 @@ body.dark details.jn-more>summary{color:#B9A8FF;}
 .jl-scope{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;}
 .jl-scope-btn{font:inherit;font-size:12px;padding:6px 12px;min-height:44px;   /* 44px touch target */border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;}
 .jl-scope-btn.active{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:600;}
+/* LI-ICONS START (Lordicon 15.12.26) */
+.tab-btn .tab-icon.li-wrap{font-size:0;width:28px;height:28px;display:block}
+.tab-btn .tab-icon.li-wrap::before{display:none}
+.li{display:block;width:100%;height:100%;overflow:visible}
+.li g{stroke-width:24}
+.li .li-p{stroke:currentColor}
+.li .li-s{stroke:var(--teal)}
+.tab-btn.active .li .li-s{stroke:var(--yel)}
+.li-h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.li-h3>.li{width:28px;height:28px;flex:none;color:var(--ink)}
+.li-h3>.li g{stroke-width:20}
+.jh-title.li-jh::before{display:none}
+.li-tile{flex:none;width:42px;height:42px;border-radius:14px;margin-inline-end:13px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.li-tile .li{width:30px;height:30px}
+.li-tile .li g{stroke-width:20}
+.li-credit{font-size:11px;color:var(--ink-soft);text-align:center;margin:18px 0 6px}
+.li-credit a{color:inherit}
+@keyframes liPop{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-6deg)}100%{transform:scale(1)}}
+@keyframes liDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.li.play{animation:liPop .45s ease-out}
+.li.play .li-s{stroke-dasharray:1;animation:liDraw .6s ease-out}
+@media (prefers-reduced-motion:reduce){.li.play,.li.play .li-s{animation:none}}
+/* LI-ICONS END */
 </style>
 </head>
 <body>
@@ -1232,13 +1255,14 @@ body.dark details.jn-more>summary{color:#B9A8FF;}
 
       </div>
     </div>
+  <div class="li-credit">Animated icons by <a href="https://lordicon.com/" target="_blank" rel="noopener">Lordicon.com</a></div>
   </main>
 
   <nav class="bottom-tabs">
-    <button type="button" class="tab-btn" data-tab="home"><span class="tab-icon">🏆</span><span class="tab-label">דירוג מרפאות</span></button>
-    <button type="button" class="tab-btn active" data-tab="search"><span class="tab-icon">⚖️</span><span class="tab-label">מרפאות</span></button>
-    <button type="button" class="tab-btn" data-tab="periods"><span class="tab-icon">📅</span><span class="tab-label">מאזן לפי תקופה</span></button>
-    <button type="button" class="tab-btn" data-tab="patientExp"><span class="tab-icon">💎</span><span class="tab-label">סקר יהלום</span></button>
+    <button type="button" class="tab-btn" data-tab="home"><span class="tab-icon li-wrap"><svg class="li li-ranking" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 430 430"><g stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="12"><path class="li-s" pathLength="1" d="m296.301 55-58.5 144.9"/><path class="li-p" d="m250.6 55-35.7 88.2M343.7 55l-75.1 185.7M179.199 55l35.7 88.2 22.9 56.7 11 27.1M161.2 240.7 86 55"/><path class="li-s" pathLength="1" d="M200 220.6 133.1 55"/><path class="li-p" d="M214.9 375.2c43.079 0 78-34.922 78-78s-34.921-78-78-78-78 34.922-78 78 34.922 78 78 78"/><path class="li-s" pathLength="1" d="m203.301 288.8 14.4-14.5v45.8"/><path class="li-p" d="M214.898 243.929h.1m26.4 7.134h.1m19.492 19.478h.1m6.808 26.709h.1m-7.008 26.613h.1m-19.352 19.591h.1m-27.104 7.021h.1m-26.711-7.021h.1m-19.42-19.433h.1m-7.395-26.841h.1m7.095-26.776h.1m19.478-19.341h.1"/></g></svg></span><span class="tab-label">דירוג מרפאות</span></button>
+    <button type="button" class="tab-btn active" data-tab="search"><span class="tab-icon li-wrap"><svg class="li li-clinics" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 430 430"><g stroke-linecap="round" stroke-linejoin="round" stroke-width="12"><path class="li-p" d="M154.982 60H100v50h54.982m120.036-50H330v50h-54.982M180 290v85m70-85v85m-85-85h100"/><path class="li-s" pathLength="1" d="M310 205h30m-30 40h30m-30 40h30m-30 40h30M90 205h30m-30 40h30m-30 40h30m-30 40h30"/><path class="li-p" d="M310 110v265H120V110"/><path class="li-s" pathLength="1" d="M160 240h35m40 0h35m-110-40h35m40 0h35M150 85c0-35.898 29.101-65 65-65s65 29.102 65 65c0 35.899-29.101 65-65 65s-65-29.101-65-65m85-25v25m0 25V85m-40-25v25m0 25V85m40 0h-40"/><path class="li-p" d="M120 375H55V160h65m190 215h65V160h-65"/></g></svg></span><span class="tab-label">מרפאות</span></button>
+    <button type="button" class="tab-btn" data-tab="periods"><span class="tab-icon li-wrap"><svg class="li li-balance" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 430 431"><g stroke-linejoin="round" stroke-width="12"><path class="li-s" pathLength="1" d="M150 375.5v-130H80v130m170 0v-235h-70v235m170 0v-320h-70v320"/><path class="li-p" stroke-linecap="round" stroke-miterlimit="14.8" d="M375 375.5H55"/></g></svg></span><span class="tab-label">מאזן לפי תקופה</span></button>
+    <button type="button" class="tab-btn" data-tab="patientExp"><span class="tab-icon li-wrap"><svg class="li li-survey" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 430 430"><g stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="14" stroke-width="12"><path class="li-s" pathLength="1" d="M45.25 190h69.655l21.284 60 34.054-120 21.284 60h47.946l21.284 60 34.054-120 21.284 60h68.564"/><path class="li-p" d="M359.9 230c20-20 30-46.2 30-72.4s-10-52.4-30-72.4c-17-17.2-38.6-26.9-60.9-29.4-29.9-3.4-61 6.4-83.9 29.4l-.1.1-.1-.1c-20-20-46.2-30-72.4-30s-52.4 10-72.4 30C30 125.1 30 190 70 230l145 145z"/></g></svg></span><span class="tab-label">סקר יהלום</span></button>
   </nav>
 </div>
 
@@ -2012,7 +2036,7 @@ function hardenData(){
 }
 hardenData();
 
-const UPDATE_NOTES = [ "🆕 עדכון אחרון (11.12.26): נתחי השוק של הקופות בכל היישובים עודכנו לנתוני ביטוח לאומי מ-1.11.2026", "🆕 עדכון קודם (08.12.26): סקר יהלום בתצוגה חדשה: שורה לכל מדד, 'איפה לפעול', פיזור המרפאות, 3 חודשים אחרונים ומיון לפי סקר בדירוג" ];
+const UPDATE_NOTES = [ "🆕 עדכון אחרון (15.12.26): אייקונים מונפשים חדשים בסרגל התחתון ובכותרות הכרטיסים (Lordicon)", "🆕 עדכון קודם (11.12.26): נתחי השוק של הקופות בכל היישובים עודכנו לנתוני ביטוח לאומי מ-1.11.2026" ];
 
 function avgByPeriod(list){
   return PERIODS.map((_, i) => {
@@ -3572,6 +3596,22 @@ function showTab(tab){
   else if(tab === 'patientExp') renderPatientExpTab();
 }
 
+// LI-ICONS START (Lordicon 15.12.26)
+const LI_SVG = {"ranking": "<svg class=\"li li-ranking\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 430 430\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" stroke-width=\"12\"><path class=\"li-s\" pathLength=\"1\" d=\"m296.301 55-58.5 144.9\"/><path class=\"li-p\" d=\"m250.6 55-35.7 88.2M343.7 55l-75.1 185.7M179.199 55l35.7 88.2 22.9 56.7 11 27.1M161.2 240.7 86 55\"/><path class=\"li-s\" pathLength=\"1\" d=\"M200 220.6 133.1 55\"/><path class=\"li-p\" d=\"M214.9 375.2c43.079 0 78-34.922 78-78s-34.921-78-78-78-78 34.922-78 78 34.922 78 78 78\"/><path class=\"li-s\" pathLength=\"1\" d=\"m203.301 288.8 14.4-14.5v45.8\"/><path class=\"li-p\" d=\"M214.898 243.929h.1m26.4 7.134h.1m19.492 19.478h.1m6.808 26.709h.1m-7.008 26.613h.1m-19.352 19.591h.1m-27.104 7.021h.1m-26.711-7.021h.1m-19.42-19.433h.1m-7.395-26.841h.1m7.095-26.776h.1m19.478-19.341h.1\"/></g></svg>", "clinics": "<svg class=\"li li-clinics\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 430 430\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\"><path class=\"li-p\" d=\"M154.982 60H100v50h54.982m120.036-50H330v50h-54.982M180 290v85m70-85v85m-85-85h100\"/><path class=\"li-s\" pathLength=\"1\" d=\"M310 205h30m-30 40h30m-30 40h30m-30 40h30M90 205h30m-30 40h30m-30 40h30m-30 40h30\"/><path class=\"li-p\" d=\"M310 110v265H120V110\"/><path class=\"li-s\" pathLength=\"1\" d=\"M160 240h35m40 0h35m-110-40h35m40 0h35M150 85c0-35.898 29.101-65 65-65s65 29.102 65 65c0 35.899-29.101 65-65 65s-65-29.101-65-65m85-25v25m0 25V85m-40-25v25m0 25V85m40 0h-40\"/><path class=\"li-p\" d=\"M120 375H55V160h65m190 215h65V160h-65\"/></g></svg>", "balance": "<svg class=\"li li-balance\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 430 431\"><g stroke-linejoin=\"round\" stroke-width=\"12\"><path class=\"li-s\" pathLength=\"1\" d=\"M150 375.5v-130H80v130m170 0v-235h-70v235m170 0v-320h-70v320\"/><path class=\"li-p\" stroke-linecap=\"round\" stroke-miterlimit=\"14.8\" d=\"M375 375.5H55\"/></g></svg>", "survey": "<svg class=\"li li-survey\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 430 430\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"14\" stroke-width=\"12\"><path class=\"li-s\" pathLength=\"1\" d=\"M45.25 190h69.655l21.284 60 34.054-120 21.284 60h47.946l21.284 60 34.054-120 21.284 60h68.564\"/><path class=\"li-p\" d=\"M359.9 230c20-20 30-46.2 30-72.4s-10-52.4-30-72.4c-17-17.2-38.6-26.9-60.9-29.4-29.9-3.4-61 6.4-83.9 29.4l-.1.1-.1-.1c-20-20-46.2-30-72.4-30s-52.4 10-72.4 30C30 125.1 30 190 70 230l145 145z\"/></g></svg>", "act": "<svg class=\"li li-act\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 430 430\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"16\" stroke-width=\"12\"><path class=\"li-p\" d=\"M215 68.7V38m0 30.7V38M68.7 215H38m177 146.3V392m146.3-177H392M215 68.7V38m0-3c99.3 0 180 80.7 180 180s-80.7 180-180 180S35 314.3 35 215 115.7 35 215 35m0 0c99.3 0 180 80.7 180 180s-80.7 180-180 180S35 314.3 35 215 115.7 35 215 35\"/><path class=\"li-s\" pathLength=\"1\" d=\"M215 215v-47.5m0 47.5v-47.5m0 47.5h-47.5m47.5 0v47.5m0-47.5h47.5m-47.5 0v-47.5\"/></g></svg>", "metrics": "<svg class=\"li li-metrics\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 430 430\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\"><path class=\"li-s\" pathLength=\"1\" d=\"M134.94 241.69h160.12m-160.12 53.37h160.12m-160.12 53.37h160.12\"/><path class=\"li-p\" d=\"M241.69 28.19H81.57v373.14h266.86V134.94z\"/><path class=\"li-p\" d=\"M241.69 28.19v106.75h106.74\"/></g></svg>", "leave": "<svg class=\"li li-leave\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 430 430\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" stroke-width=\"12\"><path class=\"li-s\" pathLength=\"1\" d=\"m270.7 187.6 8 6.5 32.4 26.5h37.5\"/><path class=\"li-s\" pathLength=\"1\" d=\"M348.6 191.5h-25.4l-63.4-48.3-31 33.9-33.8 37\"/><path class=\"li-p\" d=\"M107.9 322.1V375h240.7V55H107.9v228.8\"/><path class=\"li-s\" pathLength=\"1\" d=\"M278.7 194.1 238.9 243m-10.1-65.9h-35.9L164 209.8c-8.6 9.7-23.4 10.8-33.3 2.3l-2.8-2.4 57-66.5h75\"/><path class=\"li-p\" d=\"m237.3 241.9 38.5 29.9c8.6 6.7 13.6 16.9 13.6 27.8v48.7l19 26.9h-53.3v-73.9l-48.3-27.6\"/><path class=\"li-p\" d=\"m238.9 243-72.6 69.4c-6.5 6.3-15.2 9.7-24.3 9.7H50c0-21.2 17.2-38.4 38.4-38.4h56.1L195 214zm62-97.6-16.1-11.3c-7.4-5.2-9.3-15.5-4.1-22.9l14.5-20.7c5.2-7.4 15.5-9.3 22.9-4.1l2.7 1.9c7.4 5.2 9.3 15.5 4.1 22.9zm-11.5 202.9h-34.3M93.5 283.8v38.3\"/></g></svg>", "recruit": "<svg class=\"li li-recruit\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 430 430\"><g stroke-linejoin=\"round\" stroke-width=\"12\"><path class=\"li-s\" pathLength=\"1\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" d=\"M250 240v-20m40 20v-40m-110 40v-20m-40 20v-40\"/><path class=\"li-p\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" d=\"M305 90c16.569 0 30-13.431 30-30 0-16.568-13.431-30-30-30s-30 13.432-30 30c0 16.569 13.431 30 30 30\"/><path class=\"li-p\" d=\"M245 160c0-24.853 20.147-45 45-45h30c24.853 0 45 20.147 45 45v15H245z\"/><path class=\"li-p\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" d=\"M125 90c16.569 0 30-13.431 30-30 0-16.568-13.431-30-30-30S95 43.432 95 60c0 16.569 13.431 30 30 30\"/><path class=\"li-p\" d=\"M65 160c0-24.853 20.147-45 45-45h30c24.853 0 45 20.147 45 45v15H65z\"/><path class=\"li-s\" pathLength=\"1\" stroke-linecap=\"round\" d=\"M140 305h40m70 0h40\"/><path class=\"li-p\" d=\"M180 270h-40v60c0 41.421 33.579 75 75 75s75-33.579 75-75v-60h-40v60c0 19.33-15.67 35-35 35s-35-15.67-35-35z\"/></g></svg>"};
+/** מחזיר את ה-SVG של אייקון לפי מפתח (מחרוזת ריקה אם אין) */
+function liIcon(key){ return LI_SVG[key] || ''; }
+/** מפעיל את תנועת הקפיצה/הציור על אייקון בתוך האלמנט שנלחץ */
+function liPlay(el){
+  const svg = el && el.querySelector('.li'); if(!svg) return;
+  svg.classList.remove('play'); void svg.getBoundingClientRect(); svg.classList.add('play');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('.tab-btn, .jh-head'); if(t) liPlay(t);
+});
+document.addEventListener('animationend', e => {
+  if(e.target.classList && e.target.classList.contains('li') && e.animationName === 'liPop') e.target.classList.remove('play');
+});
+// LI-ICONS END
 function initTabs(){
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -3895,7 +3935,7 @@ function pxMetricLineHTML(e, sec, mi){
 // survey tab: the metric table
 function pxMetricTableHTML(e, sec){
   const tops = PX.metrics.map((_, mi) => mi).filter(mi => mi > 0 && PX.parents[mi] < 0);
-  return '<div class="periods-table-wrap"><h3>📋 כל המדדים <span class="hint">(' + pxPeriodLabel(pxPeriodIdx) + ' · לחיצה על שורה פותחת פירוט)</span></h3>' +
+  return '<div class="periods-table-wrap"><h3 class="li-h3">' + liIcon('metrics') + 'כל המדדים <span class="hint">(' + pxPeriodLabel(pxPeriodIdx) + ' · לחיצה על שורה פותחת פירוט)</span></h3>' +
     '<div class="pxr-grid pxr-head"><span>מדד</span><span class="pxr-num">ציון</span><span>מול יעד</span><span>' + pxMonthDeltaLabel() + '</span></div>' +
     tops.map(mi => pxMetricLineHTML(e, sec, mi)).join('') + '</div>';
 }
@@ -3912,9 +3952,9 @@ function pxActCardHTML(e, sec){
   const weak = pxWeakMetrics(mi => { const r = pxGet(e, 0, mi); return r ? r[pxPeriodIdx] : null; })
     .map(o => ({ ...o, L: pxLinkedReasons(clinics, o.mi) }))
     .sort((a, b) => ((b.L && b.L.n) || 0) - ((a.L && a.L.n) || 0) || a.gap - b.gap).slice(0, 3);
-  if(!weak.length) return '<div class="periods-table-wrap pxr-act ok"><h3>🎯 איפה לפעול</h3><div class="pxr-note">כל המדדים עומדים ביעד ב' + pxPeriodLabel(pxPeriodIdx) + '.</div></div>';
+  if(!weak.length) return '<div class="periods-table-wrap pxr-act ok"><h3 class="li-h3">' + liIcon('act') + 'איפה לפעול</h3><div class="pxr-note">כל המדדים עומדים ביעד ב' + pxPeriodLabel(pxPeriodIdx) + '.</div></div>';
   const n = weak.reduce((s, o) => s + ((o.L && o.L.n) || 0), 0);
-  return '<div class="periods-table-wrap pxr-act"><h3>🎯 איפה לפעול <span class="hint">(' + pxPeriodLabel(pxPeriodIdx) + ')</span></h3>' +
+  return '<div class="periods-table-wrap pxr-act"><h3 class="li-h3">' + liIcon('act') + 'איפה לפעול <span class="hint">(' + pxPeriodLabel(pxPeriodIdx) + ')</span></h3>' +
     '<div class="pxr-note">' + weak.length + ' מדדים מתחת ליעד' + (n ? ', שקשורים ל־' + n.toLocaleString('he-IL') + ' סיבות עזיבה (' + cleanText(YTD_RANGE_LABEL, false) + ')' : '') + ':</div>' +
     '<div class="pxr-chips">' + weak.map(o => pxChip(PX.metrics[o.mi] + ' ' + o.v.toFixed(1), pxStat(o.v, PX.targets[o.mi]))).join('') + '</div></div>';
 }
@@ -4362,7 +4402,7 @@ function swCardHTML(cities, where, id){
   const rows = swRows(cities); if(!rows.length) return '';
   const lose = rows.filter(r => r[3] < 0).sort((a, b) => a[3] - b[3]), gain = rows.filter(r => r[3] > 0).sort((a, b) => b[3] - a[3]);
   const top = lose.slice(0, 10), rest = lose.slice(10);
-  return '<div class="market-share-note sw-card" id="' + id + '"><div class="ms-title">↘️ לאן הולכים מכללית ' + where + ' <span class="sw-years">(2023 ← 2025)</span></div>' +
+  return '<div class="market-share-note sw-card" id="' + id + '"><div class="ms-title li-h3">' + liIcon('leave') + 'לאן הולכים מכללית ' + where + ' <span class="sw-years">(2023 ← 2025)</span></div>' +
     (lose.length ? '<div class="ms-body">כללית איבדה נתח ב-' + lose.length + ' מתוך ' + rows.length + ' יישובים, בסך הכול כ־' + swNum(lose.reduce((s, r) => s + r[3], 0)) + ' מבוטחים.</div>' + top.map(swItemHTML).join('') : '') +
     (rest.length ? '<details class="sw-more"><summary>עוד ' + rest.length + ' יישובים</summary>' + rest.map(swItemHTML).join('') + '</details>' : '') +
     (gain.length ? '<div class="sw-h">↗️ כללית מתחזקת</div>' + gain.map(swItemHTML).join('') : '') + swFoot() + '</div>';
@@ -4589,7 +4629,7 @@ function jhCompareHTML(regs){      // hero card: where we stand today vs the SAM
 function jhRowHTML(regs){       // a collapsed row (like "what needs a decision"); the table opens on tap
   if(!joinersActive()) return '';
   const M = jhModel(regs); if(!M) return '';
-  return '<div class="jh-box"><button type="button" class="jh-head" aria-expanded="false"><span class="jh-title">גיוס לפי יום עבודה</span><span class="jh-count">' + M.rows.length + '</span><span class="jh-chev">▾</span></button><div class="jh-body" hidden>' + jhTableHTML(M) + '</div></div>';
+  return '<div class="jh-box"><button type="button" class="jh-head" aria-expanded="false"><span class="jh-title li-jh"><span class="li-tile">' + liIcon('recruit') + '</span>גיוס לפי יום עבודה</span><span class="jh-count">' + M.rows.length + '</span><span class="jh-chev">▾</span></button><div class="jh-body" hidden>' + jhTableHTML(M) + '</div></div>';
 }
 function joinersDeltaFor(c, isAgg){   // the delta of whatever the page shows: one clinic, or a summary (pools only for total / region)
   if(!isAgg) return joinersDelta([c], null);
