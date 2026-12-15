@@ -39,6 +39,7 @@ const OWN = JSON.parse(fs.readFileSync(path.join(__dirname, 'clalit_owner.json')
 const PRV = new Set([...OWN.prv, ...OWN.ind]), INACTIVE = new Set(OWN.inactive);
 /** 1 = של כללית · 0 = בהסדר (פרטי/עצמאי) · 2 = משרד הבריאות */
 const clOwn = (code) => (PRV.has(code) ? 0 : code >= 980000 && code < 990000 && code !== 981913 && code !== 987199 ? 2 : code >= 900000 ? 0 : 1);
+/* פיצול מועצות משותפות (בנימינה-גבעת עדה, קדימה-צורן, מעלה עירון=סאלם) נעשה ב-ClalitData.unitsInTown */
 function clalit(town) {
   const units = ClalitData.unitsInTown(town).filter((u) => !INACTIVE.has(u[F.code]));
   const item = (u) => [clean(u[F.name]), clean(u[F.addr]), clOwn(u[F.code])];

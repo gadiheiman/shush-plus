@@ -38,7 +38,7 @@
       table(['יישוב', 'מרכזים', 'רופאים', 'מעבדה', 'מוקד'], withC.map((t) => [t.n, t.mac.c, t.mac.d, t.mac.l ? '✓' : '—', t.mac.u ? '✓' : '—'])),
       h('h3', null, 'יישובים בלי אף נקודת שירות של מכבי'),
       townChips(none),
-      U.srcLink('mapMac', 'ספר השירות של מכבי, 15.11.2026')
+      U.srcLink('mapMac', 'ספר השירות של מכבי, 10.12.2026 · מרכזים, מוקדים ובתי מרקחת נבדקו שוב 15.12.2026')
     ];
   }
 
@@ -46,12 +46,12 @@
     const withC = TOWNS.filter((t) => t.meu.c > 0).sort((a, b) => b.meu.c - a.meu.c || b.meu.d - a.meu.d);
     const none = TOWNS.filter((t) => t.meu.c === 0);
     return [
-      summary([[withC.length, 'יישובים עם מרפאת מאוחדת'], [withC.reduce((s, t) => s + t.meu.c, 0), 'מרפאות וטיפות חלב בסך הכול'], [none.length, 'יישובים בלי מרפאה']]),
+      summary([[withC.length, 'יישובים עם מרפאת מאוחדת'], [withC.reduce((s, t) => s + t.meu.c, 0), 'מרפאות בסך הכול (בלי טיפות חלב)'], [none.length, 'יישובים בלי מרפאה']]),
       h('h3', null, 'איפה יש למאוחדת מרפאה'),
       table(['יישוב', 'מרפאות', 'רופאים', 'מעבדות', 'מוקד'], withC.map((t) => [t.n, t.meu.c, t.meu.d, t.meu.l || '—', t.meu.u ? '✓' : '—'])),
       h('h3', null, 'יישובים בלי מרפאת מאוחדת'),
       townChips(none),
-      U.srcLink('mapMeu', 'אתר מאוחדת, 29.10–15.11.2026')
+      U.srcLink('mapMeu', 'אתר מאוחדת, 10–11.12.2026')
     ];
   }
 
@@ -64,14 +64,14 @@
     return [
       summary([[withC.length, 'יישובים עם מרכז לאומית'], [withC.reduce((s, t) => s + t.leuC.c, 0), 'מרכזים בסך הכול'], [none.length, 'יישובים בלי מרכז']]),
       h('h3', null, 'איפה יש ללאומית מרכז רפואי'),
-      table(['יישוב', 'מרכזים', 'רופאים', 'מעבדה', 'בתי מרקחת', 'מוקד'], withC.map((t) => [t.n, t.leuC.c, t.leuC.d || '—', t.leuC.l || '—', t.leuC.ph || '—', t.leuC.u ? '✓' : '—'])),
+      table(['יישוב', 'מרכזים', 'רופאים', 'מעבדה', 'בתי מרקחת של לאומית', 'מוקד'], withC.map((t) => [t.n, t.leuC.c, t.leuC.d || '—', t.leuC.l || '—', t.leuC.ph || '—', t.leuC.u ? '✓' : '—'])),
       h('h3', null, 'יישובים בלי מרכז לאומית'),
       townChips(none),
       h('h3', null, 'פערים בערי יעד'),
       groups.map((g) => h('div', { class: 'fd-leu' },
         h('div', { class: 'card-row' }, h('strong', null, g.towns.map((t) => t.n).join(', ') || '—'), h('span', { class: `pill ${g.t === 'nocenter' ? 'pill-hot' : 'pill-warm'}` }, label[g.t])),
         h('ul', { class: 'facts' }, g.g.map((x) => h('li', null, x))))),
-      U.srcLink('mapLeu', 'אתר לאומית, 29.10–15.11.2026')
+      U.srcLink('mapLeu', 'אתר לאומית, 10–11.12.2026')
     ];
   }
 
