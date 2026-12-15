@@ -6,7 +6,7 @@
 
   /* הקבוצות: מזהה, כותרת, סמל, צבע, ולשוניות [מזהה מסך, שם קצר] */
   const GROUPS = [
-    { id: 'talk', title: 'שיחה', icon: '☀️', color: 'blue', tabs: [['home', 'תחילת שיחה'], ['call', 'תסריט למוקד']] },
+    { id: 'talk', title: 'שיחה', icon: '☀️', color: 'blue', tabs: [['call', 'שיחה חיה'], ['home', 'תחילת שיחה']] },
     { id: 'handle', title: 'התנגדויות', icon: '🛡️', color: 'violet', tabs: [['objections', 'גיוס'], ['retain', 'שימור']] },
     { id: 'whyswitch', title: 'למה כללית ואיך עוברים', icon: '⭐', color: 'sun', tabs: [['why', 'למה כללית'], ['switch', 'איך עוברים']] },
     { id: 'funds', title: 'ארבע הקופות', icon: '🆚', color: 'violet', tabs: [['compare', 'השוואה'], ['buzz', 'מה אומרים ברשת'], ['news', 'מה השתנה']] }

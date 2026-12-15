@@ -8,7 +8,7 @@ URL = 'http://localhost:8811/'
 # 8 המסכים הראשיים, ולכל מסך מאוחד – הלשוניות שלו
 SCREENS = {
     'clinic': [], 'town': [], 'calc': [], 'train': [],
-    'talk': ['home', 'call'],
+    'talk': ['call', 'home'],
     'handle': ['objections', 'retain'],
     'whyswitch': ['why', 'switch'],
     'funds': ['compare', 'buzz', 'news'],
@@ -34,7 +34,7 @@ def check_view(pg, w, hash_, want_tabs, active):
 
 def main():
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']) if __import__('os').path.exists('/usr/bin/google-chrome') else p.chromium.launch()
         for w, h, mobile in ((390, 844, True), (1366, 900, False)):
             pg = b.new_page(viewport={'width': w, 'height': h}, is_mobile=mobile, has_touch=mobile)
             errs = []

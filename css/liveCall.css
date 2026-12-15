@@ -1,0 +1,70 @@
+/* liveCall.css – מסך "שיחה חיה" (js/components/liveCall.js) */
+
+/* סרגל ההקשר: יישוב, קופה, פרטים נוספים, שעון */
+.lc-ctx { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: end; padding-block: 12px; }
+.lc-ctx-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; align-items: end; }
+.lc-ctx .lc-more { grid-column: 1 / -1; }
+.lc-ctx .lc-status { grid-row: 1; grid-column: 2; }
+.lc-hint { margin: -4px 0 0; }
+.lc-more > summary { font-weight: 700; color: var(--muted); padding-block: 11px; cursor: pointer; }
+.lc-more[open] { display: grid; gap: 10px; }
+.lc-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lc-clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 18px; }
+.lc-status { flex-wrap: nowrap; }
+
+/* פריסה: תסריט ויתרונות מימין, מה עלה + הודעה בצד */
+.lc-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.lc-main, .lc-side, .lc-side-wrap { display: grid; gap: var(--gap); min-width: 0; }
+.lc-side-wrap { position: sticky; top: 76px; }
+
+/* סרגל התקדמות */
+.lc-progress { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.lc-progress li { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.lc-progress li::before { content: ""; height: 6px; border-radius: 3px; background: var(--line); }
+.lc-progress li.done::before { background: color-mix(in srgb, var(--view-accent) 45%, var(--line)); }
+.lc-progress li.now::before { background: var(--view-accent); }
+.lc-progress li.now { color: var(--view-ink); font-weight: 700; }
+
+/* הצעד הנוכחי */
+.lc-step { display: grid; gap: 12px; border-top: 4px solid var(--view-accent); }
+.lc-step-t { margin: 0; font-size: 15px; color: var(--view-ink); }
+.lc-say { display: grid; gap: 8px; }
+.lc-say p { margin: 0; font-size: 19px; line-height: 1.55; padding-inline-start: 14px; border-inline-start: 3px solid color-mix(in srgb, var(--view-accent) 35%, transparent); }
+.lc-say p:first-child { font-weight: 500; }
+.lc-q { margin: 0 0 6px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.lc-ans-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lc-ans { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-text); font: inherit; font-size: 15px; cursor: pointer; }
+.lc-ans:hover, .lc-ans:focus-visible { border-color: var(--view-accent); background: color-mix(in srgb, var(--view-accent) 8%, var(--surface)); }
+.lc-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+
+/* קישורים בתוך השיחה (לשונית חדשה) */
+.lc-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.lc-link { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1.5px dashed color-mix(in srgb, var(--view-accent) 60%, var(--line));
+  color: var(--view-ink); font-weight: 700; font-size: 14px; text-decoration: none; background: color-mix(in srgb, var(--view-accent) 6%, var(--surface)); }
+.lc-link:hover { border-style: solid; }
+.lc-ext { font-weight: 400; }
+
+/* יתרונות היישוב */
+.lc-town .card-row { flex-wrap: wrap; gap: 8px; }
+.lc-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-block: 10px; }
+.lc-metric { display: grid; gap: 2px; padding: 10px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); }
+.lc-metric b { font-size: 24px; line-height: 1.1; }
+.lc-metric span { font-size: 13px; font-weight: 600; }
+.lc-metric small { font-size: 12.5px; color: var(--muted); }
+.lc-metric.win { border-color: color-mix(in srgb, var(--mint) 55%, var(--line)); background: color-mix(in srgb, var(--mint) 8%, var(--surface)); }
+.lc-metric.win b { color: color-mix(in srgb, var(--mint) 80%, var(--ink-text)); }
+.lc-near { all: unset; cursor: pointer; display: block; padding-block: 10px; color: var(--ink-text); text-decoration: underline dotted; text-underline-offset: 4px; }
+.lc-near:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+.lc-facts { margin: 6px 0 0; padding-inline-start: 20px; display: grid; gap: 4px; font-size: 14.5px; }
+
+/* צד: מה עלה + הודעה */
+.lc-got { display: flex; flex-wrap: wrap; gap: 6px; }
+.lc-msg .msg-text { white-space: pre-wrap; font: inherit; font-size: 14px; background: var(--surface-2); border-radius: var(--r-sm); padding: 10px; margin: 0 0 10px; }
+
+@media (max-width: 900px) {
+  .lc-grid, .lc-ctx-main, .lc-ctx { grid-template-columns: minmax(0, 1fr); }
+  .lc-ctx .lc-status { grid-row: auto; grid-column: auto; justify-content: space-between; }
+  .lc-side-wrap { position: static; }
+  .lc-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lc-say p { font-size: 17px; }
+}
