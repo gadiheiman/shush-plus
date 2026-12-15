@@ -2,28 +2,15 @@
 (function () {
   const { h } = DOM;
 
-  /** נתוני השוואה: שורה לכל סוג שירות, עמודה לכל קופה. null = אין נתון */
-  function matrix(t) {
-    const cnt = ClalitData.countByGroup(ClalitData.unitsInTown(t.n));
-    const L = t.leuC || {};   // ספירות לאומית מהמיפוי (0 = אין ביישוב)
-    return [
-      ['מרפאה / מרכז רפואי', cnt.primary + cnt.expert, t.mac.c, t.meu.c, L.c],
-      ['מעבדה', cnt.lab, t.mac.l, t.meu.l, L.l],
-      ['בית מרקחת', cnt.pharm, t.mac.ph, t.meu.ph, L.ph],
-      ['מוקד רפואה דחופה', cnt.urgent, t.mac.u, t.meu.u, L.u],
-      ['טיפת חלב', cnt.tipat, null, null, null],
-      ['מכונים ומרכזי בריאות', cnt.inst + cnt.centers, null, null, null]
-    ];
-  }
-
-  /** תא בטבלה: מספר, אפס מודגש או "?" */
-  const cell = (v, us) => h('td', { class: v == null ? 'c-na' : v === 0 ? 'c-zero' : us ? 'c-us' : '' }, v == null ? '?' : v === 0 ? '✕' : v);
-
-  /** טבלת ההשוואה */
+  /** טבלת ההשוואה – מאותו מקור כמו מסך "ארבע הקופות" (data/fundsMap.js), באותן הגדרות.
+      המספר = של הקופה; "+N" = בהסדר / משרד הבריאות */
   function table(t) {
+    const cell = (c, us) => h('td', { class: !c.items.length ? 'c-zero' : us ? 'c-us' : '' },
+      !c.items.length ? '✕' : [String(c.own), c.other ? h('small', { class: 'c-extra' }, ` +${c.other}`) : null]);
     return h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl tbl-compare' },
       h('thead', null, h('tr', null, h('th', { scope: 'col' }, h('span', { class: 'sr-only' }, 'שירות')), h('th', { class: 'th-us' }, 'כללית'), h('th', null, 'מכבי'), h('th', null, 'מאוחדת'), h('th', null, 'לאומית'))),
-      h('tbody', null, matrix(t).map(([n, c, m, e, l]) => h('tr', null, h('th', null, n), cell(c, true), cell(m), cell(e), cell(l))))));
+      h('tbody', null, FundsCompare.townRows(t.n).map((r) => h('tr', null, h('th', null, r.label.replace(/^\S+\s/, '')), ...r.cells.map((c, i) => cell(c, i === 0)))))),
+      h('p', { class: 'fine' }, '"+N" = בהסדר או של משרד הבריאות. הפירוט המלא, עם כתובות, במסך "ארבע הקופות".'));
   }
 
   /* סדר הקבוצות ברשימת היחידות. כל יחידה מוצגת פעם אחת, בקבוצה הראשונה שמתאימה לה.
@@ -73,5 +60,5 @@
       h('p', { class: 'fine' }, 'לחיצה על שם יחידה מציגה את שעות הפתיחה. מקור: ', U.srcLink('clalitNear', 'כללית קרובה אליי')));
   }
 
-  window.TownCompare = { table, clalitBlock, matrix };
+  window.TownCompare = { table, clalitBlock };
 })();

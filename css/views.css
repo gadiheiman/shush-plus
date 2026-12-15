@@ -395,3 +395,6 @@ button.score-badge:hover, .chip-btn:hover { filter: brightness(.95); text-decora
 .doc-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; }
 .doc-list li { padding: 4px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
 .doc-more summary { cursor: pointer; font-weight: 700; color: var(--muted); padding: 6px 0; }
+
+/* מחשבון שב"ן – עדכניות ומקורות */
+.calc-src-list { margin: 6px 0; padding-inline-start: 18px; display: grid; gap: 6px; }

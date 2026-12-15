@@ -20,11 +20,15 @@ def opt(pg, sec, name):
 
 def run(pg, w):
     pg.goto(URL); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(600)
-    pg.fill('#fs-town', 'חריש'); pg.keyboard.press('Enter'); pg.wait_for_timeout(300)
+    # השלמה אוטומטית תוך כדי הקלדה + ניקוי
+    pg.click('.fs-town-x'); ok(pg.input_value('#fs-town') == '', f'{w}: כפתור הניקוי לא ניקה')
+    pg.type('#fs-town', 'חרי', delay=40); pg.wait_for_timeout(200)
+    ok(pg.locator('.fs-town .ac-list li').count() >= 1, f'{w}: אין השלמה אוטומטית תוך כדי הקלדה')
+    pg.locator('.fs-town .ac-list li', has_text='חריש').first.dispatch_event('pointerdown'); pg.wait_for_timeout(300)
     head = pg.inner_text('.fs-head')
     ok('כללית בחריש מול מכבי' in head, f'{w}: אין יתרונות כללית בחריש בראש')
     tools = pg.eval_on_selector_all('.fs-tool', "els=>els.map(a=>[a.getAttribute('href'),a.target,a.innerText])")
-    ok(any(t[0] == '#calc' for t in tools) and any(t[0] == '#town' and 'חריש' in t[2] for t in tools), f'{w}: חסרים קישורי מחשבון/יתרונות יישוב {tools}')
+    ok(any(t[0].endswith('#calc') for t in tools) and any(t[0].endswith('#town') and 'חריש' in t[2] for t in tools), f'{w}: חסרים קישורי מחשבון/יתרונות יישוב {tools}')
     ok(all(t[1] == '_blank' for t in tools), f'{w}: כלי שלא נפתח בלשונית חדשה')
     s0 = pg.inner_text('#fs-s0 .fs-say')
     ok('חריש' in s0 and pg.locator('#fs-s0 .fs-d').count() >= 1 and len(s0) < 170, f'{w}: משפט הפתיחה לא פשוט/לא מבוסס יישוב: {s0}')
@@ -37,16 +41,17 @@ def run(pg, w):
     fits = pg.locator('#fs-s2 .fs-fit')
     ok(fits.count() == 2, f'{w}: מספר משפטי התאמה {fits.count()}')
     ok('הדס' in pg.inner_text('#fs-s2'), f'{w}: ערב ושבת בלי המוקד בחריש')
-    ok(pg.locator('#fs-s2 .fs-link[href="#calc"]').count() == 1, f'{w}: אין קישור למחשבון בכאב מחיר')
+    ok(pg.locator('#fs-s2 .fs-link[href$="#calc"]').count() == 1, f'{w}: אין קישור למחשבון בכאב מחיר')
+    ok('בהסדר' in pg.inner_text('#fs-s2'), f'{w}: מוקד הדס בחריש לא מסומן כבהסדר')
     pg.screenshot(path=f'/tmp/livecall-{w}-1.png')
     # מה עוצר: הרופא שלי -> שאלה בחזרה + תשובה + קישור שפותח את ההתנגדות
     opt(pg, 3, 'הרופא שלי')
     ok('שאלה בחזרה' in pg.inner_text('#fs-s3 .fs-branch'), f'{w}: אין שאלה בחזרה בהתנגדות')
-    with pg.context.expect_page() as newp:
-        pg.click('#fs-s3 .fs-branch .fs-link[href="#objections"]')
-    np = newp.value; np.wait_for_timeout(700)
-    ok(np.locator('details.obj[open]').count() >= 1, f'{w}: הלשונית החדשה לא פתחה את ההתנגדות')
-    np.close()
+    # "עוד תשובות" – חלון קופץ באותו מסך, השיחה נשארת
+    pg.click('#fs-s3 .fs-branch button:has-text("עוד תשובות")'); pg.wait_for_timeout(200)
+    ok(pg.locator('.modal .fs-obj[open]').count() == 1 and '#call' in pg.url, f'{w}: "עוד תשובות" לא נפתח בחלון באותו מסך')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
+    ok(pg.locator('.modal').count() == 0 and pg.locator('#fs-s3').count() == 1, f'{w}: אחרי סגירת החלון השיחה לא נשארה')
     opt(pg, 3, 'כלום, בוא נעשה')
     ok('dim' not in pg.get_attribute('#fs-s4', 'class'), f'{w}: הסגירה לא נפתחה')
     pg.click('#fs-s4 button:has-text("סיכום למבוטח")'); pg.wait_for_timeout(150)

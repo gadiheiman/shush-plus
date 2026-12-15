@@ -50,7 +50,21 @@
           h('span', { class: 'bar-label' }, n), h('span', { class: 'bar' }, h('i', { style: { width: (v / max) * 100 + '%' } })), h('b', { class: 'bar-val' }, U.num(v) + ' ₪'))));
     };
     return UI.card('משפחה של 4 (זוג בני 40 ושני ילדים) – לחודש',
-      block('רובד עליון', F.top), block('רובד בסיסי', F.basic), U.srcLink(F.src, 'טבלת תעריפי שב"ן 12/2026'));
+      block('רובד עליון', F.top), block('רובד בסיסי', F.basic), h('p', { class: 'fine' }, 'מחושב מתעריפי הקופות, דצמבר 2026 (פירוט המקורות למטה).'));
+  }
+
+  /** "1.12.2026" → "דצמבר 2026" */
+  const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+  const monthOf = (d) => { const m = String(d).match(/(\d+)\.(\d{4})$/); return m ? `${MONTHS[Number(m[1]) - 1]} ${m[2]}` : d; };
+
+  /** עדכניות התעריפים וקישור למקור בכל קופה */
+  function sourcesCard() {
+    return h('section', { class: 'card calc-src' },
+      h('h2', { class: 'card-title' }, `📅 התעריפים מעודכנים ל${monthOf(PRICING.funds.clalit.asOf)} · מקורות`),
+      h('ul', { class: 'calc-src-list' }, Object.values(PRICING.funds).map((f) => h('li', null,
+        h('strong', null, f.name), ` – נכון ל-${f.asOf.replace(/^נבדק /, '')}${/^נבדק/.test(f.asOf) ? ' (תאריך הבדיקה; באתר לאומית אין תאריך)' : ''} · `,
+        U.srcLink(f.src, 'לדף התעריפים באתר ' + f.name)))),
+      h('p', { class: 'fine' }, 'התעריפים צמודים למדד ומתעדכנים מדי חודש. לפני הצגה למבוטח – לבדוק בדף של הקופה.'));
   }
 
   Router.register({
@@ -58,7 +72,7 @@
     render(el) {
       const rerender = () => { DOM.clear(el); this.render(el); };
       el.append(
-        UI.viewHead('🧮 מחשבון שב"ן', 'כמה המשפחה תחסוך בביטוח המשלים (שב"ן)', 'מזינים גילים ומקבלים את ההפרש בחודש ובשנה. במעבר תוך 90 יום ברובד מקביל, הוותק נשמר.'),
+        UI.viewHead('🧮 מחשבון שב"ן · תעריפי ' + monthOf(PRICING.funds.clalit.asOf), 'כמה המשפחה תחסוך בביטוח המשלים (שב"ן)', 'מזינים גילים ומקבלים את ההפרש בחודש ובשנה. במעבר תוך 90 יום ברובד מקביל, הוותק נשמר.'),
         h('div', { class: 'split' },
           h('section', { class: 'card' },
             h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'משווים מול'), UI.chips({ label: 'קופה', items: VS, value: local.vs, onChange: (id) => { local.vs = id; rerender(); } })),
@@ -68,7 +82,7 @@
               : null,
             h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'בני המשפחה'), familyEditor(rerender))),
           result()),
-        family4Chart());
+        family4Chart(), sourcesCard());
     }
   });
 })();

@@ -4,10 +4,14 @@
 /* ---- ראש: יישוב, קופה, ערוץ, יתרונות וקישורים ---- */
 .fs-head { background: color-mix(in srgb, var(--view-accent) 7%, var(--surface-2)); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .fs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.fs-town { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 0 10px; min-height: 44px; }
+.fs-town { position: relative; display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 0 10px; min-height: 44px; }
 .fs-town:focus-within { border-color: var(--view-accent); }
 .fs-town-in { border: 0; outline: none; background: none; font: inherit; font-size: 19px; font-weight: 700; color: var(--ink-text); width: 9em; min-width: 0; }
 .fs-town-in[aria-invalid="true"] { color: var(--hot); }
+.fs-town-in::placeholder { font-size: 15px; font-weight: 400; color: var(--muted); }
+.fs-town-x { border: 0; background: var(--surface-2); color: var(--muted); border-radius: 50%; width: 32px; height: 32px; font-size: 15px; cursor: pointer; flex: 0 0 auto; }
+.fs-town-x[hidden] { display: none; }
+.fs-town-x:hover { color: var(--ink-text); }
 .fs-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
 .fs-seg button { border: 0; background: none; font: inherit; font-size: 14px; padding: 0 14px; min-height: 40px; cursor: pointer; color: var(--ink-text); }
 .fs-seg button + button { border-inline-start: 1px solid var(--line); }
@@ -74,3 +78,9 @@
   .fs-seg button { padding: 0 10px; font-size: 13.5px; }
   .fs-opts button { font-size: 14px; padding: 6px 12px; }
 }
+
+/* חלון "עוד תשובות" */
+.fs-obj { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 0 0 8px; background: var(--surface); }
+.fs-obj summary { font-weight: 700; cursor: pointer; padding-block: 6px; }
+.fs-obj p { margin: 6px 0; font-size: 16px; line-height: 1.6; }
+.fs-obj-t { font-size: 14px; color: var(--muted); margin: 12px 0 6px; }

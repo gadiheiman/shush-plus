@@ -16,15 +16,34 @@
 
   /** קישור שנפתח בלשונית חדשה (אותו יישוב ואותה קופה, כי ה-Store משותף) */
   function tabLink([view, icon, label], before, cls = 'fs-link') {
-    const a = h('a', { class: cls, href: '#' + view, target: '_blank', rel: 'noopener' },
+    const a = h('a', { class: cls, href: location.href.split('#')[0] + '#' + view, target: '_blank', rel: 'noopener' },
       h('span', { 'aria-hidden': 'true' }, icon + ' '), label, h('span', { 'aria-hidden': 'true' }, ' ↗'),
       h('span', { class: 'sr-only' }, ' (נפתח בלשונית חדשה)'));
     a.addEventListener('click', () => { before && before(); Analytics.event('call-link', view); });
     return a;
   }
 
-  /** קישור להתנגדות מסוימת – נפתחת כבר פתוחה במסך ההתנגדויות */
-  const objLink = (says) => tabLink(['objections', '🛡️', 'עוד תשובות'], () => Store.set({ objFocus: { view: 'objections', says } }));
+  /** "עוד תשובות" – חלון קופץ באותו מסך, כדי שהשיחה לא תיעלם:
+      התשובה המלאה, שאלה בחזרה, ותשובות להתנגדויות נוספות באותו נושא */
+  function objLink(says) {
+    const b = h('button', { type: 'button', class: 'fs-link' }, h('span', { 'aria-hidden': 'true' }, '🛡️ '), 'עוד תשובות');
+    b.addEventListener('click', () => {
+      const all = window.OBJECTIONS || [];
+      const o = all.find((x) => x.says === says);
+      const same = o ? all.filter((x) => x !== o && x.tag === o.tag) : [];
+      const card = (x, open) => h('details', { class: 'fs-obj', open: open || null },
+        h('summary', null, `"${x.says}"`),
+        h('p', null, x.ans),
+        x.ask ? h('p', { class: 'fs-ask' }, '❓ שאלה בחזרה: ', h('strong', null, x.ask)) : null);
+      Modal.open('🛡️ תשובות להתנגדות',
+        o ? card(o, true) : h('p', null, 'לא נמצאה תשובה מוכנה.'),
+        same.length ? h('h3', { class: 'fs-obj-t' }, `עוד בנושא "${o.tag}"`) : null,
+        ...same.map((x) => card(x, false)),
+        h('p', { class: 'fine' }, 'השיחה נשארת פתוחה מאחורי החלון. סוגרים ב-✕ או ב-Esc.'));
+      Analytics.event('call-objection', says.slice(0, 30));
+    });
+    return b;
+  }
 
   /** בורר מקטעים (קופה / ערוץ) */
   function segmented(label, items, value, onPick) {
@@ -35,19 +54,23 @@
     }));
   }
 
-  /** שדה יישוב עם השלמה אוטומטית */
+  /** שדה יישוב עם השלמה אוטומטית תוך כדי הקלדה, וכפתור ניקוי */
   function townField(onChange) {
-    const input = h('input', { class: 'fs-town-in', id: 'fs-town', value: Store.get('town'), 'aria-label': 'יישוב המבוטח', placeholder: 'יישוב…', autocomplete: 'off', enterkeyhint: 'search' });
+    const input = h('input', { type: 'text', class: 'fs-town-in', id: 'fs-town', value: TownInsights.findTown(Store.get('town')) ? Store.get('town') : '',
+      'aria-label': 'יישוב המבוטח', placeholder: 'מקלידים את יישוב המבוטח…', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'search' });
+    const clear = h('button', { type: 'button', class: 'fs-town-x', 'aria-label': 'ניקוי היישוב', hidden: !input.value }, '✕');
     const commit = (v) => {
       if (!TownInsights.findTown(v)) { input.setAttribute('aria-invalid', 'true'); return; }
       input.setAttribute('aria-invalid', 'false'); input.blur();
       if (v !== Store.get('town')) { Store.set({ town: v }); Analytics.event('town-search', v); onChange(); }
     };
-    // העטיפה נבנית לפני ההשלמה האוטומטית, כי היא נצמדת לאב של השדה
-    const wrap = h('label', { class: 'fs-town' }, h('span', { 'aria-hidden': 'true' }, '📍'), input);
+    // העטיפה נבנית לפני ההשלמה האוטומטית, כי הרשימה נצמדת לאב של השדה
+    const wrap = h('div', { class: 'fs-town' }, h('span', { 'aria-hidden': 'true' }, '📍'), input, clear);
     Autocomplete.attach(input, () => TOWNS.map((t) => t.n), commit);
+    input.addEventListener('input', () => { clear.hidden = !input.value; input.removeAttribute('aria-invalid'); });
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.defaultPrevented) { e.preventDefault(); commit(input.value.trim()); } });
-    input.addEventListener('focus', () => input.select());
+    // ניקוי: מרוקן את השדה ומחזיר אליו את הפוקוס, כדי להקליד יישוב אחר מיד
+    clear.addEventListener('click', () => { input.value = ''; clear.hidden = true; input.focus(); });
     return wrap;
   }
 

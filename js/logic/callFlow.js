@@ -12,12 +12,22 @@
   /** יתרון כללי מתוך FACTS לפי מילה בכותרת */
   const adv = (word) => (FACTS.advantages || []).find((a) => a.h.includes(word));
 
-  /** נתוני הקופה המתחרה ביישוב בפורמט אחיד */
-  function rival(t, fund) {
-    if (fund === 'mac') return { c: t.mac.c, ph: t.mac.ph, u: t.mac.u, inArr: !!(t.mac.uo && t.mac.uo.length && t.mac.uo.every((o) => o === 'בהסדר')) };
-    if (fund === 'meu') return { c: t.meu.c, ph: t.meu.ph, u: t.meu.u };
-    if (fund === 'leu') { const L = t.leuC || {}; return { c: L.c || 0, ph: L.ph || 0, u: L.u || 0 }; }
-    return null;
+  /** מספרים אחידים לקופה ביישוב – מאותו מקור כמו "ארבע הקופות" (data/fundsMap.js):
+      c מרפאות/מרכזים · ph בתי מרקחת של הקופה · u מוקדים (של הקופה + בהסדר) · uOwn מוקד של הקופה */
+  function nums(town, f) {
+    const FC = FundsCompare;
+    const u = FC.list(town, f, 'urg').length, uOwn = FC.count(town, f, 'urg', 1);
+    return { c: FC.list(town, f, 'clin').length, ph: FC.count(town, f, 'ph', 1), u, uOwn, inArr: u > 0 && uOwn === 0 };
+  }
+
+  /** האם יחידת כללית היא של כללית (לא בהסדר) – לפי השייכות ב-fundsMap */
+  function clOwnUnit(_city, name) {
+    const n = name.replace(/\s+/g, ' ').trim();
+    for (const row of Object.values((window.FUNDS_MAP || { towns: {} }).towns)) {
+      const x = [...(row.cl.urg || []), ...(row.cl.ph || [])].find((i) => i[0] === n);
+      if (x) return x[2] === 1;
+    }
+    return true;
   }
 
   /** היחידות הקרובות של כללית מסוג מסוים למרכז היישוב */
@@ -31,7 +41,10 @@
   function context(townName, fund, channel) {
     const t = TownInsights.findTown(townName);
     if (!t) return null;
-    return { t, fund, channel, fundName: U.FUND_NAMES[fund], rv: rival(t, fund), cl: t.cl || {}, w: U.currentWindow() };
+    const c = nums(t.n, 'cl');
+    // eve = מרפאות כללית שפתוחות בערב (משעות הפעילות באתר כללית)
+    const cl = { prim: c.c, ph: c.ph, u: c.uOwn, uAny: c.u, eve: (t.cl || {}).eve || 0 };
+    return { t, fund, channel, fundName: U.FUND_NAMES[fund], rv: fund === 'unk' ? null : nums(t.n, fund), cl, w: U.currentWindow() };
   }
 
   /**
@@ -88,7 +101,11 @@
     const near = nearest(t, 'primary', 3), n0 = near[0];
     if (id === 'night') {
       const u = nearest(t, 'urgent', 1)[0];
-      const where = u ? (cl.u ? `ב${t.n} יש לכללית מוקד רפואה דחופה משלה – {{${short(u.name)}, ${kmTxt(u.km)}${u.tags && u.tags.saturday ? ', פתוח גם בשבת' : ''}}}` : `מוקד הרפואה הדחופה של כללית, {{${short(u.name)} ב${u.city}, ${kmTxt(u.km)}}}`) : '';
+      const own = u && clOwnUnit(u.city, u.name);
+      const sat = u && u.tags && u.tags.saturday ? ', פתוח גם בשבת' : '';
+      const where = !u ? '' : own
+        ? (cl.u ? `ב${t.n} יש לכללית מוקד רפואה דחופה משלה – {{${short(u.name)}, ${kmTxt(u.km)}${sat}}}` : `מוקד הרפואה הדחופה של כללית, {{${short(u.name)} ב${u.city}, ${kmTxt(u.km)}}}`)
+        : `למבוטחי כללית יש מוקד רפואה דחופה בהסדר – {{${short(u.name)}, ${kmTxt(u.km)}${sat}}}`;
       return { say: `${where}${cl.eve ? `. ב${t.n} יש לנו {{${cl.eve} מרפאות פתוחות בערב}}` : ''}. ובלילה – כללית NEXT, רופא בווידאו מהבית.`, link: ['clinic', '🚑', 'מוקדים ושעות'] };
     }
     if (id === 'wait') {
@@ -107,7 +124,7 @@
       return { say: `רק לכללית יש {{${a ? `${a.big} ${a.unit}` : 'רשת בתי חולים'}}} משלה, ותיק רפואי אחד מהמרפאה ועד המחלקה.${m ? ` {{${m.h}}}.` : ''}`, link: ['why', '⭐', 'למה כללית'] };
     }
     const o = objection('אני מרוצה מהקופה שלי');   // "אני מרוצה"
-    return { say: o ? o.ans : 'מצוין שאתה מרוצה. מה הכי חשוב לך בקופה?', ask: o && o.ask, link: ['objections', '🛡️', 'עוד תשובות'], says: 'אני מרוצה מהקופה שלי' };
+    return { say: o ? o.ans : 'מצוין שאתה מרוצה. מה הכי חשוב לך בקופה?', ask: o && o.ask, says: 'אני מרוצה מהקופה שלי' };
   }
 
   /** משפטי הסגירה */
