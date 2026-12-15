@@ -5,3 +5,11 @@ body { background: #fff; }
 .view { padding: 0; }
 
 .view::before { content: ""; display: block; height: 70px; background: url(../assets/logo-full.png) right center / contain no-repeat; margin-bottom: 10px; }
+
+/* דף SWOT מודפס בפורמט קצר: כל הכותרות, בלי פירוט ובלי כפתורים */
+.q li[hidden] { display: block !important; }
+.q .det { display: none !important; }
+.q .pt::after { content: none !important; }
+.q li { background: none; padding: 0; }
+.q .pt { padding: 2px 0; }
+.q .pt .h::before { content: "• "; }

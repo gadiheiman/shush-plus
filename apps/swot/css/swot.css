@@ -39,10 +39,24 @@
 .q h3 { display: flex; align-items: baseline; gap: 8px; font: 400 21px/1.2 var(--f-display); color: color-mix(in srgb, var(--c) 85%, var(--ink-text)); margin-bottom: 6px; }
 .q h3 small { font: 500 13px var(--f-body); color: var(--muted); }
 .q ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
-.q li { padding: 7px 10px; background: var(--surface-2); border-radius: 10px; line-height: 1.5; }
-.q li .src { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
-.q li .why { display: block; font-size: 13px; color: var(--ink-text); opacity: .8; margin-top: 3px; padding-inline-start: 8px; border-inline-start: 2px solid var(--line); }
-.q li.hi { border-inline-start: 4px solid var(--c); font-weight: 500; }
+.q li { background: var(--surface-2); border-radius: 10px; line-height: 1.45; }
+.q li.hi { border-inline-start: 4px solid var(--c); }
+/* פורמט קצר: כותרת + מספר, הפירוט בלחיצה */
+.q .pt { all: unset; box-sizing: border-box; width: 100%; position: relative; display: flex; align-items: baseline; column-gap: 8px; flex-wrap: wrap; padding: 8px 10px; padding-inline-end: 28px; cursor: pointer; border-radius: 10px; }
+.q .pt:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.q .pt .h { font-weight: 500; font-size: 15.5px; }
+.q .pt .n { font-size: 13px; color: var(--muted); }
+.q .pt::after { content: "+"; position: absolute; inset-inline-end: 10px; top: 8px; color: var(--muted); font-size: 15px; }
+.q .pt[aria-expanded="true"]::after { content: "–"; }
+.q .det { padding: 0 10px 9px; font-size: 14px; }
+.q .det .full { display: block; }
+.q li .src { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.q li .why { display: block; font-size: 13px; color: var(--ink-text); margin-top: 4px; padding-inline-start: 8px; border-inline-start: 2px solid var(--line); }
+.q .more { all: unset; cursor: pointer; margin-top: 8px; font-size: 13.5px; font-weight: 500; color: color-mix(in srgb, var(--c) 85%, var(--ink-text)); }
+.q .more:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.swot-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 4px 0 8px; font-size: 13px; color: var(--muted); }
+.swot-tools .swot-print { all: unset; cursor: pointer; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-text); font-size: 13px; }
+.swot-tools .swot-print:focus-visible { outline: 2px solid var(--mint); }
 .q .none { color: var(--muted); font-size: 14px; }
 .q-s { --c: var(--mint); } .q-w { --c: var(--hot); } .q-o { --c: var(--blue); } .q-t { --c: var(--coral); }
 
