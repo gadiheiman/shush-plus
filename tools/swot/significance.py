@@ -28,7 +28,7 @@ def mins(s):
 def rival_hours(c, H):
     """עובדות השעות של המרכזים הקרובים של המתחרות שמפרסמות שעות."""
     out = []
-    for f, x in why.near_centers(c):
+    for f, x in why.near_centers(c, why.LOCAL_KM):
         if f == 'מאוחדת': continue
         fx = why.hours_facts(H.get((f, x['name'], x['town'])))
         if fx: out.append(fx)
@@ -133,3 +133,21 @@ def filter_points(obj, cx, is_town=False):
         obj[side] = [p for p in obj.get(side, []) if keep(p, side, obj, cx)]
         dropped[side] = before - len(obj[side])
     return dropped
+
+
+def relative_hours_item(c, H):
+    """חוזקה יחסית (כמו בדף של תל מונד: "פריסת שעות גבוהה"): המרפאה פתוחה לפחות פי 1.5 שעות בשבוע
+    מכל מרכז מקומי של מתחרה שמפרסם שעות. מחזיר נקודה או None."""
+    me = why.hours_facts(c.get('hours'))
+    rv = [(f, x, why.hours_facts(H.get((f, x['name'], x['town'])))) for f, x in why.near_centers(c, why.LOCAL_KM) if f != 'מאוחדת']
+    rv = [r for r in rv if r[2]]
+    if not me or not rv or me['weekly'] < 1.5 * max(r[2]['weekly'] for r in rv): return None
+    vs = ', '.join(f'{r[2]["weekly"]} ב{r[0]} {r[1]["name"]} ({why.dist(r[1]["km"])}{", בלי ערבים" if not r[2]["eve"] else ""})' for r in rv)
+    return {'t': f'פריסת שעות רחבה: {me["weekly"]} שעות בשבוע, מול {vs}', 's': 'כללית קרובה אליי + אתרי הקופות', 'w': 3, 'tag': 'hours'}
+
+
+def add_relative_hours(c, H):
+    """מוסיף את החוזקה היחסית בראש החוזקות, ומוריד נקודות שעות אחרות שהיא כבר מכסה."""
+    p = relative_hours_item(c, H)
+    if not p: return
+    c['S'] = [p] + [q for q in c['S'] if q.get('tag') != 'hours' or why.hours_facet(q['t']) not in ('weekly', 'eve')]

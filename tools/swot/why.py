@@ -16,6 +16,7 @@ RIVALS = ('מכבי', 'מאוחדת', 'לאומית')
 DAYS = 'אבגדהוש'
 MIDRAG = 'מידרג 2026: כללית רביעית מבין ארבע הקופות בציון הכללי (3.72) ובזמינות רופא משפחה (3.20)'
 MAX_KM = 8          # מעבר לזה המרכז לא נחשב "קרוב"
+LOCAL_KM = 3        # השוואת שעות: רק מול מרכזים מקומיים (ביישוב או עד 3 ק"מ)
 
 
 # ---------- עזרי עיצוב ----------
@@ -38,12 +39,20 @@ def parse_hours(text):
     for part in (text or '').split('|'):
         part = part.strip()
         if not part or 'סגור' in part: continue
-        d = DAYS.find(part[0])
-        if d < 0: continue
+        days = day_range(part)
+        if not days: continue
+        m = lambda s: int(s.split(':')[0]) * 60 + int(s.split(':')[1])
         for a, b in re.findall(r'(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})', part):
-            m = lambda s: int(s.split(':')[0]) * 60 + int(s.split(':')[1])
-            out.setdefault(d, []).append((m(a), m(b)))
+            for d in days: out.setdefault(d, []).append((m(a), m(b)))
     return out
+
+
+def day_range(part):
+    """תחילת המקטע: "א'" → [0]; "א'-ה'" → [0..4] (כך לאומית כותבת שעות)."""
+    mt = re.match(r"([אבגדהוש])'?\s*-\s*([אבגדהוש])'", part)
+    if mt: return list(range(DAYS.find(mt.group(1)), DAYS.find(mt.group(2)) + 1))
+    d = DAYS.find(part[0])
+    return [d] if d >= 0 else []
 
 
 def hours_facts(text):
@@ -88,15 +97,15 @@ def hours_facet(t):
     return 'eve'
 
 
-def near_centers(c):
-    """המרכז הקרוב של כל מתחרה (עד MAX_KM)."""
-    return [(f, x) for f in RIVALS for x in [(c.get('near') or {}).get(f)] if x and x['km'] <= MAX_KM]
+def near_centers(c, km=MAX_KM):
+    """המרכז הקרוב של כל מתחרה (עד km)."""
+    return [(f, x) for f in RIVALS for x in [(c.get('near') or {}).get(f)] if x and (x['km'] <= km or x['town'] == c['town'])]
 
 
 def clinic_hours_why(c, t, H):
     """שעות המרכזים הקרובים של המתחרים, באותו היבט."""
     facet = hours_facet(t)
-    rows = [hours_line(f, x, H, facet) for f, x in near_centers(c)]
+    rows = [hours_line(f, x, H, facet) for f, x in near_centers(c, LOCAL_KM)]
     if facet == 'fri' and rows and all('שישי סגור' in r or 'לא מפורסמות' in r for r in rows) and 'סגורה' in t:
         return 'גם המרכזים הקרובים סגורים בשישי: ' + join(rows)
     return join(rows)
@@ -168,7 +177,7 @@ GAP_KINDS = {'מוקד': {'מוקד רפואה דחופה'}, 'בית מרקחת'
 def explain_clinic(p, side, c, cx):
     """ההסבר לנקודה של מרפאה; '' אם אין נתון."""
     tag, t, town = p.get('tag'), p['t'], c['town']
-    if tag == 'hours': return clinic_hours_why(c, t, cx['H'])
+    if tag == 'hours': return '' if t.startswith('פריסת שעות') else clinic_hours_why(c, t, cx['H'])
     if tag == 'pharm': return nearest_kind(c, {'בית מרקחת'})
     if tag == 'urgent': return nearest_kind(c, {'מוקד רפואה דחופה'})
     if tag == 'svc' and 'דם' in t: return town_counts(cx['tab'], town, 'lab')

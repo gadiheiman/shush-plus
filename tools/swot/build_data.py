@@ -66,7 +66,7 @@ def main():
     cx = why.context(tctx, tsum['tab'])
     # חוזקה רק אם כללית בלעדית או עדיפה משמעותית; חולשה השוואתית רק אם המתחרה באמת עדיפה
     drop = {'S': 0, 'W': 0}
-    for o in clinics: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx); why.annotate(o, cx); drop = {k: drop[k] + d[k] for k in drop}
+    for o in clinics: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx); significance.add_relative_hours(o, cx['H']); why.annotate(o, cx); drop = {k: drop[k] + d[k] for k in drop}
     for o in tw: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx, True); why.annotate(o, cx, is_town=True); drop = {k: drop[k] + d[k] for k in drop}
     print('dropped (not significant):', drop)
     district = [{'k': k, 't': t, 's': research.SRC[s][0], 'u': research.SRC[s][1]} for k, t, s in research.DISTRICT]
