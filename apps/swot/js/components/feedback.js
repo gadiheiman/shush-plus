@@ -53,5 +53,12 @@ window.Feedback = (() => {
   /** סימון לנקודה שעודכנה בעקבות דיווח (שדה fb בנתונים) */
   const badge = p => p.fb ? `<span class="fb-done">עודכן בעקבות דיווח מהשטח${p.fb === true ? '' : ' · ' + Fmt.esc(p.fb)}</span>` : '';
 
-  return { pointLink, localLink, badge };
+  /** קישור "לא מדויק?" אחד לכל הדף (למשל מסך ראש בראש) – הנושא כולל את הדף, והגוף שואל איזו שורה */
+  function pageLink(obj, title) {
+    const subject = `[SWOT] ${where(obj)} | ${title}`.slice(0, 180);
+    const body = ['איזו שורה לא מדויקת (העתיקו אותה):', '', 'מה נכון לדעתך (ואיך ידוע):', '', 'שם ותפקיד:'].join('\n');
+    return `<a class="fb no-print" href="${Fmt.esc(mailto(subject, body))}">לא מדויק? לדווח</a>`;
+  }
+
+  return { pointLink, localLink, pageLink, badge };
 })();

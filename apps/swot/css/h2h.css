@@ -22,6 +22,6 @@
 .hh-ans.none { color: var(--ink-2); font-size: 13px; }
 .hh-table table.t td:nth-child(2), .hh-table table.t th:nth-child(2) { color: var(--brand); }
 .hh-table tr.hh-lead-cl td:nth-child(2), .hh-table tr.hh-lead-rv td:nth-child(3) { font-weight: 700; }
-.hh-tools { display: flex; gap: 8px; }
+.hh-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .hh-print { font: 500 14px var(--f-body); padding: 6px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
 @media print { .hh-row p { display: block; } details.hh-row > p, details.hh-row > a { display: block; } }

@@ -42,7 +42,7 @@ window.HeadToHead = (() => {
   function wins(x, ctx) {
     if (!x.win.length) return '';
     const rows = x.win.map(w => `<details class="hh-row"><summary><span>${Fmt.esc(w.h)}</span><b>${Fmt.esc(w.n || '')}</b></summary>
-      <p>${Fmt.esc(w.t)}</p>${Feedback.pointLink(ctx, 'S', { h: `ראש בראש מול ${ctx.rival}: ${w.h}`, t: w.t })}</details>`).join('');
+      <p>${Fmt.esc(w.t)}</p></details>`).join('');
     return `<section class="panel hh-win"><div class="ph"><h2>איפה אנחנו מנצחים</h2><span class="fine">לחיצה לפירוט</span></div>${rows}</section>`;
   }
 
@@ -50,8 +50,7 @@ window.HeadToHead = (() => {
   function claims(x, ctx) {
     if (!x.claims.length) return '';
     const rows = x.claims.map(c => `<div class="hh-claim"><p class="hh-say">${Fmt.esc(c.h)}</p><p class="fine">${Fmt.esc(c.t)}</p>
-      ${c.a ? `<p class="hh-ans"><span>מה לענות</span>${Fmt.esc(c.a)}</p>` : '<p class="hh-ans none">אין תשובה מהנתונים. כדאי לבדוק מול צוות המרפאה.</p>'}
-      ${Feedback.pointLink(ctx, 'W', { h: `ראש בראש מול ${ctx.rival}: ${c.h}`, t: c.t })}</div>`).join('');
+      ${c.a ? `<p class="hh-ans"><span>מה לענות</span>${Fmt.esc(c.a)}</p>` : '<p class="hh-ans none">אין תשובה מהנתונים. כדאי לבדוק מול צוות המרפאה.</p>'}</div>`).join('');
     return `<section class="panel hh-claims"><div class="ph"><h2>מה יגידו לך, ומה לענות</h2></div>${rows}</section>`;
   }
 
@@ -78,7 +77,7 @@ window.HeadToHead = (() => {
       ${opening(x)}
       <div class="hh-grid">${wins(x, ctx)}${claims(x, ctx)}</div>
       ${table(x, rival)}
-      <div class="hh-tools no-print"><button type="button" class="hh-print">הדפסה</button></div>
+      <div class="hh-tools no-print"><button type="button" class="hh-print">הדפסה</button>${Feedback.pageLink(ctx, `ראש בראש מול ${rival}`)}</div>
       <p class="fine">הכול מחושב מנתוני ה-SWOT (מקורות בדף "מקורות"). נתונים 16.12.2026, יש לאמת לפני שימוש מול מבוטח.</p>`;
     bind(root, town, rival);
   }
