@@ -94,7 +94,9 @@ def clinic_parking_items(code, town, park):
     if not me: return [], []
     S, W = [], []
     if me['st'] == 'yes':
-        bad = sorted({v['f'] for v in rivals_in_town(town, park, 'no')})
+        # קופה נחשבת "בלי חניון" רק אם לאף אחד מהמרכזים שלה ביישוב אין חניון קרוב (yes/mid)
+        has = {v['f'] for v in park.values() if v['town'] == town and v['st'] in ('yes', 'mid')}
+        bad = sorted({v['f'] for v in rivals_in_town(town, park, 'no')} - has)
         txt = f'חניון ציבורי {me["m"]} מ\' מהמרפאה'
         if bad: txt += f'; ליד המרכז של {"ו".join(bad) if len(bad) < 3 else ", ".join(bad)} ביישוב אין חניון עד {FAR_M} מ\''
         S.append(item(txt, SRC_OSM, 2 if bad else 1))
