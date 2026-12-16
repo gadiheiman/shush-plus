@@ -7,6 +7,9 @@ const INST = { M: 'של מאוחדת', I: 'עצמאי בהסדר', K: 'מכון 
 module.exports = function (raw) {
   const W = loadWindow([raw + '/data.js', raw + '/content.js']);
   const S = W.MAP_DATA.s, C = W.Content;
+  /** שעות שהושלמו מדפי המרפאות (מרפאות שבחיפוש לא הופיעו להן שעות) */
+  const fs = require('fs');
+  const POI = fs.existsSync(raw + '/hours_poi.json') ? JSON.parse(fs.readFileSync(raw + '/hours_poi.json', 'utf8')) : {};
 
   /** רמת נוכחות לפי ההגדרה של הדף המקורי */
   const lvl = (r) => (r.cl && r.cl.length ? 'center' : (r.doc || r.in || r.nu || r.de || r.ur || (r.lb && r.lb.length) || r.ph) ? 'partial' : 'none');
@@ -14,7 +17,7 @@ module.exports = function (raw) {
   /** מרפאות היישוב עם השעות שלהן */
   const centers = (r) => (r.cl || []).map((c) => {
     const h = (r.hr || []).find((x) => x[0] === c[0]);
-    return { n: c[0], t: r.n, a: c[1], p: c[2] || '', h: h ? hours(h[1]) : 'שעות לא פורסמו באתר מאוחדת', s: [] };
+    return { n: c[0], t: r.n, a: c[1], p: c[2] || '', h: h ? hours(h[1]) : (POI[c[0]] || 'שעות לא פורסמו באתר מאוחדת'), s: [] };
   });
 
   /** פירוק "שם#M=2, ..." */
