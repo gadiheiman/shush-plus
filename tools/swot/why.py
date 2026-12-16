@@ -2,7 +2,7 @@
 
 כלל: אין משפטים כלליים. כל שורה בנויה מנתון אמיתי על המתחרה ליד המרפאה או ביישוב:
   - המרכז הקרוב של כל קופה והמרחק ממנו (מיפוי הקופות, שדה near / nearAll במרפאה)
-  - שעות הפתיחה שהמתחרה מפרסם (מכבי ולאומית; מאוחדת לא מפרסמת שעות מרכזים)
+  - שעות הפתיחה שהמתחרה מפרסם (שלוש הקופות; במאוחדת חלק מהמרכזים בלי שעות באתר)
   - ספירות לפי נושא ביישוב (factors.town_table)
   - נתח שוק ומי הרוויחה 2023–2025 (ביטוח לאומי)
   - זמני המתנה בחציון במכבי ביישוב (ספר השירות של מכבי)
@@ -69,17 +69,17 @@ def hours_facts(text):
 
 
 def rival_centers_hours(d):
-    """{(שם, יישוב): שעות} למרכזים של מכבי ולאומית."""
+    """{(קופה, שם, יישוב): שעות} למרכזים של שלוש הקופות."""
     out = {}
     for c in d['מכבי']['centers']: out[('מכבי', c['n'], c['t'])] = c.get('h')
     for c in d['לאומית']['centers']: out[('לאומית', c['n'], c['t'])] = c.get('h')
+    for c in d['מאוחדת']['centers']: out[('מאוחדת', c['n'], c['t'])] = c.get('h')
     return out
 
 
 def hours_line(f, x, H, facet):
     """שורת שעות למרכז מתחרה אחד, לפי ההיבט שבנקודה (ערב / שישי / שבת / שבועי)."""
     base = f'{f}, {x["name"]} ({dist(x["km"])})'
-    if f == 'מאוחדת': return f'{base}: שעות לא מפורסמות באתר'
     fx = hours_facts(H.get((f, x['name'], x['town'])))
     if not fx: return f'{base}: שעות לא מפורסמות באתר'
     if facet == 'fri': return f'{base}: שישי {fx["fri"] or "סגור"}'
@@ -103,9 +103,12 @@ def near_centers(c, km=MAX_KM):
 
 
 def clinic_hours_why(c, t, H):
-    """שעות המרכזים הקרובים של המתחרים, באותו היבט."""
+    """שעות המרכזים הקרובים של המתחרים, באותו היבט. אין מרכז עד 3 ק"מ – המרכזים הקרובים עד 8 ק"מ."""
     facet = hours_facet(t)
     rows = [hours_line(f, x, H, facet) for f, x in near_centers(c, LOCAL_KM)]
+    if not rows:
+        far = [hours_line(f, x, H, facet) for f, x in near_centers(c)]
+        return ('אין מרכז מתחרה עד 3 ק"מ; הקרובים: ' + join(far)) if far else ''
     if facet == 'fri' and rows and all('שישי סגור' in r or 'לא מפורסמות' in r for r in rows) and 'סגורה' in t:
         return 'גם המרכזים הקרובים סגורים בשישי: ' + join(rows)
     return join(rows)
@@ -188,6 +191,8 @@ def explain_clinic(p, side, c, cx):
             docs = maccabi_docs(c, {'רופאים עצמאיים', 'רופא/ת משפחה עצמאי/ת'})
             return join([docs, centers_line(c, skip={'מכבי'} if docs else set())])
         return centers_line(c)
+    if tag == 'gap' and 'שבת' in t:
+        return clinic_hours_why(c, 'שבת', cx['H'])
     if tag == 'gap':
         for k, kinds in GAP_KINDS.items():
             if k in t: return nearest_kind(c, kinds)
@@ -195,8 +200,8 @@ def explain_clinic(p, side, c, cx):
     if tag == 'comp': return centers_line(c)
     if tag == 'survey': return MIDRAG
     if tag == 'reasons':
-        return waits_line(cx, town) if 'תורים' in t else market_line(cx, town)
-    if tag in ('balance', 'trend', 'churn', 'share', 'switch'): return market_line(cx, town)
+        return (waits_line(cx, town) if 'תורים' in t else '') or market_line(cx, town) or centers_line(c)
+    if tag in ('balance', 'trend', 'churn', 'share', 'switch'): return market_line(cx, town) or centers_line(c)
     return ''
 
 
@@ -208,7 +213,7 @@ def explain_town(p, side, o, cx):
     if tag == 'survey': return MIDRAG
     if tag == 'reasons': return waits_line(cx, town) if 'תורים' in t else market_line(cx, town)
     if tag in ('balance', 'trend', 'share', 'switch'): return market_line(cx, town)
-    if tag in ('gap', 'count'): return cmp_line(o, t)
+    if tag in ('gap', 'count', 'urgent'): return cmp_line(o, t)
     return ''
 
 
@@ -227,7 +232,7 @@ def cmp_line(o, t):
 def town_rival_hours(town, H):
     """מרכזי מכבי ולאומית ביישוב: כמה פתוחים בערב ועד מתי."""
     out = []
-    for f in ('מכבי', 'לאומית'):
+    for f in RIVALS:
         fx = [hours_facts(h) for (ff, n, tt), h in H.items() if ff == f and tt == town]
         fx = [x for x in fx if x]
         if not fx: continue
