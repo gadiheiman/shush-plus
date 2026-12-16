@@ -1,5 +1,5 @@
 """הרכבת רשומה לכל מרפאה בהיקף (ראשוניות, כפריות, משולבות, מרכזי בריאות הילד והאישה) מכל המקורות."""
-import geocode
+import geocode, pins
 import json, collections
 import sources, geo, services
 
@@ -23,6 +23,8 @@ MAC_DOCS = {'משפחה, פנימית וכללית': 'רופא/ת משפחה ע�
 
 def _pt(L, f, kind, threat, name, town, addr, extra=None):
     """נקודת מתחרה אחת, עם מיקום ודיוק המיקום."""
+    pin = pins.find(f, name, addr, town)        # סיכה מדויקת מגוגל מפות קודמת לכל השאר
+    if pin: return {'f': f, 'kind': kind, 'threat': threat, 'name': name, 'town': town, 'addr': addr, 'p': pin, 'prec': 'geo', **(extra or {})}
     loc = L.locate(town, addr)
     if not loc: return None
     # בדיקת שפיות: נקודה רחוקה מדי ממרכז היישוב כנראה שויכה לרחוב באותו שם במקום אחר – חוזרים למרכז היישוב

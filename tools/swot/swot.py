@@ -155,7 +155,7 @@ def s_competition(rec, out, town):
         if n: near_all.append((f, n[0]))
     close = [(f, x) for f, x in near_all if x['km'] <= 0.6 and x['prec'] in ('house', 'street', 'geo')]
     for f, x in close:
-        out['T'].append(item(f'{f} ממש ליד: {x["name"]} ({x["addr"]}, כ-{int(x["km"] * 1000)} מטר)', f'מיפוי {f}', 3, 'comp'))
+        out['T'].append(item(f'{f} ממש ליד: {x["name"]} ({x["addr"] + ", " if x.get("addr") else ""}כ-{int(x["km"] * 1000)} מטר)', f'מיפוי {f}', 3, 'comp'))
     far = [f for f, x in near_all if x['km'] >= 3 and not rec['near'].get(f + '_town')]
     nothing = [f for f in ('מכבי', 'מאוחדת', 'לאומית') if not rec['near'].get(f + '_town') and (not rec['near'][f] or rec['near'][f][0]['km'] >= 5)]
     if nothing: out['S'].append(item('אין מרפאה של ' + ', '.join(nothing) + ' בטווח 5 ק"מ', 'מיפוי הקופות', 3, 'comp'))
