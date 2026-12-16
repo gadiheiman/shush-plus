@@ -67,8 +67,8 @@ def main():
     # חוזקה רק אם כללית בלעדית או עדיפה משמעותית; חולשה השוואתית רק אם המתחרה באמת עדיפה
     ex = extras.context(tctx['market'])
     drop = {'S': 0, 'W': 0}
-    for o in clinics: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx); significance.add_relative_hours(o, cx['H']); extras.add_all(o, ex); why.annotate(o, cx); headlines.annotate(o); drop = {k: drop[k] + d[k] for k in drop}
-    for o in tw: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx, True); extras.add_all(o, ex, True); why.annotate(o, cx, is_town=True); headlines.annotate(o); drop = {k: drop[k] + d[k] for k in drop}
+    for o in clinics: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx); significance.add_relative_hours(o, cx['H']); extras.add_all(o, ex); why.annotate(o, cx); headlines.annotate(o); extras.apply_feedback(o, ex['fb']); drop = {k: drop[k] + d[k] for k in drop}
+    for o in tw: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx, True); extras.add_all(o, ex, True); why.annotate(o, cx, is_town=True); headlines.annotate(o); extras.apply_feedback(o, ex['fb'], True); drop = {k: drop[k] + d[k] for k in drop}
     print('dropped (not significant):', drop)
     district = [{'k': k, 't': t, 's': research.SRC[s][0], 'u': research.SRC[s][1]} for k, t, s in research.DISTRICT]
     srcs = {v[0]: v[1] for v in research.SRC.values()}

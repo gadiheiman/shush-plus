@@ -103,11 +103,35 @@ def add_local(c, lk):
         c[x['side']].insert(0, item(x['t'], 'ידע מקומי: ' + x['src'], 3, 'local', x.get('h') or x['t']))
 
 
+# ---------- 4. תיקונים מדיווחי השטח ----------
+
+def field_feedback():
+    """{מפתח: [תיקונים]} מתוך data/field_feedback.json."""
+    path = os.path.join(HERE, 'data', 'field_feedback.json')
+    raw = json.load(open(path)) if os.path.exists(path) else {}
+    return {k: v for k, v in raw.items() if not k.startswith('_')}
+
+
+def apply_feedback(o, fb, is_town=False):
+    """מוריד או מחליף נקודות לפי הדיווחים; נקודה שהוחלפה מסומנת fb=תאריך (מוצג בדף)."""
+    key = f'יישוב {o["town"]}' if is_town else str(o['code'])
+    for x in fb.get(key, []):
+        side, m = x['side'], x['match']
+        hit = [p for p in o[side] if m in p.get('h', '') or m in p['t']]
+        for p in hit:
+            if x['action'] == 'drop':
+                o[side].remove(p)
+            else:
+                p['t'] = x['t']; p['fb'] = x.get('date') or True
+                if x.get('h'): p['h'] = x['h']
+                p.pop('y', None)
+
+
 # ---------- הכול יחד ----------
 
 def context(market):
     """הקשר לחישוב: ספירות שיניים, נתח שוק, ידע מקומי."""
-    return {'dental': dental_counts(factors.load()), 'market': market, 'local': local_knowledge()}
+    return {'dental': dental_counts(factors.load()), 'market': market, 'local': local_knowledge(), 'fb': field_feedback()}
 
 
 def add_all(o, ex, is_town=False):

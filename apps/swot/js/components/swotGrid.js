@@ -14,16 +14,17 @@ window.SwotGrid = (() => {
   const bidi = s => Fmt.esc(s).replace(/(^|[\s(:])([+\-−]\d[\d,.]*%?)/g, '$1<bdi dir="ltr">$2</bdi>');
 
   /** הפירוט שנפתח בלחיצה: הטקסט המלא, למה מול המתחרים, והמקור */
-  function detail(p) {
+  function detail(p, obj, side) {
     const why = p.y ? `<span class="why">מול המתחרים: ${Fmt.esc(p.y)}</span>` : '';
-    return `<div class="det" hidden><span class="full">${bidi(p.t)}</span>${why}<span class="src">מקור: ${Fmt.esc(p.s)}</span></div>`;
+    return `<div class="det" hidden><span class="full">${bidi(p.t)}</span>${why}${Feedback.badge(p)}
+      <span class="src">מקור: ${Fmt.esc(p.s)}</span>${Feedback.pointLink(obj, side, p)}</div>`;
   }
 
   /** נקודה אחת: כותרת + מספר, ופירוט מקופל */
-  function point(p, i) {
+  function point(p, i, obj, side) {
     const n = p.n ? `<span class="n">${bidi(p.n)}</span>` : '';
     return `<li class="${p.w >= 3 ? 'hi' : ''}${i >= TOP ? ' extra' : ''}"${i >= TOP ? ' hidden' : ''}>
-      <button type="button" class="pt" aria-expanded="false"><span class="h">${Fmt.esc(p.h || p.t)}</span>${n}</button>${detail(p)}</li>`;
+      <button type="button" class="pt" aria-expanded="false"><span class="h">${Fmt.esc(p.h || p.t)}</span>${n}</button>${detail(p, obj, side)}</li>`;
   }
 
   /** רבע אחד */
@@ -31,7 +32,7 @@ window.SwotGrid = (() => {
     const items = obj[k] || [];
     const more = items.length > TOP ? `<button type="button" class="more no-print" data-n="${items.length - TOP}">עוד ${items.length - TOP}</button>` : '';
     return `<section class="q ${cls}"><h3>${title} <small>${sub} · ${items.length}</small></h3>
-      ${items.length ? `<ul>${items.map(point).join('')}</ul>${more}` : '<p class="none">לא נמצאו נקודות בנתונים</p>'}</section>`;
+      ${items.length ? `<ul>${items.map((p, i) => point(p, i, obj, k)).join('')}</ul>${more}` : '<p class="none">לא נמצאו נקודות בנתונים</p>'}</section>`;
   }
 
   /** פתיחה/סגירה של פירוט נקודה */
@@ -65,12 +66,12 @@ window.SwotGrid = (() => {
       ${act.use ? `<div><b>לנצל קודם</b>${Fmt.esc(act.use)}</div>` : ''}</div></div>`;
   }
 
-  /** שורת כלים מעל הרשת: הסבר קצר וכפתור הדפסה */
-  const tools = () => `<div class="swot-tools no-print"><span>לחיצה על נקודה פותחת את הפירוט</span>
-    <button type="button" class="swot-print">הדפסת דף SWOT</button></div>`;
+  /** שורת כלים מעל הרשת: הסבר קצר, הוספת ידע מקומי (במייל) וכפתור הדפסה */
+  const tools = obj => `<div class="swot-tools no-print"><span>לחיצה על נקודה פותחת את הפירוט</span>
+    <span class="btns">${Feedback.localLink(obj)}<button type="button" class="swot-print">הדפסת דף SWOT</button></span></div>`;
 
   return {
-    render: obj => `${tools()}<div class="swot">${Q.map(q => quadrant(q, obj)).join('')}</div>`,
+    render: obj => `${tools(obj)}<div class="swot">${Q.map(q => quadrant(q, obj)).join('')}</div>`,
     action,
     /** תקציר מספרי לרשימות */
     mini: obj => `<div class="mini"><span class="s">חוזקות ${obj.S.length}</span><span class="w">חולשות ${obj.W.length}</span><span class="o">הזדמנויות ${obj.O.length}</span><span class="t">איומים ${obj.T.length}</span></div>`,
