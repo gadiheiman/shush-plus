@@ -1,6 +1,6 @@
 """מריץ את מנוע ה-SWOT על כל המרפאות והיישובים ומפיק data/swot.js לאפליקציה."""
 import json, collections, datetime
-import swot, towns, research, topics, why, significance, extras, headlines
+import swot, towns, research, topics, why, significance, extras, headlines, h2h
 
 def action_hint(sw):
     """שורת 'מה עושים מחר בבוקר': החולשה החזקה + ההזדמנות החזקה."""
@@ -70,12 +70,14 @@ def main():
     for o in clinics: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx); significance.add_relative_hours(o, cx['H']); extras.add_all(o, ex); why.annotate(o, cx); headlines.annotate(o); extras.apply_feedback(o, ex['fb']); drop = {k: drop[k] + d[k] for k in drop}
     for o in tw: why.drop_weak_rate_items(o); d = significance.filter_points(o, cx, True); extras.add_all(o, ex, True); why.annotate(o, cx, is_town=True); headlines.annotate(o); extras.apply_feedback(o, ex['fb'], True); drop = {k: drop[k] + d[k] for k in drop}
     print('dropped (not significant):', drop)
+    # "ראש בראש": לכל יישוב ולכל מתחרה – ניצחונות, טענות ותשובות, טבלה ומשפט פתיחה
+    hh = h2h.build(tw, clinics, ex['dental'], tsum['tab'])
     district = [{'k': k, 't': t, 's': research.SRC[s][0], 'u': research.SRC[s][1]} for k, t, s in research.DISTRICT]
     srcs = {v[0]: v[1] for v in research.SRC.values()}
     srcs.update({v[0]: v[1] for v in topics.factors.SRC_CHOICE.values()})
     srcs['OpenStreetMap – חניונים מסומנים'] = 'https://www.openstreetmap.org/'
     data = {'date': '11.12.2026', 'metrics': swot.METRICS, 'targets': swot.TARGETS,
-            'clinics': clinics, 'towns': tw, 'tflow': tf, 'dflow': town_flows.district_flow(), 'district': district, 'links': srcs}
+            'clinics': clinics, 'towns': tw, 'tflow': tf, 'dflow': town_flows.district_flow(), 'district': district, 'links': srcs, 'h2h': hh}
     with open('/home/claude/swot/app/data/swot.js', 'w', encoding='utf8') as f:
         f.write('// נוצר אוטומטית ע"י build/build_data.py – לא לערוך ידנית\nwindow.SWOT_DATA = ')
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
