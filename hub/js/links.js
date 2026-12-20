@@ -23,7 +23,8 @@ window.HUB = {
         { name: 'מחוז שו״ש', note: 'מאזן, סקר יהלום, סיבות עזיבה ונתח שוק לכל המחוז', url: 'https://gadiheiman.github.io/shush-plus/apps/clinics-mahoz/' },
         { name: 'מנהלת שרון', note: 'אותו ניתוח, למרפאות מנהלת שרון', url: 'https://gadiheiman.github.io/shush-plus/apps/clinics-sharon/' },
         { name: 'מנהלת שומרון', note: 'אותו ניתוח, למרפאות מנהלת שומרון', url: 'https://gadiheiman.github.io/shush-plus/apps/clinics-shomron/' },
-        { name: 'מנהלת חפר', note: 'אותו ניתוח, למרפאות מנהלת חפר', url: 'https://gadiheiman.github.io/shush-plus/apps/clinics-hefer/' }
+        { name: 'מנהלת חפר', note: 'אותו ניתוח, למרפאות מנהלת חפר', url: 'https://gadiheiman.github.io/shush-plus/apps/clinics-hefer/' },
+        { name: 'החברה הערבית', note: 'אותו ניתוח, ל-33 מרפאות המגזר הערבי בכל המנהלות', url: 'https://gadiheiman.github.io/shush-plus/apps/clinics-arab/' }
       ]
     },
     {

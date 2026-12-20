@@ -56,6 +56,7 @@
 | `apps/retention/` | שימור ושירות |
 | `apps/swot/` | מפת כוחות – SWOT |
 | `apps/clinics-mahoz/`, `-sharon/`, `-shomron/`, `-hefer/` | ניתוח מרפאות |
+| `apps/clinics-arab/` | ניתוח מרפאות – החברה הערבית (33 מרפאות המגזר, כל המנהלות; מ-20.12.2026) |
 | `apps/guide/` | מדריך מכירה לצוותי המרפאות |
 
 `tools/sync_links.py` מחליף קישורי claude.ai בכתובות GitHub Pages. מריצים אותו אחרי כל העתקה מ-Artifact. כל הדפים מסומנים noindex.
