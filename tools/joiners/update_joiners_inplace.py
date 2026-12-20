@@ -74,6 +74,12 @@ def for_region(full, region, real_region):
     codes = {str(c['code']) for c in real_region}
     return {'asof': full['asof'], 'source': full['source'], 'byCode': {k: v for k, v in full['byCode'].items() if k in codes}, 'pools': {region: full['pools'].get(region, 0)}}
 
+def for_sector(full, real_sector):
+    """Sector app (e.g. החברה הערבית, 20/12/2026): the sector's clinics of every manager; pools belong to a manager, not to a sector -> 0."""
+    codes = {str(c['code']) for c in real_sector}
+    return {'asof': full['asof'], 'source': full['source'], 'byCode': {k: v for k, v in full['byCode'].items() if k in codes},
+            'pools': {r: 0 for r in sorted({c['region'] for c in real_sector})}}
+
 def with_prev(obj, cur):
     """The app's CURRENT snapshot becomes its PREVIOUS one, so the app can show 'added since yesterday'. Same date again (--force) keeps the old previous."""
     obj = dict(obj)
@@ -118,6 +124,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--values', required=True); ap.add_argument('--district', required=True); ap.add_argument('--out-district', required=True)
     ap.add_argument('--region', action='append', default=[], help="'NAME=in.html=out.html'"); ap.add_argument('--force', action='store_true')
+    ap.add_argument('--sector', action='append', default=[], help="'SECTOR=in.html=out.html' (e.g. ערבי) - a sector app (20/12/2026)")
     a = ap.parse_args()
     dist = open(a.district, encoding='utf-8').read(); real = clinics_of(dist)
     full = match_all(load_values(a.values), real)
@@ -141,6 +148,16 @@ def main():
         cur_r = joiners_of(h); obj = with_hist(with_prev(for_region(full, name, rr), cur_r), cur_r, rr); new_h = put(h, obj); check_output(h, new_h, obj, name)
         missing = sorted({str(c['code']) for c in rr} - set(obj['byCode']))
         pending.append((name, fout, new_h)); print(f'  {name}: {len(obj["byCode"])}/{len(rr)} clinics, pool {obj["pools"][name]}' + (f' | without a row: {missing}' if missing else ''))
+    for spec in a.sector:
+        try: name, fin, fout = spec.split('=', 2)
+        except ValueError: die(f'--sector must look like SECTOR=in.html=out.html, got {spec!r}')
+        h = open(fin, encoding='utf-8').read(); rs = clinics_of(h)
+        if not rs or {c.get('sector') for c in rs} != {name}: die(f'{fin}: the clinics in this file are not only sector {name!r}')
+        label = 'sector ' + name
+        if not behind(joiners_of(h), label): unchanged.append(label); continue
+        cur_s = joiners_of(h); obj = with_hist(with_prev(for_sector(full, rs), cur_s), cur_s, rs); new_h = put(h, obj); check_output(h, new_h, obj, label)
+        missing = sorted({str(c['code']) for c in rs} - set(obj['byCode']))
+        pending.append((label, fout, new_h)); print(f'  {label}: {len(obj["byCode"])}/{len(rs)} clinics' + (f' | without a row: {missing}' if missing else ''))
     if not pending: print(f'nothing to do: every app already shows {full["asof"]}'); sys.exit(3)
     for label, path, content in pending: open(path, 'w', encoding='utf-8').write(content)   # nothing is written before every check passed
     tj = sum(v[0] for v in full['byCode'].values()); tt = sum(v[1] for v in full['byCode'].values()); tp = sum(full['pools'].values())

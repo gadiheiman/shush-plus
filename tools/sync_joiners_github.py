@@ -19,7 +19,7 @@ sync_joiners_github.py – מעתיק את נתוני המצטרפים (השור
 """
 import datetime, re, sys
 
-AREAS = ('mahoz', 'sharon', 'shomron', 'hefer')
+AREAS = ('mahoz', 'sharon', 'shomron', 'hefer', 'arab')   # arab = ניתוח מרפאות – החברה הערבית (20.12.2026)
 LINE = re.compile(r'^const JOINERS = [^\n]*;$', re.M)
 CLINICS = re.compile(r'const CLINICS = (\[.*?\]);\n', re.S)
 ASOF = re.compile(r'"asof": "(\d{2})\.(\d{2})\.(\d{2})"')
@@ -79,7 +79,7 @@ def plan(area, art_path):
 def main():
     pairs = dict(arg.split('=', 1) for arg in sys.argv[1:])
     if not pairs or set(pairs) - set(AREAS):
-        die('שימוש: mahoz=<קובץ> sharon=<קובץ> shomron=<קובץ> hefer=<קובץ>')
+        die('שימוש: mahoz=<קובץ> sharon=<קובץ> shomron=<קובץ> hefer=<קובץ> arab=<קובץ>')
     todo = [p for p in (plan(a, pairs[a]) for a in AREAS if a in pairs) if p]
     if not todo:
         print('אין חדש: גיטהאב כבר זהה לארטיפקטים')
