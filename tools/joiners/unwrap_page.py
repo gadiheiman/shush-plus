@@ -12,7 +12,7 @@ exit 0 = written | 1 = refused (nothing written)
 """
 import re, sys
 
-SKELETON_TAIL = re.compile(r'(\s*</body>\s*</html>\s*)*')
+SKELETON_TAIL = re.compile(r'\s*(</body>\s*</html>\s*)*')   # 20.12.2026: a page served without a wrapper (newer artifacts) may end with just a newline
 
 def die(msg): print('unwrap_page: ' + msg, file=sys.stderr); sys.exit(1)
 
