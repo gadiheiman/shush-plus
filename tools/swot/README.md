@@ -19,3 +19,10 @@
 
 ## נושא חדש
 מוסיפים אותו ל-`TOPICS` ול-`RX`/`CL_CAT` ב-`factors.py`, ואת המפתח ל-`COUNT_TOPICS` ב-`topics.py`. אחר כך מריצים את `build_data.py`.
+
+## תקופת מאזן חדשה (22.12.2026)
+כשנכנס דוח מאזן לדפי "ניתוח מרפאות", אין צורך לבנות הכול מחדש:
+1. `python3 tools/swot/dash_export.py <דף המחוז.html> dash.json`
+2. `python3 tools/swot/update_balance.py dash.json --date <תאריך הדוח>`
+
+זה מעדכן את `apps/swot/data/swot.js` ואת `apps/retention/data/retention.js`: היסטוריה, שנה אחרונה, מתחילת השנה, עזיבה, מגמה, דירוג, ונקודות ה-SWOT של המאזן. סיבות העזיבה וההצטרפות לא משתנות.

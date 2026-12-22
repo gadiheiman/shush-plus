@@ -6,5 +6,5 @@
   window.Router.init();
   document.getElementById('foot').textContent =
     'מקורות: דשבורד המרפאות (מאזן וסיבות עזיבה), סקר יהלום, ספר השירות של כללית ומיפוי הקופות · עודכן ' +
-    window.M.R.date + ' · יש לאמת לפני שימוש · מחוז שרון-שומרון';
+    window.M.R.date + ', מאזן עד ' + window.M.R.periods[window.M.R.periods.length - 1] + ' (' + window.M.R.balance_date + ') · יש לאמת לפני שימוש · מחוז שרון-שומרון';
 })();

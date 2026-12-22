@@ -7,7 +7,7 @@ window.TownList = (() => {
   function render(root) {
     const list = Store.townsBySize();
     const D = Store.data;
-    root.innerHTML = `<section class="panel district"><h1>מאזן מחוז שרון-שומרון</h1>${FlowStats.hero(D.dflow)}<p class="fine">כולל מאגרי המנהלות · נכון ל-${D.date}</p></section>
+    root.innerHTML = `<section class="panel district"><h1>מאזן מחוז שרון-שומרון</h1>${FlowStats.hero(D.dflow)}<p class="fine">כולל מאגרי המנהלות · ${D.balance_label}, נכון ל-${D.balance_date}</p></section>
       <section class="panel"><div class="ph"><h1>היישובים לפי גודל</h1><input id="t-q" class="search" type="search" placeholder="חיפוש יישוב"></div>
       <div class="ledger" id="t-list">${list.map(row).join('')}</div></section>`;
     document.getElementById('t-q').addEventListener('input', e => {

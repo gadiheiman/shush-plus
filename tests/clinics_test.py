@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-AREAS = ['mahoz', 'sharon', 'shomron', 'hefer']
+AREAS = ['mahoz', 'sharon', 'shomron', 'hefer', 'arab']
 MUST = ['name="robots"', 'shushbar.js', 'clinics-theme.css', 'family=Heebo']
 bad = []
 
