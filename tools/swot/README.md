@@ -26,3 +26,6 @@
 2. `python3 tools/swot/update_balance.py dash.json --date <תאריך הדוח>`
 
 זה מעדכן את `apps/swot/data/swot.js` ואת `apps/retention/data/retention.js`: היסטוריה, שנה אחרונה, מתחילת השנה, עזיבה, מגמה, דירוג, ונקודות ה-SWOT של המאזן. סיבות העזיבה וההצטרפות לא משתנות.
+
+## אשכול חברתי-כלכלי (22.12.2026)
+`python3 tools/swot/update_cluster.py <cbs_socio_cluster.json>` – מעדכן את נקודת "אשכול נמוך" (1–3) במרפאות וביישובים.
