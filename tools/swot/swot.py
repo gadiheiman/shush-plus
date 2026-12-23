@@ -75,8 +75,8 @@ def s_balance(rec, out, ctx):
     elif churn is not None and churn <= ctx['churn_q25']:
         out['S'].append(item(f'שיעור עזיבה נמוך: {churn:.2f}% מהמבוטחים, ברבעון הנמוך במחוז', 'דשבורד מרפאות', 2, 'churn'))
     tr = d.get('_trendDelta')
-    if tr is not None and tr <= -8: out['T'].append(item(f'המגמה מידרדרת: המאזן ירד ב-{abs(tr)} לעומת התקופה המקבילה', 'דשבורד מרפאות', 2, 'trend'))
-    if tr is not None and tr >= 8: out['S'].append(item(f'המגמה משתפרת: המאזן עלה ב-{tr} לעומת התקופה המקבילה', 'דשבורד מרפאות', 2, 'trend'))
+    if tr is not None and tr <= -8: out['T'].append(item(f'המגמה מידרדרת: המאזן ירד ב-{abs(tr)} במחצית השנייה של שנת הקפיטציה לעומת הראשונה (ממוצע לקפיטציה)', 'דשבורד מרפאות', 2, 'trend'))
+    if tr is not None and tr >= 8: out['S'].append(item(f'המגמה משתפרת: המאזן עלה ב-{tr} במחצית השנייה של שנת הקפיטציה לעומת הראשונה (ממוצע לקפיטציה)', 'דשבורד מרפאות', 2, 'trend'))
     lr = top_reasons(d.get('leaving_reasons'), 2, ctx['REASON_CATEGORY'])
     if lr: out['W'].append(item('סיבות עזיבה בשליטתנו בשנה האחרונה: ' + ', '.join(f'{r} ({n})' for r, n in lr), 'דשבורד מרפאות', 2, 'reasons'))
     jr = top_reasons(d.get('join_reasons'), 2)

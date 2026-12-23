@@ -43,8 +43,8 @@ def clinic_points(d, q25):
     elif b < 0: out['W'].append(swot.item(f'מאזן שלילי בשנה האחרונה: {b} ({j} הצטרפו, {l} עזבו)', SRC, 3, 'balance'))
     if d['churn'] <= q25: out['S'].append(swot.item(f'שיעור עזיבה נמוך: {d["churn"]:.2f}% מהמבוטחים, ברבעון הנמוך במחוז', SRC, 2, 'churn'))
     tr = round(d['trend'], 1)
-    if tr <= -8: out['T'].append(swot.item(f'המגמה מידרדרת: המאזן ירד ב-{abs(tr)} לעומת התקופה המקבילה', SRC, 2, 'trend'))
-    if tr >= 8: out['S'].append(swot.item(f'המגמה משתפרת: המאזן עלה ב-{tr} לעומת התקופה המקבילה', SRC, 2, 'trend'))
+    if tr <= -8: out['T'].append(swot.item(f'המגמה מידרדרת: המאזן ירד ב-{abs(tr)} במחצית השנייה של שנת הקפיטציה לעומת הראשונה (ממוצע לקפיטציה)', SRC, 2, 'trend'))
+    if tr >= 8: out['S'].append(swot.item(f'המגמה משתפרת: המאזן עלה ב-{tr} במחצית השנייה של שנת הקפיטציה לעומת הראשונה (ממוצע לקפיטציה)', SRC, 2, 'trend'))
     return out
 
 
